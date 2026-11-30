@@ -57,124 +57,44 @@ class MessagingTweaks : ConfigContainer() {
     }
 
     class AutoReplyConfig : ConfigContainer(hasGlobalState = true) {
+        val aiProvider = unique("ai_provider", "gemini", "openai", "deepseek", "openrouter") {
+            customOptionTranslationPath = "ai_provider"
+        }.apply { set("gemini") }
+        val aiModel = string("ai_model", defaultValue = "gemini-3.1-flash-lite-preview") {
+            inputCheck = { it.isNotBlank() }
+        }
+        val aiApiKey = string("ai_api_key", defaultValue = "") {
+            inputCheck = { true }
+        }
+        val aiRolePrompt = string(
+            "ai_role_prompt",
+            defaultValue = "You are a real, casual person chatting on Snapchat. Reply naturally, briefly, and match the user's tone and language."
+        ) {
+            inputCheck = { it.isNotBlank() }
+        }
+        val aiHistoryLimit = integer("ai_history_limit", defaultValue = 50) {
+            inputCheck = { it.toIntOrNull()?.coerceIn(0, 50) != null }
+        }
+        val aiReplyToSnaps = boolean("ai_reply_to_snaps", false)
+        val aiMinDelaySeconds = integer("ai_min_delay_seconds", defaultValue = 6) {
+            inputCheck = { it.toIntOrNull()?.coerceIn(0, 60) != null }
+        }
+        val aiMaxDelaySeconds = integer("ai_max_delay_seconds", defaultValue = 12) {
+            inputCheck = { it.toIntOrNull()?.coerceIn(0, 120) != null }
+        }
+        val aiKeyRpmLimit = integer("ai_key_rpm_limit", defaultValue = 10) {
+            inputCheck = { it.toIntOrNull()?.coerceIn(1, 60) != null }
+        }
+        val aiMaxResponseChars = integer("ai_max_response_chars", defaultValue = 200) {
+            inputCheck = { it.toIntOrNull()?.coerceIn(0, 2000) != null }
+        }
+        val aiSendTypingIndicator = boolean("ai_send_typing_indicator", true)
+        val aiMarkAsRead = boolean("ai_mark_as_read", false)
+        val aiTimezone = string("ai_timezone", defaultValue = "") {
+            inputCheck = { true }
+        }
         val allowRunningInBackground = boolean("allow_running_in_background", false)
-        val cooldownSeconds = integer("cooldown_seconds", defaultValue = 30) {
-            inputCheck = { it.toIntOrNull()?.coerceAtLeast(0) != null }
-        }
-        val messageAgeThreshold = integer("message_age_threshold", defaultValue = 15) {
-            inputCheck = { it.toIntOrNull()?.coerceAtLeast(1) != null }
-        }
-        
-        inner class AiConfig : ConfigContainer(hasGlobalState = false) {
-            val enableAiReplies = boolean("enable_ai_replies", false)
-            val aiProvider = unique("ai_provider", "gemini", "deepseek", "openai", "openrouter") {
-                customOptionTranslationPath = "ai_provider"
-            }.apply { set("gemini") }
-            val aiModel = string("ai_model", defaultValue = "gemini-2.5-flash") {
-                inputCheck = { it.isNotBlank() }
-            }
-            val aiApiKey = string("ai_api_key", defaultValue = "") {
-                inputCheck = { true }
-            }
-            val aiSystemPrompt = string("ai_system_prompt", defaultValue = "You are a helpful and friendly assistant responding to messages on Snapchat. Keep responses natural, casual, and conversational. Avoid being overly formal or robotic. Respond as if you're a real person having a normal conversation.") {
-                inputCheck = { it.isNotBlank() }
-            }
-            val aiEnableMediaVision = boolean("ai_enable_media_vision", false)
-            val aiKeyRpmLimit = integer("ai_key_rpm_limit", defaultValue = 10) {
-                inputCheck = { it.toIntOrNull()?.coerceIn(1, 60) != null }
-            }
-            val aiMinDelaySeconds = integer("ai_min_delay_seconds", defaultValue = 6) {
-                inputCheck = { it.toIntOrNull()?.coerceIn(0, 60) != null }
-            }
-            val aiMaxDelaySeconds = integer("ai_max_delay_seconds", defaultValue = 12) {
-                inputCheck = { it.toIntOrNull()?.coerceIn(0, 120) != null }
-            }
-            val aiSendTypingIndicator = boolean("ai_send_typing_indicator", true)
-            val aiMarkAsRead = boolean("ai_mark_as_read", false)
-            val aiMaxResponseChars = integer("ai_max_response_chars", defaultValue = 200) {
-                inputCheck = { it.toIntOrNull()?.coerceIn(0, 2000) != null }
-            }
-            val aiTimezone = string("ai_timezone", defaultValue = "") {
-                inputCheck = { true }
-            }
-            val aiNotifyErrors = boolean("ai_notify_errors", true)
-            val aiMaxTokens = integer("ai_max_tokens", defaultValue = 512) {
-                inputCheck = { it.toIntOrNull()?.coerceIn(32, 4096) != null }
-            }
-            val aiTemperature = string("ai_temperature", defaultValue = "0.7") {
-                inputCheck = { it.toDoubleOrNull()?.coerceIn(0.0, 2.0) != null }
-            }
-            val aiContextLength = integer("ai_context_length", defaultValue = 15) {
-                inputCheck = { it.toIntOrNull()?.coerceIn(1, 50) != null }
-            }
-            val aiPersonalityTraits = string("ai_personality_traits", defaultValue = "friendly, casual, helpful, empathetic") {
-                inputCheck = { it.isNotBlank() }
-            }
-            val aiResponseStyle = unique("ai_response_style", "casual", "formal", "friendly", "humorous", "empathetic", "toxic", "busy") {
-                customOptionTranslationPath = "ai_response_style"
-            }.apply { set("casual") }
-            val aiUseConversationHistory = boolean("ai_use_conversation_history", true)
-            val aiIncludeFriendInfo = boolean("ai_include_friend_info", true)
-            val aiFallbackToTemplate = boolean("ai_fallback_to_template", true)
-            val aiRequestTimeout = integer("ai_request_timeout", defaultValue = 20) {
-                inputCheck = { it.toIntOrNull()?.coerceIn(5, 60) != null }
-            }
-            val aiRetryAttempts = integer("ai_retry_attempts", defaultValue = 2) {
-                inputCheck = { it.toIntOrNull()?.coerceIn(0, 5) != null }
-            }
-            val aiResponseLanguage = unique("ai_response_language", "auto", "en", "es", "fr", "de", "it", "pt", "ru", "ja", "ko", "zh", "ar", "hi", "tr", "pl", "nl", "sv", "da", "no", "fi") {
-                customOptionTranslationPath = "ai_response_language"
-            }.apply { set("auto") }
-        }
-        
-        inner class AutoTriggerConfig : ConfigContainer(hasGlobalState = false) {
-            val friendSpecificGreeting = boolean("friendSpecificGreeting")
-            val friendGreeting = string("friendGreeting", defaultValue = "Hey") {
-                inputCheck = { it.isNotBlank() }
-            }
-            
-            val autoReplyContentTypes = multiple("auto_reply_content_types",
-                "chat_messages",
-                "snap_messages", 
-                "story_share_messages",
-                "story_reply_messages",
-                "external_media_messages",
-                "voice_note_messages",
-                "sticker_messages",
-                "tiny_snap_messages",
-                "map_reaction_messages",
-                "half_swipes"
-            ) { 
-                customOptionTranslationPath = "content_type" 
-            }.apply {
-                set(mutableListOf(
-                    "chat_messages",
-                    "snap_messages", 
-                    "story_share_messages",
-                    "story_reply_messages",
-                    "external_media_messages",
-                    "voice_note_messages",
-                    "sticker_messages",
-                    "tiny_snap_messages",
-                    "map_reaction_messages",
-                    "half_swipes"
-                ))
-            }
-            
-            val chatMessages = string("chat_messages", defaultValue = "Hello! How are you?")
-            val snapMessages = string("snap_messages", defaultValue = "Thanks for the snap!")
-            val storyShareMessages = string("story_share_messages", defaultValue = "Thanks for sharing!")
-            val storyReplyMessages = string("story_reply_messages", defaultValue = "Thanks for the story reply!")
-            val externalMediaMessages = string("external_media_messages", defaultValue = "Nice media!")
-            val voiceNoteMessages = string("voice_note_messages", defaultValue = "Thanks for the voice note!")
-            val stickerMessages = string("sticker_messages", defaultValue = "Cool sticker!")
-            val tinySnapMessages = string("tiny_snap_messages", defaultValue = "Thanks for the tiny snap!")
-            val mapReactionMessages = string("map_reaction_messages", defaultValue = "Thanks for the map reaction!")
-            val halfSwipeMessages = string("half_swipe_messages", defaultValue = "[\"I noticed you half-swiped! I'll respond soon.\"]")
-        }
-        
-        val aiConfig = container("ai_config", AiConfig())
-        val autoTriggerConfig = container("auto_trigger_config", AutoTriggerConfig())
+        val aiNotifyErrors = boolean("ai_notify_errors", true)
     }
 
     class AutoOpenSnapsConfig : ConfigContainer(hasGlobalState = true) {

@@ -2,11 +2,9 @@ package me.eternal.purrfect.core.features.impl.messaging
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning
-import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
 import com.google.gson.JsonParser
-import com.google.gson.reflect.TypeToken
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -21,7 +19,6 @@ import me.eternal.purrfect.common.util.protobuf.ProtoReader
 import me.eternal.purrfect.core.event.events.impl.BuildMessageEvent
 import me.eternal.purrfect.core.event.events.impl.ConversationUpdateEvent
 import me.eternal.purrfect.core.features.MessagingRuleFeature
-import me.eternal.purrfect.core.features.impl.spying.HalfSwipeNotifier
 import me.eternal.purrfect.core.features.impl.spying.StealthMode
 import me.eternal.purrfect.core.util.hook.HookStage
 import me.eternal.purrfect.core.util.hook.hook
@@ -47,12 +44,13 @@ import kotlin.random.Random
 
 class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPLY) {
     companion object {
+        const val AI_LOG_TAG = "AutoReplyAI"
+        const val DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite-preview"
         private const val MAX_PROCESSED_MESSAGES = 5000
-        private const val MAX_MESSAGE_INDICES = 500
         private const val MAX_BATCH_SIZE = 3
+        private const val CLOCK_SKEW_GRACE_MS = 30_000L
         private const val CLEANUP_INTERVAL_MS = 180_000L
-        private const val COOLDOWN_CLEANUP_THRESHOLD_MS = 24L * 60L * 60L * 1000L
-        private const val DEFAULT_FALLBACK_MESSAGE = "I'm currently away and will respond soon!"
+        private const val API_TIMEOUT_SECONDS = 30
         private val GEMINI_SAFETY_CATEGORIES = listOf(
             "HARM_CATEGORY_DANGEROUS_CONTENT",
             "HARM_CATEGORY_HARASSMENT",
@@ -67,27 +65,21 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
         val message: Message,
         val messageId: Long,
         val senderId: String,
+        val senderName: String,
         val contentType: ContentType?,
         val extractedText: String,
         val receivedAtMs: Long,
     )
 
-    private data class AIMessage(val role: String, val content: String)
-
+    private val sessionStartTimeMs = System.currentTimeMillis()
     private val processedMessages = CopyOnWriteArraySet<Long>()
-    private val conversationCooldowns = ConcurrentHashMap<String, Long>()
-    private val messageIndices = ConcurrentHashMap<String, Int>()
     private val lastCleanup = AtomicLong(System.currentTimeMillis())
 
-    private val cooldownMutex = Mutex()
-    private val indicesMutex = Mutex()
     private val messageProcessingMutex = Mutex()
     private val queueMutex = Mutex()
-
     private val pendingQueues = ConcurrentHashMap<String, ArrayDeque<PendingIncomingMessage>>()
     private val activeWorkers = ConcurrentHashMap.newKeySet<String>()
 
-    private val gson = Gson()
     private val messagingFeature by lazy { context.feature(Messaging::class) }
     private val store by lazy { AutoReplyStore(context) }
     private val httpClient by lazy {
@@ -98,31 +90,64 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
             .build()
     }
 
+    // === Structured Ubuntu/Linux-style AI Terminal Logger ===
+    private fun aiLog(stage: String, message: String, level: String = "INFO") {
+        val line = "[$stage] $message"
+        when (level) {
+            "ERROR" -> context.log.error(line, AI_LOG_TAG)
+            "WARN" -> context.log.warn(line, AI_LOG_TAG)
+            else -> context.log.info(line, AI_LOG_TAG)
+        }
+    }
+
+    private fun shortConv(conversationId: String): String = conversationId.take(8)
+
+    private fun maskKey(key: String): String {
+        if (key.length <= 10) return "***"
+        return "${key.take(5)}...${key.takeLast(4)}"
+    }
+
+    private fun previewText(text: String, maxLen: Int = 72): String {
+        val clean = text.replace("\n", " ").replace("\r", "").trim()
+        return if (clean.length > maxLen) clean.take(maxLen) + "..." else clean
+    }
+
     // === Public API for FriendFeedInfoMenu ===
     suspend fun getCustomRole(conversationId: String): String? = store.getCustomRole(conversationId)
 
     suspend fun setCustomRole(conversationId: String, role: String?) {
         store.setCustomRole(conversationId, role)
         queueMutex.withLock { pendingQueues.remove(conversationId) }
+        val action = if (role.isNullOrBlank()) "reset to global default" else "set custom role (${role.length} chars)"
+        aiLog("ROLE", "conv=${shortConv(conversationId)} $action (history cleared)")
     }
 
     suspend fun clearConversationHistory(conversationId: String) {
         store.clearHistory(conversationId)
         queueMutex.withLock { pendingQueues.remove(conversationId) }
+        aiLog("ROLE", "conv=${shortConv(conversationId)} chat history cleared")
     }
 
     override fun init() {
-        if (context.config.messaging.autoReply.globalState != true) {
-            return
-        }
-        if (getRuleState() == null) return
+        val cfg = context.config.messaging.autoReply
+        if (cfg.globalState != true) return
 
-        context.log.info(
-            "AutoReply - Initialized (AI=${context.config.messaging.autoReply.aiConfig.enableAiReplies.get()}, " +
-                "mediaVision=${context.config.messaging.autoReply.aiConfig.aiEnableMediaVision.get()})"
+        val keysCount = store.parseApiKeys(cfg.aiApiKey.get()).size
+        val provider = cfg.aiProvider.get().ifBlank { "gemini" }
+        val model = resolveModelName(provider, cfg.aiModel.get())
+        val ruleMode = getRuleState()?.name ?: "ALL (rule disabled)"
+
+        aiLog(
+            "INIT",
+            "AutoReply engine started | provider=$provider | model=$model | keys=$keysCount | " +
+                "history=${cfg.aiHistoryLimit.get()} | delay=${cfg.aiMinDelaySeconds.get()}-${cfg.aiMaxDelaySeconds.get()}s | " +
+                "snaps=${if (cfg.aiReplyToSnaps.get()) "ON" else "OFF"} | rule=$ruleMode"
         )
+        if (keysCount == 0) {
+            aiLog("WARN", "No API keys configured yet! Add Gemini/AI keys in Settings -> Messaging -> AI Auto Reply -> API Keys", "WARN")
+        }
 
-        if (context.config.messaging.autoReply.allowRunningInBackground.get()) {
+        if (cfg.allowRunningInBackground.get()) {
             runCatching {
                 findClass("com.snapchat.client.duplex.DuplexClient\$CppProxy").apply {
                     hook("appStateChanged", HookStage.BEFORE) { param ->
@@ -137,76 +162,93 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
                         }
                     }
                 }
+                aiLog("INIT", "Background duplex keep-alive hook attached")
             }.onFailure {
-                context.log.warn("AutoReply background hook unavailable: ${it.message}")
+                aiLog("WARN", "Background keep-alive hook failed: ${it.message}", "WARN")
             }
         }
 
         context.event.subscribe(ConversationUpdateEvent::class, priority = 100) { event ->
             val currentTime = System.currentTimeMillis()
             try {
-                processConversationUpdate(event, currentTime)
+                handleConversationUpdate(event, currentTime)
                 triggerCleanupIfNeeded(currentTime)
             } catch (e: Exception) {
-                context.log.error("Error processing conversation update for auto-reply", e)
+                aiLog("ERR", "ConversationUpdateEvent error: ${e.message}", "ERROR")
             }
         }
 
         context.event.subscribe(BuildMessageEvent::class, priority = 100) { event ->
-            val currentTime = System.currentTimeMillis()
             try {
-                if (event.message.messageState != MessageState.COMMITTED) return@subscribe
-                if (event.message.senderId?.toString() == context.database.myUserId) return@subscribe
+                val msg = event.message
+                if (msg.messageState != MessageState.COMMITTED) return@subscribe
+                val myUserId = context.database.myUserId
+                val senderId = msg.senderId?.toString() ?: return@subscribe
+                if (senderId == myUserId) return@subscribe
 
-                val conversationId = event.message.messageDescriptor?.conversationId?.toString() ?: return@subscribe
-                val messageId = event.message.messageDescriptor?.messageId ?: return@subscribe
-                val senderId = event.message.senderId?.toString() ?: return@subscribe
-                val messageTime = event.message.messageMetadata?.createdAt
-                val contentType = event.message.messageContent?.contentType
-                val detectedContentType = detectStoryContentType(event.message.messageContent) ?: contentType
-
-                if (!shouldReplyToContentType(detectedContentType)) return@subscribe
+                val conversationId = msg.messageDescriptor?.conversationId?.toString() ?: return@subscribe
+                val messageId = msg.messageDescriptor?.messageId ?: return@subscribe
 
                 context.coroutineScope.launch(Dispatchers.IO) {
-                    enqueueIncomingMessage(
-                        conversationId = conversationId,
-                        message = event.message,
-                        messageId = messageId,
-                        senderId = senderId,
-                        messageTime = messageTime,
-                        detectedContentType = detectedContentType,
-                        currentTime = currentTime
-                    )
+                    enqueueIfEligible(conversationId, msg, messageId, senderId, source = "BuildMessage")
                 }
             } catch (e: Exception) {
-                context.log.error("Error handling BuildMessageEvent for auto-reply", e)
-            }
-        }
-
-        context.feature(HalfSwipeNotifier::class).addOnHalfSwipeListener { conversationId, userId, duration ->
-            context.coroutineScope.launch(Dispatchers.IO) {
-                try {
-                    handleHalfSwipe(conversationId, userId, duration)
-                } catch (e: Exception) {
-                    context.log.error("Error handling half-swipe auto-reply", e)
-                }
+                aiLog("ERR", "BuildMessageEvent error: ${e.message}", "ERROR")
             }
         }
 
         context.coroutineScope.launch(Dispatchers.IO) {
             while (true) {
-                delay(CLEANUP_INTERVAL_MS)
-                performCleanup()
+                try {
+                    delay(CLEANUP_INTERVAL_MS)
+                    performCleanup()
+                } catch (e: Exception) {
+                    aiLog("WARN", "Cleanup task error: ${e.message}", "WARN")
+                }
             }
         }
+    }
+
+    private fun handleConversationUpdate(event: ConversationUpdateEvent, currentTime: Long) {
+        val conversationId = event.conversationId
+        val myUserId = context.database.myUserId
+
+        context.coroutineScope.launch(Dispatchers.IO) {
+            try {
+                val sorted = event.messages.sortedBy { it.messageMetadata?.createdAt ?: 0L }
+                for (message in sorted) {
+                    val messageId = message.messageDescriptor?.messageId ?: continue
+                    val senderId = message.senderId?.toString() ?: continue
+                    if (senderId == myUserId) continue
+                    if (message.messageState != MessageState.COMMITTED) continue
+
+                    enqueueIfEligible(conversationId, message, messageId, senderId, source = "ConvUpdate")
+                }
+            } catch (e: Exception) {
+                aiLog("ERR", "ConvUpdate worker error conv=${shortConv(conversationId)}: ${e.message}", "ERROR")
+            }
+        }
+    }
+
+    private fun isConversationAllowedByRule(conversationId: String): Boolean {
+        val state = getRuleState() ?: return true
+        return canUseRule(conversationId)
     }
 
     private fun isConversationCurrentlyOpen(conversationId: String): Boolean {
         return messagingFeature.openedConversationUUID?.toString() == conversationId
     }
 
-    private fun detectStoryContentType(messageContent: MessageContent?): ContentType? {
-        if (messageContent?.content == null) return null
+    private fun resolveSenderDisplayName(senderId: String): String {
+        val info = runCatching { context.database.getFriendInfo(senderId) }.getOrNull()
+        return info?.displayName?.takeIf { it.isNotBlank() }
+            ?: info?.mutableUsername?.takeIf { it.isNotBlank() }
+            ?: "Friend"
+    }
+
+    private fun detectEffectiveContentType(messageContent: MessageContent?): ContentType? {
+        val rawType = messageContent?.contentType
+        if (messageContent?.content == null) return rawType
         return try {
             val protoReader = ProtoReader(messageContent.content!!)
             if (protoReader.contains(7)) return ContentType.STORY_REPLY
@@ -222,844 +264,738 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
                     }
                 }
             }
-            null
-        } catch (e: Exception) {
-            null
+            rawType
+        } catch (_: Exception) {
+            rawType
         }
     }
 
-    private suspend fun canSendAutoReply(
-        conversationId: String,
-        messageTime: Long? = null,
-        isHalfSwipe: Boolean = false,
-        checkCooldown: Boolean = true,
-    ): Boolean {
-        val config = context.config.messaging.autoReply
-        val currentTime = System.currentTimeMillis()
-
-        if (config.globalState != true) return false
-        if (!canUseRule(conversationId)) return false
-        if (isConversationCurrentlyOpen(conversationId)) return false
-
-        if (checkCooldown) {
-            val cooldownMs = config.cooldownSeconds.get() * 1000L
-            cooldownMutex.withLock {
-                val lastReplyTime = conversationCooldowns[conversationId] ?: 0L
-                if (currentTime - lastReplyTime < cooldownMs) return false
-            }
-        }
-
-        messageTime?.let { msgTime ->
-            val ageThresholdMs = config.messageAgeThreshold.get() * 1000L
-            if (currentTime - msgTime > ageThresholdMs) return false
-        }
-
-        if (isHalfSwipe && !config.autoTriggerConfig.autoReplyContentTypes.get().contains("half_swipes")) {
-            return false
-        }
-        return true
-    }
-
-    private fun shouldReplyToContentType(contentType: ContentType?): Boolean {
-        val selected = context.config.messaging.autoReply.autoTriggerConfig.autoReplyContentTypes.get()
+    private fun isSupportedContentType(contentType: ContentType?, replyToSnaps: Boolean): Boolean {
         return when (contentType) {
-            ContentType.CHAT -> selected.contains("chat_messages")
-            ContentType.SNAP -> selected.contains("snap_messages")
-            ContentType.EXTERNAL_MEDIA -> selected.contains("external_media_messages")
-            ContentType.STICKER -> selected.contains("sticker_messages")
-            ContentType.TINY_SNAP -> selected.contains("tiny_snap_messages")
-            ContentType.MAP_REACTION -> selected.contains("map_reaction_messages")
-            ContentType.NOTE -> selected.contains("voice_note_messages")
-            ContentType.SHARE -> selected.contains("story_share_messages")
-            ContentType.STORY_REPLY -> selected.contains("story_reply_messages")
+            ContentType.CHAT, ContentType.STORY_REPLY -> true
+            ContentType.SNAP, ContentType.EXTERNAL_MEDIA -> replyToSnaps
             ContentType.STATUS -> false
-            else -> selected.contains("chat_messages")
+            else -> false
         }
     }
 
-    private fun processConversationUpdate(event: ConversationUpdateEvent, currentTime: Long) {
-        val conversationId = event.conversationId
-        context.coroutineScope.launch(Dispatchers.IO) {
-            try {
-                if (event.messages.isEmpty()) return@launch
-                for (message in event.messages) {
-                    val messageId = message.messageDescriptor?.messageId ?: continue
-                    val senderId = message.senderId?.toString() ?: continue
-                    if (senderId == context.database.myUserId) continue
-                    if (message.messageState != MessageState.COMMITTED) continue
-
-                    val detectedContentType = detectStoryContentType(message.messageContent)
-                        ?: message.messageContent?.contentType
-                    if (!shouldReplyToContentType(detectedContentType)) continue
-
-                    val messageTime = message.messageMetadata?.createdAt
-                    enqueueIncomingMessage(
-                        conversationId = conversationId,
-                        message = message,
-                        messageId = messageId,
-                        senderId = senderId,
-                        messageTime = messageTime,
-                        detectedContentType = detectedContentType,
-                        currentTime = currentTime
-                    )
-                }
-            } catch (e: Exception) {
-                context.log.error("Error processing conversation messages for auto-reply", e)
-            }
-        }
-    }
-
-    private suspend fun enqueueIncomingMessage(
+    private suspend fun enqueueIfEligible(
         conversationId: String,
         message: Message,
         messageId: Long,
         senderId: String,
-        messageTime: Long?,
-        detectedContentType: ContentType?,
-        currentTime: Long,
+        source: String,
     ) {
-        val aiEnabled = context.config.messaging.autoReply.aiConfig.enableAiReplies.get()
+        val cfg = context.config.messaging.autoReply
+        if (cfg.globalState != true) return
 
-        // If a worker is already waiting in its batch delay for this chat, allow follow-up msgs to batch
-        val workerActive = activeWorkers.contains(conversationId)
-        val shouldAccept = messageProcessingMutex.withLock {
-            if (processedMessages.contains(messageId)) return@withLock false
-            if (!canSendAutoReply(conversationId, messageTime, checkCooldown = !workerActive)) {
-                return@withLock false
-            }
-            if (processedMessages.size > MAX_PROCESSED_MESSAGES) {
-                processedMessages.clear()
-            }
+        // Fast dedup check before acquiring lock
+        if (processedMessages.contains(messageId)) return
+
+        val createdAt = message.messageMetadata?.createdAt ?: 0L
+        if (createdAt > 0L && createdAt < sessionStartTimeMs - CLOCK_SKEW_GRACE_MS) {
+            // Historical message from before this session started — silently mark processed so we don't spam logs
             processedMessages.add(messageId)
-            true
+            return
         }
-        if (!shouldAccept) return
 
-        if (!aiEnabled) {
-            val templateReply = buildTemplateReply(senderId, conversationId, detectedContentType)
-            if (templateReply.isNotEmpty()) {
-                sendAutoReply(conversationId, templateReply, messageId, markAsRead = false)
-                updateCooldown(conversationId, currentTime)
+        val detectedType = detectEffectiveContentType(message.messageContent)
+        val replyToSnaps = cfg.aiReplyToSnaps.get()
+        if (!isSupportedContentType(detectedType, replyToSnaps)) {
+            if (detectedType != ContentType.STATUS && detectedType != null) {
+                val newlyMarked = messageProcessingMutex.withLock {
+                    if (processedMessages.contains(messageId)) false
+                    else {
+                        processedMessages.add(messageId)
+                        true
+                    }
+                }
+                if (newlyMarked) {
+                    val reason = if ((detectedType == ContentType.SNAP || detectedType == ContentType.EXTERNAL_MEDIA) && !replyToSnaps) {
+                        "snap_vision_disabled"
+                    } else {
+                        "unsupported_type_${detectedType.name}"
+                    }
+                    aiLog("SKIP", "conv=${shortConv(conversationId)} msg=#$messageId type=${detectedType.name} | reason=$reason")
+                }
             }
             return
         }
 
-        val extracted = extractMessageContent(message, detectedContentType)
-        if (extracted.startsWith("Reacted to this message with")) return
+        if (!isConversationAllowedByRule(conversationId)) {
+            val newlyMarked = messageProcessingMutex.withLock {
+                if (processedMessages.contains(messageId)) false
+                else {
+                    processedMessages.add(messageId)
+                    true
+                }
+            }
+            if (newlyMarked) {
+                aiLog("SKIP", "conv=${shortConv(conversationId)} msg=#$messageId | reason=excluded_by_${getRuleState()?.name ?: "RULE"}")
+            }
+            return
+        }
+
+        if (isConversationCurrentlyOpen(conversationId)) {
+            val newlyMarked = messageProcessingMutex.withLock {
+                if (processedMessages.contains(messageId)) false
+                else {
+                    processedMessages.add(messageId)
+                    true
+                }
+            }
+            if (newlyMarked) {
+                aiLog("SKIP", "conv=${shortConv(conversationId)} msg=#$messageId | reason=chat_currently_open")
+            }
+            return
+        }
+
+        val extractedText = extractMessageText(message, detectedType)
+        if (detectedType == ContentType.CHAT && extractedText.isBlank()) {
+            // Ignore empty chat frames (e.g. unsent/system placeholders)
+            return
+        }
+
+        val claimed = messageProcessingMutex.withLock {
+            if (processedMessages.contains(messageId)) {
+                false
+            } else {
+                if (processedMessages.size > MAX_PROCESSED_MESSAGES) {
+                    processedMessages.clear()
+                }
+                processedMessages.add(messageId)
+                true
+            }
+        }
+        if (!claimed) return
+
+        val senderName = resolveSenderDisplayName(senderId)
+        aiLog(
+            "RECV",
+            "from=$senderName conv=${shortConv(conversationId)} msg=#$messageId type=${detectedType?.name ?: "CHAT"} src=$source | \"${previewText(extractedText)}\""
+        )
 
         val pending = PendingIncomingMessage(
             message = message,
             messageId = messageId,
             senderId = senderId,
-            contentType = detectedContentType,
-            extractedText = extracted,
-            receivedAtMs = currentTime,
+            senderName = senderName,
+            contentType = detectedType,
+            extractedText = extractedText,
+            receivedAtMs = System.currentTimeMillis(),
         )
 
+        var shouldStartWorker = false
+        var queueDepth = 0
         queueMutex.withLock {
             val q = pendingQueues.getOrPut(conversationId) { ArrayDeque() }
-            if (q.size < 15) {
-                q.addLast(pending)
+            q.addLast(pending)
+            queueDepth = q.size
+            if (activeWorkers.add(conversationId)) {
+                shouldStartWorker = true
             }
         }
 
-        if (activeWorkers.add(conversationId)) {
+        if (shouldStartWorker) {
             context.coroutineScope.launch(Dispatchers.IO) {
-                processConversationQueue(conversationId)
+                runConversationWorker(conversationId)
             }
+        } else {
+            aiLog("QUEUE", "Batched msg #$messageId into active worker for $senderName (pending=$queueDepth)")
         }
     }
 
-    private suspend fun processConversationQueue(conversationId: String) {
+    private suspend fun runConversationWorker(conversationId: String) {
         try {
             while (true) {
-                val hasMore = queueMutex.withLock { pendingQueues[conversationId]?.isNotEmpty() == true }
-                if (!hasMore) break
+                val cfg = context.config.messaging.autoReply
+                if (cfg.globalState != true) break
 
-                val aiCfg = context.config.messaging.autoReply.aiConfig
-                val minDelay = aiCfg.aiMinDelaySeconds.get().coerceAtLeast(0)
-                val maxDelay = aiCfg.aiMaxDelaySeconds.get().coerceAtLeast(minDelay)
-                val totalDelaySec = if (maxDelay > minDelay) {
-                    Random.nextInt(minDelay, maxDelay + 1)
+                val minDelay = cfg.aiMinDelaySeconds.get().coerceIn(0, 60)
+                val maxDelay = cfg.aiMaxDelaySeconds.get().coerceIn(minDelay, 120)
+                val delayMs = if (maxDelay > minDelay) {
+                    Random.nextLong(minDelay * 1000L, maxDelay * 1000L + 1L)
                 } else {
-                    minDelay
+                    minDelay * 1000L
                 }
 
-                // Wait initial 3s (or less if delay < 3s), then periodically trigger typing during remaining delay
-                if (totalDelaySec > 0) {
-                    val initialWait = minOf(3, totalDelaySec)
-                    delay(initialWait * 1000L)
-                    var remaining = totalDelaySec - initialWait
-                    while (remaining > 0) {
-                        if (isConversationCurrentlyOpen(conversationId)) {
-                            queueMutex.withLock { pendingQueues.remove(conversationId) }
-                            return
+                val firstPeek = queueMutex.withLock { pendingQueues[conversationId]?.peekFirst() }
+                if (firstPeek == null) break
+
+                val delaySecFormatted = String.format(Locale.US, "%.1f", delayMs / 1000.0)
+                aiLog("QUEUE", "Worker waiting ${delaySecFormatted}s for ${firstPeek.senderName} (conv=${shortConv(conversationId)})")
+
+                if (delayMs > 0L) {
+                    val sendTyping = cfg.aiSendTypingIndicator.get() &&
+                        !context.config.messaging.hideTypingNotifications.get()
+                    if (sendTyping) {
+                        val preTypingWait = (delayMs * 35L) / 100L
+                        val postTypingWait = (delayMs - preTypingWait).coerceAtLeast(0L)
+                        if (preTypingWait > 0L) delay(preTypingWait)
+                        if (!isConversationCurrentlyOpen(conversationId)) {
+                            sendTypingNotificationSafe(conversationId, firstPeek.senderName)
                         }
-                        if (aiCfg.aiSendTypingIndicator.get()) {
-                            messagingFeature.conversationManager?.sendTypingNotification(conversationId)
-                        }
-                        val step = minOf(4, remaining)
-                        delay(step * 1000L)
-                        remaining -= step
+                        if (postTypingWait > 0L) delay(postTypingWait)
+                    } else {
+                        delay(delayMs)
                     }
                 }
 
-                if (isConversationCurrentlyOpen(conversationId)) {
-                    queueMutex.withLock { pendingQueues.remove(conversationId) }
-                    return
-                }
-
-                // Batch up to 3 consecutive messages (chat.py pattern)
-                val batch = ArrayList<PendingIncomingMessage>(MAX_BATCH_SIZE)
+                // Drain up to MAX_BATCH_SIZE messages into one cohesive turn
+                val batch = mutableListOf<PendingIncomingMessage>()
                 queueMutex.withLock {
                     val q = pendingQueues[conversationId]
-                    if (q != null) {
-                        repeat(MAX_BATCH_SIZE) {
-                            val next = q.pollFirst() ?: return@repeat
-                            batch.add(next)
-                        }
-                        if (q.isEmpty()) pendingQueues.remove(conversationId)
+                    while (q != null && q.isNotEmpty() && batch.size < MAX_BATCH_SIZE) {
+                        batch.add(q.removeFirst())
                     }
                 }
                 if (batch.isEmpty()) break
 
-                val latest = batch.last()
-                val combinedUserText = batch.joinToString(" ") { item ->
-                    formatMessageForAI(item.extractedText, item.contentType)
-                }.trim()
-                val templateFallback = buildTemplateReply(latest.senderId, conversationId, latest.contentType)
-
-                // Optional Phase 2: Extract incoming photo/snap images ONLY if enabled in config
-                val provider = aiCfg.aiProvider.get()
-                val inlineImages = if (aiCfg.aiEnableMediaVision.get() && provider == "gemini") {
-                    batch.mapNotNull { item ->
-                        AutoReplyMediaHelper.extractInlinePhoto(context, item.message, item.contentType)
-                    }
-                } else {
-                    emptyList()
+                if (isConversationCurrentlyOpen(conversationId)) {
+                    aiLog("SKIP", "Dropped batch (${batch.size} msgs) for ${batch.last().senderName} — user opened chat during wait")
+                    continue
                 }
 
-                val friendInfo = runCatching { context.database.getFriendInfo(latest.senderId) }.getOrNull()
-                val senderName = friendInfo?.displayName?.takeIf { it.isNotBlank() }
-                    ?: friendInfo?.mutableUsername?.takeIf { it.isNotBlank() }
-                    ?: "User"
+                processBatchTurn(conversationId, batch)
 
-                val replyText = try {
-                    generateAiReplyForBatch(
-                        conversationId = conversationId,
-                        senderId = latest.senderId,
-                        senderName = senderName,
-                        combinedUserText = combinedUserText,
-                        contentType = latest.contentType,
-                        inlineImages = inlineImages,
-                        fallback = templateFallback,
-                    )
-                } catch (e: PermanentSafetyBlockException) {
-                    notifyAiAlert("AutoReply: prompt blocked by safety filter (dropped)")
-                    ""
-                } catch (e: Exception) {
-                    context.log.warn("AutoReply batch failed for $conversationId: ${e.message}")
-                    if (aiCfg.aiFallbackToTemplate.get()) templateFallback else ""
+                val hasMore = queueMutex.withLock {
+                    val q = pendingQueues[conversationId]
+                    q != null && q.isNotEmpty()
                 }
-
-                if (replyText.isNotBlank() && !isConversationCurrentlyOpen(conversationId)) {
-                    val maxChars = aiCfg.aiMaxResponseChars.get()
-                    val finalReply = if (maxChars > 0 && replyText.length > maxChars) {
-                        replyText.take(maxChars).trimEnd() + "..."
-                    } else {
-                        replyText
-                    }
-
-                    sendAutoReply(
-                        conversationId = conversationId,
-                        message = finalReply,
-                        lastMessageId = latest.messageId,
-                        markAsRead = aiCfg.aiMarkAsRead.get()
-                    )
-
-                    if (aiCfg.aiUseConversationHistory.get()) {
-                        store.appendSuccessfulTurn(
-                            conversationId = conversationId,
-                            userContent = combinedUserText,
-                            senderName = senderName,
-                            contentType = latest.contentType?.name,
-                            botReply = finalReply,
-                        )
-                    }
-                    updateCooldown(conversationId, System.currentTimeMillis())
-                }
+                if (!hasMore) break
             }
         } catch (e: Exception) {
-            context.log.error("Error in AutoReply worker for $conversationId", e)
+            aiLog("ERR", "Worker crashed conv=${shortConv(conversationId)}: ${e.message}", "ERROR")
         } finally {
-            activeWorkers.remove(conversationId)
+            queueMutex.withLock {
+                activeWorkers.remove(conversationId)
+                val q = pendingQueues[conversationId]
+                if (q != null && q.isNotEmpty() && activeWorkers.add(conversationId)) {
+                    context.coroutineScope.launch(Dispatchers.IO) {
+                        runConversationWorker(conversationId)
+                    }
+                } else if (q != null && q.isEmpty()) {
+                    pendingQueues.remove(conversationId)
+                }
+            }
         }
     }
 
-    private suspend fun handleHalfSwipe(conversationId: String, userId: String, duration: Long) {
-        val currentTime = System.currentTimeMillis()
-        if (!canSendAutoReply(conversationId, currentTime, isHalfSwipe = true)) return
-
-        val config = context.config.messaging.autoReply
-        val messageList = parseMessageList(config.autoTriggerConfig.halfSwipeMessages.get())
-        val baseMessage = getNextMessage(messageList, conversationId, "HALF_SWIPE")
-        val withGreeting = applyFriendGreeting(userId, baseMessage)
-
-        val aiCfg = config.aiConfig
-        val replyText = if (aiCfg.enableAiReplies.get()) {
-            val friendInfo = runCatching { context.database.getFriendInfo(userId) }.getOrNull()
-            val senderName = friendInfo?.displayName ?: friendInfo?.mutableUsername ?: "User"
-            runCatching {
-                generateAiReplyForBatch(
-                    conversationId = conversationId,
-                    senderId = userId,
-                    senderName = senderName,
-                    combinedUserText = "I just half-swiped your chat for ${duration}ms",
-                    contentType = null,
-                    inlineImages = emptyList(),
-                    fallback = withGreeting,
-                    isHalfSwipe = true,
-                )
-            }.getOrElse { if (aiCfg.aiFallbackToTemplate.get()) withGreeting else "" }
-        } else {
-            withGreeting
-        }
-
-        if (replyText.isNotBlank()) {
-            sendAutoReply(conversationId, replyText, lastMessageId = null, markAsRead = false)
-            updateCooldown(conversationId, currentTime)
-        }
-    }
-
-    private fun resolveModelForProvider(provider: String, configuredModel: String): String {
-        val trimmed = configuredModel.trim()
-        val isGeminiModel = trimmed.startsWith("gemini", ignoreCase = true)
-        return when (provider) {
-            "gemini" -> trimmed.ifBlank { "gemini-2.5-flash" }
-            "openai" -> if (trimmed.isBlank() || isGeminiModel) "gpt-4o-mini" else trimmed
-            "deepseek" -> if (trimmed.isBlank() || isGeminiModel) "deepseek-chat" else trimmed
-            "openrouter" -> if (trimmed.isBlank() || isGeminiModel) "deepseek/deepseek-r1-0528:free" else trimmed
-            else -> trimmed.ifBlank { "gemini-2.5-flash" }
-        }
-    }
-
-    private suspend fun generateAiReplyForBatch(
+    private suspend fun processBatchTurn(
         conversationId: String,
-        senderId: String,
-        senderName: String,
-        combinedUserText: String,
-        contentType: ContentType?,
-        inlineImages: List<AutoReplyMediaHelper.InlineImageData>,
-        fallback: String,
-        isHalfSwipe: Boolean = false,
-    ): String {
-        val config = context.config.messaging.autoReply
-        val aiCfg = config.aiConfig
-        val provider = aiCfg.aiProvider.get()
-        val allKeys = store.parseApiKeys(aiCfg.aiApiKey.get())
+        batch: List<PendingIncomingMessage>,
+    ) {
+        val cfg = context.config.messaging.autoReply
+        val lastItem = batch.last()
+        val senderName = lastItem.senderName
+        val provider = cfg.aiProvider.get().ifBlank { "gemini" }
 
+        // Optional Photo/Snap Vision (only when aiReplyToSnaps is ON and provider is Gemini)
+        var inlinePhoto: AutoReplyMediaHelper.InlineImageData? = null
+        if (cfg.aiReplyToSnaps.get() && provider == "gemini") {
+            val mediaItem = batch.lastOrNull {
+                it.contentType == ContentType.SNAP || it.contentType == ContentType.EXTERNAL_MEDIA
+            }
+            if (mediaItem != null) {
+                aiLog("VISION", "Decoding incoming ${mediaItem.contentType?.name} from $senderName...")
+                inlinePhoto = AutoReplyMediaHelper.extractInlinePhoto(context, mediaItem.message, mediaItem.contentType)
+                if (inlinePhoto != null) {
+                    val kb = (inlinePhoto.base64Data.length * 3) / 4096
+                    aiLog("VISION", "Extracted JPEG photo (~${kb}KB) for Gemini Vision")
+                } else {
+                    aiLog("VISION", "Media was video/unavailable — falling back to text description", "WARN")
+                }
+            }
+        }
+
+        val combinedUserMessage = batch.joinToString("\n") { item ->
+            formatMessageForPrompt(item.extractedText, item.contentType, hasPhoto = inlinePhoto != null && item === lastItem)
+        }.trim()
+
+        if (combinedUserMessage.isBlank() && inlinePhoto == null) {
+            aiLog("SKIP", "Empty batch payload for $senderName")
+            return
+        }
+
+        val replyText = generateAiReplyWithRotation(
+            conversationId = conversationId,
+            senderName = senderName,
+            combinedUserMessage = combinedUserMessage,
+            inlinePhoto = inlinePhoto,
+        )
+
+        if (replyText.isBlank()) {
+            aiLog("WARN", "No reply generated for $senderName (conv=${shortConv(conversationId)})", "WARN")
+            return
+        }
+
+        val maxChars = cfg.aiMaxResponseChars.get()
+        val finalReply = if (maxChars > 0 && replyText.length > maxChars) {
+            replyText.take(maxChars).trimEnd()
+        } else {
+            replyText
+        }
+
+        // Save turn to persistent history ONLY after successful AI reply (matches chat.py)
+        if (cfg.aiHistoryLimit.get() > 0) {
+            store.appendSuccessfulTurn(
+                conversationId = conversationId,
+                userContent = combinedUserMessage,
+                senderName = senderName,
+                contentType = lastItem.contentType?.name,
+                botReply = finalReply,
+            )
+        }
+
+        sendAutoReply(
+            conversationId = conversationId,
+            senderName = senderName,
+            message = finalReply,
+            lastMessageId = lastItem.messageId,
+            markAsRead = cfg.aiMarkAsRead.get(),
+        )
+    }
+
+    private fun resolveModelName(provider: String, configuredModel: String): String {
+        val raw = configuredModel.trim()
+        return when (provider) {
+            "gemini" -> when {
+                raw.isBlank() -> DEFAULT_GEMINI_MODEL
+                raw.equals("gemini-3.1-flash-lite", ignoreCase = true) -> DEFAULT_GEMINI_MODEL
+                else -> raw
+            }
+            "openai" -> raw.ifBlank { "gpt-4o-mini" }
+            "deepseek" -> raw.ifBlank { "deepseek-chat" }
+            "openrouter" -> raw.ifBlank { "deepseek/deepseek-r1-0528:free" }
+            else -> raw.ifBlank { DEFAULT_GEMINI_MODEL }
+        }
+    }
+
+    private suspend fun generateAiReplyWithRotation(
+        conversationId: String,
+        senderName: String,
+        combinedUserMessage: String,
+        inlinePhoto: AutoReplyMediaHelper.InlineImageData?,
+    ): String {
+        val cfg = context.config.messaging.autoReply
+        val provider = cfg.aiProvider.get().ifBlank { "gemini" }
+        val model = resolveModelName(provider, cfg.aiModel.get())
+        val rpmLimit = cfg.aiKeyRpmLimit.get().coerceIn(1, 60)
+
+        val allKeys = store.parseApiKeys(cfg.aiApiKey.get())
         if (allKeys.isEmpty()) {
-            context.log.warn("AutoReply AI skipped: missing API key for $provider")
-            return if (aiCfg.aiFallbackToTemplate.get()) fallback else ""
+            notifyAiAlert("AutoReply: No API key configured in Settings")
+            aiLog("ERR", "Cannot reply to $senderName — no API keys configured!", "ERROR")
+            return ""
         }
 
         val availableKeys = store.getAvailableKeys(allKeys).toMutableList()
         if (availableKeys.isEmpty()) {
-            notifyAiAlert("AutoReply: All ${allKeys.size} API key(s) blocked or invalid")
-            return if (aiCfg.aiFallbackToTemplate.get()) fallback else ""
+            notifyAiAlert("AutoReply: All ${allKeys.size} API keys are rate-limited or invalid")
+            aiLog("ERR", "All ${allKeys.size} API keys are currently blocked/invalid!", "ERROR")
+            return ""
         }
 
-        val model = resolveModelForProvider(provider, aiCfg.aiModel.get())
-        val timeoutSec = aiCfg.aiRequestTimeout.get().coerceIn(5, 60)
-        val retriesPerKey = aiCfg.aiRetryAttempts.get().coerceIn(1, 5)
-        val temp = (aiCfg.aiTemperature.get().toDoubleOrNull() ?: 0.7).coerceIn(0.0, 2.0)
-        val maxTokens = aiCfg.aiMaxTokens.get().coerceAtLeast(64)
-        val rpmLimit = aiCfg.aiKeyRpmLimit.get().coerceIn(1, 60)
+        var currentKeyIndex = store.getCurrentKeyIndex(availableKeys.size)
+        val isImageInput = inlinePhoto != null && provider == "gemini"
+        if (isImageInput) {
+            val pinned = availableKeys[currentKeyIndex]
+            availableKeys.clear()
+            availableKeys.add(pinned)
+            currentKeyIndex = 0
+        }
 
-        val customRole = store.getCustomRole(conversationId)
-        val systemPrompt = buildSystemPrompt(
-            senderId = senderId,
-            senderName = senderName,
-            customRole = customRole,
-            contentType = contentType,
-            hasInlineImages = inlineImages.isNotEmpty(),
-            isHalfSwipe = isHalfSwipe,
-        )
-
-        val historyEntries = if (aiCfg.aiUseConversationHistory.get()) {
-            store.getHistory(conversationId, aiCfg.aiContextLength.get())
+        val historyLimit = cfg.aiHistoryLimit.get().coerceIn(0, AutoReplyStore.MAX_STORED_HISTORY)
+        val historyEntries = if (historyLimit > 0) {
+            store.getHistory(conversationId, historyLimit)
         } else {
             emptyList()
         }
 
-        // Build clean turn list WITHOUT duplicating the current incoming message
-        val messages = ArrayList<AIMessage>(historyEntries.size + 2)
-        messages.add(AIMessage("system", systemPrompt))
-        historyEntries.forEach { entry ->
-            val role = if (entry.role == "assistant") "assistant" else "user"
-            val label = if (role == "user" && !entry.senderName.isNullOrBlank()) {
-                "${entry.senderName}: ${entry.content}"
-            } else {
-                entry.content
-            }
-            messages.add(AIMessage(role, label))
-        }
-        val currentTurnText = buildString {
-            append("$senderName: $combinedUserText")
-            if (inlineImages.isNotEmpty()) {
-                append(" [Attached ${inlineImages.size} photo(s)]")
-            }
-        }
-        messages.add(AIMessage("user", currentTurnText))
+        val rolePrompt = store.getCustomRole(conversationId)
+            ?: cfg.aiRolePrompt.get().takeIf { it.isNotBlank() }
+            ?: "You are a real, casual person chatting on Snapchat. Reply naturally, briefly, and match the user's tone and language."
 
-        var currentKeyIndex = store.getCurrentKeyIndex(availableKeys.size)
-        val totalAttempts = (availableKeys.size * retriesPerKey).coerceAtMost(30)
+        val structuredPrompt = buildStructuredPrompt(
+            role = rolePrompt,
+            historyEntries = historyEntries,
+            senderName = senderName,
+            userMessage = combinedUserMessage,
+            hasInlinePhoto = isImageInput,
+            timezoneId = cfg.aiTimezone.get().trim(),
+        )
+
+        val retriesPerKey = 2
+        val totalAttempts = (availableKeys.size * retriesPerKey).coerceAtLeast(1)
         var prohibitedTries = 0
-        var lastError: Throwable? = null
 
-        repeat(totalAttempts) {
-            if (availableKeys.isEmpty()) return@repeat
-            currentKeyIndex %= availableKeys.size
+        for (attempt in 0 until totalAttempts) {
+            if (availableKeys.isEmpty()) break
+            if (currentKeyIndex >= availableKeys.size) currentKeyIndex = 0
+
             val activeKey = availableKeys[currentKeyIndex]
             val keyNum = currentKeyIndex + 1
 
             store.enforceLocalRpmLimit(activeKey, rpmLimit)
 
-            val attemptResult = runCatching {
-                performAiRequest(
+            val t0 = System.currentTimeMillis()
+            aiLog(
+                "KEY",
+                "Attempt ${attempt + 1}/$totalAttempts | key #$keyNum/${availableKeys.size} (${maskKey(activeKey)}) | rpm_cap=$rpmLimit"
+            )
+            aiLog(
+                "API",
+                "POST $provider/$model | to=$senderName | history=${historyEntries.size} | vision=$isImageInput"
+            )
+
+            val result = runCatching {
+                performProviderRequest(
                     provider = provider,
                     model = model,
                     apiKey = activeKey,
-                    messages = messages,
-                    inlineImages = inlineImages,
-                    timeoutSec = timeoutSec,
-                    temp = temp,
-                    maxTokens = maxTokens,
+                    rolePrompt = rolePrompt,
+                    structuredPrompt = structuredPrompt,
+                    inlinePhoto = if (isImageInput) inlinePhoto else null,
                 )
             }
 
-            if (attemptResult.isSuccess) {
-                val reply = attemptResult.getOrNull()?.trim().orEmpty()
+            if (result.isSuccess) {
+                val reply = result.getOrNull().orEmpty().trim()
+                val elapsedSec = String.format(Locale.US, "%.2f", (System.currentTimeMillis() - t0) / 1000.0)
                 if (reply.isNotEmpty()) {
                     store.saveCurrentKeyIndex(currentKeyIndex)
+                    aiLog("API", "200 OK (${elapsedSec}s) -> ${reply.length} chars: \"${previewText(reply)}\"")
                     return reply
                 }
-                // Empty response — treat as safety/empty candidate
-                prohibitedTries++
-                if (prohibitedTries >= 3) {
-                    throw PermanentSafetyBlockException("Empty candidates after 3 attempts")
-                }
-                currentKeyIndex = (currentKeyIndex + 1) % availableKeys.size
-                return@repeat
+                aiLog("WARN", "Empty response body from $provider/$model (${elapsedSec}s)", "WARN")
             }
 
-            val err = attemptResult.exceptionOrNull()!!
-            lastError = err
-            val rawErr = err.message ?: err.toString()
-            val errLower = rawErr.lowercase(Locale.ROOT)
-            context.log.warn("AutoReply key #$keyNum ($provider/$model) error: ${rawErr.take(180)}")
+            val err = result.exceptionOrNull()
+            val rawError = err?.message.orEmpty()
+            val lower = rawError.lowercase(Locale.ROOT)
+            val elapsedSec = String.format(Locale.US, "%.2f", (System.currentTimeMillis() - t0) / 1000.0)
 
-            when {
-                // Case 1: Safety / Prohibited block -> retry up to 3 keys then permanently drop
-                errLower.contains("prohibited_content") ||
-                    errLower.contains("block_reason") ||
-                    errLower.contains("candidates is empty") ||
-                    errLower.contains("safety") -> {
-                    prohibitedTries++
-                    if (prohibitedTries >= 3) {
-                        throw PermanentSafetyBlockException(rawErr)
-                    }
+            // Case 1: Safety / Prohibited content block
+            if (err is PermanentSafetyBlockException ||
+                lower.contains("prohibited_content") ||
+                lower.contains("block_reason") ||
+                lower.contains("candidates is empty") ||
+                lower.contains("safety")
+            ) {
+                prohibitedTries++
+                aiLog("WARN", "Safety block on key #$keyNum (${elapsedSec}s) [$prohibitedTries/3]: ${previewText(rawError, 120)}", "WARN")
+                if (!isImageInput && availableKeys.size > 1) {
                     currentKeyIndex = (currentKeyIndex + 1) % availableKeys.size
                 }
-
-                // Case 2: Invalid / Suspended key -> permanently mark invalid & remove from pool
-                errLower.contains("api_key_invalid") ||
-                    errLower.contains("api key not found") ||
-                    errLower.contains("consumer_suspended") ||
-                    errLower.contains("invalid_api_key") ||
-                    errLower.contains("ai error 401") -> {
-                    notifyAiAlert("AutoReply: Key #$keyNum invalid/suspended — rotating")
-                    store.markKeyInvalid(activeKey)
-                    availableKeys.removeAt(currentKeyIndex)
-                    if (availableKeys.isNotEmpty()) {
-                        currentKeyIndex %= availableKeys.size
-                    }
+                if (prohibitedTries >= 3) {
+                    notifyAiAlert("AutoReply: Prompt blocked by safety filter after 3 tries")
+                    aiLog("ERR", "Aborted after 3 safety filter blocks", "ERROR")
+                    return ""
                 }
+                continue
+            }
 
-                // Case 3: Quota / 429 errors -> RPM (60s) or RPD (24h)
-                errLower.contains("429") ||
-                    errLower.contains("resource_exhausted") ||
-                    errLower.contains("rate_limit") -> {
-                    if (errLower.contains("requestsperday") || errLower.contains("perday") || errLower.contains("daily")) {
-                        notifyAiAlert("AutoReply: Key #$keyNum hit daily RPD limit (24h cooldown)")
-                        store.blockKeyRpd(activeKey)
-                        availableKeys.removeAt(currentKeyIndex)
-                        if (availableKeys.isNotEmpty()) {
-                            currentKeyIndex %= availableKeys.size
-                        }
-                    } else {
-                        store.blockKeyRpm(activeKey, seconds = 60L)
-                        delay(3000L)
+            // Case 2: Invalid / Dead / Suspended API Key
+            if (lower.contains("api_key_invalid") ||
+                lower.contains("api key not found") ||
+                lower.contains("consumer_suspended") ||
+                lower.contains("invalid_api_key") ||
+                lower.contains("http 401") ||
+                (lower.contains("http 403") && (lower.contains("api key") || lower.contains("permission_denied")))
+            ) {
+                notifyAiAlert("AutoReply: Key #$keyNum is DEAD/invalid. Rotating...")
+                aiLog("KEY", "Key #$keyNum (${maskKey(activeKey)}) marked INVALID — removing & rotating: ${previewText(rawError, 120)}", "ERROR")
+                store.markKeyInvalid(activeKey)
+                availableKeys.removeAt(currentKeyIndex)
+                if (availableKeys.isEmpty()) break
+                currentKeyIndex %= availableKeys.size
+                continue
+            }
+
+            // Case 3: Quota / Rate-limit (429 / RESOURCE_EXHAUSTED)
+            if (lower.contains("429") || lower.contains("resource_exhausted") || lower.contains("rate limit")) {
+                if (lower.contains("requestsperday") || lower.contains("per_day") || lower.contains("daily")) {
+                    notifyAiAlert("AutoReply: Key #$keyNum hit RPD daily limit (blocked 24h)")
+                    aiLog("KEY", "Key #$keyNum (${maskKey(activeKey)}) hit RPD limit -> blocked 24h, rotating", "WARN")
+                    store.blockKeyRpd(activeKey)
+                    availableKeys.removeAt(currentKeyIndex)
+                    if (availableKeys.isEmpty()) break
+                    currentKeyIndex %= availableKeys.size
+                } else {
+                    aiLog("KEY", "Key #$keyNum (${maskKey(activeKey)}) hit 429 RPM -> cooling down 60s, rotating", "WARN")
+                    store.blockKeyRpm(activeKey, seconds = 60L)
+                    if (!isImageInput && availableKeys.size > 1) {
                         currentKeyIndex = (currentKeyIndex + 1) % availableKeys.size
                     }
+                    delay(4_000L)
                 }
+                continue
+            }
 
-                // Case 4: Generic error -> short backoff & rotate
-                else -> {
-                    delay(1200L)
-                    currentKeyIndex = (currentKeyIndex + 1) % availableKeys.size
-                }
+            // Case 4: Model not found (404) — fail fast so user sees exact model error immediately
+            if (lower.contains("http 404")) {
+                notifyAiAlert("AutoReply: Model '$model' not found (HTTP 404)")
+                aiLog("ERR", "HTTP 404 for $provider/$model (${elapsedSec}s): ${previewText(rawError, 160)}", "ERROR")
+                return ""
+            }
+
+            // Case 5: Transient network/server error -> rotate & retry
+            aiLog("WARN", "Request failed (${elapsedSec}s) on key #$keyNum: ${previewText(rawError, 160)}", "WARN")
+            if (!isImageInput && availableKeys.size > 1) {
+                currentKeyIndex = (currentKeyIndex + 1) % availableKeys.size
+            }
+            delay(2_000L)
+        }
+
+        aiLog("ERR", "All retry attempts exhausted for $senderName (conv=${shortConv(conversationId)})", "ERROR")
+        return ""
+    }
+
+    private fun buildStructuredPrompt(
+        role: String,
+        historyEntries: List<AutoReplyStore.StoredChatEntry>,
+        senderName: String,
+        userMessage: String,
+        hasInlinePhoto: Boolean,
+        timezoneId: String,
+    ): String {
+        val tz = if (timezoneId.isNotBlank()) TimeZone.getTimeZone(timezoneId) else TimeZone.getDefault()
+        val sdf = SimpleDateFormat("yyyy-MM-dd HH:mm:ss z", Locale.US).apply { timeZone = tz }
+        val timestamp = sdf.format(Date())
+
+        val historyText = if (historyEntries.isEmpty()) {
+            "No previous chat history."
+        } else {
+            historyEntries.joinToString("\n") { entry ->
+                val who = if (entry.role == "assistant") "You" else (entry.senderName ?: senderName)
+                "$who: ${entry.content}"
             }
         }
 
-        notifyAiAlert("AutoReply: All API keys failed (${lastError?.message?.take(60) ?: "unknown"})")
-        return if (aiCfg.aiFallbackToTemplate.get()) fallback else ""
+        val sb = StringBuilder()
+        sb.append("Current Time: ").append(timestamp).append("\n\n")
+        sb.append("Role:\n").append(role).append("\n\n")
+        sb.append("Chat History:\n").append(historyText).append("\n\n")
+        sb.append("User Current Message ($senderName):\n").append(userMessage)
+        if (hasInlinePhoto) {
+            sb.append("\n\n[Attached photo/snap from $senderName is included above. React naturally to what you see in the image.]")
+        }
+        return sb.toString()
     }
 
-    private suspend fun performAiRequest(
+    private suspend fun performProviderRequest(
         provider: String,
         model: String,
         apiKey: String,
-        messages: List<AIMessage>,
-        inlineImages: List<AutoReplyMediaHelper.InlineImageData>,
-        timeoutSec: Int,
-        temp: Double,
-        maxTokens: Int,
-    ): String = withTimeout(timeoutSec * 1000L) {
+        rolePrompt: String,
+        structuredPrompt: String,
+        inlinePhoto: AutoReplyMediaHelper.InlineImageData?,
+    ): String = withTimeout(API_TIMEOUT_SECONDS * 1000L) {
         withContext(Dispatchers.IO) {
             when (provider) {
-                "openrouter", "openai", "deepseek" -> {
-                    val payload = JsonObject().apply {
-                        addProperty("model", model)
-                        add("messages", JsonArray().apply {
-                            messages.forEach { msg ->
-                                add(JsonObject().apply {
-                                    addProperty("role", msg.role)
-                                    addProperty("content", msg.content)
-                                })
-                            }
-                        })
-                        if (maxTokens > 0) addProperty("max_tokens", maxTokens)
-                        addProperty("temperature", temp)
-                    }
-
-                    val apiUrl = when (provider) {
-                        "openrouter" -> "https://openrouter.ai/api/v1/chat/completions"
-                        "openai" -> "https://api.openai.com/v1/chat/completions"
-                        else -> "https://api.deepseek.com/v1/chat/completions"
-                    }
-
-                    val reqBuilder = Request.Builder()
-                        .url(apiUrl)
-                        .addHeader("Authorization", "Bearer $apiKey")
-                        .addHeader("Content-Type", "application/json")
-
-                    if (provider == "openrouter") {
-                        reqBuilder
-                            .addHeader("HTTP-Referer", "https://purrfect.app")
-                            .addHeader("X-Title", "Hollowify")
-                    }
-
-                    val request = reqBuilder
-                        .post(payload.toString().toRequestBody("application/json".toMediaType()))
-                        .build()
-
-                    httpClient.newCall(request).execute().use { resp ->
-                        val body = resp.body?.string().orEmpty()
-                        if (!resp.isSuccessful) {
-                            throw Throwable("AI error ${resp.code}: ${body.take(220)}")
-                        }
-                        JsonParser.parseString(body)
-                            .asJsonObject
-                            .getAsJsonArray("choices")
-                            ?.firstOrNull()?.asJsonObject
-                            ?.getAsJsonObject("message")
-                            ?.get("content")
-                            ?.asString
-                            ?.trim()
-                            .orEmpty()
-                    }
-                }
-
-                "gemini" -> {
-                    val payload = JsonObject().apply {
-                        val contents = JsonArray()
-                        val systemParts = JsonArray()
-
-                        val mergedTurns = mutableListOf<Pair<String, StringBuilder>>()
-                        messages.forEach { msg ->
-                            if (msg.role == "system") {
-                                systemParts.add(JsonObject().apply { addProperty("text", msg.content) })
-                            } else {
-                                val geminiRole = if (msg.role == "assistant") "model" else "user"
-                                if (mergedTurns.isNotEmpty() && mergedTurns.last().first == geminiRole) {
-                                    mergedTurns.last().second.append("\n").append(msg.content)
-                                } else {
-                                    mergedTurns.add(geminiRole to StringBuilder(msg.content))
-                                }
-                            }
-                        }
-
-                        mergedTurns.forEachIndexed { idx, (role, textBuilder) ->
-                            if (contents.size() == 0 && role == "model") return@forEachIndexed
-                            val isLastUserTurn = (idx == mergedTurns.lastIndex && role == "user")
-                            contents.add(JsonObject().apply {
-                                addProperty("role", role)
-                                add("parts", JsonArray().apply {
-                                    add(JsonObject().apply { addProperty("text", textBuilder.toString()) })
-                                    if (isLastUserTurn && inlineImages.isNotEmpty()) {
-                                        inlineImages.forEach { img ->
-                                            add(JsonObject().apply {
-                                                add("inline_data", JsonObject().apply {
-                                                    addProperty("mime_type", img.mimeType)
-                                                    addProperty("data", img.base64Data)
-                                                })
-                                            })
-                                        }
-                                    }
-                                })
-                            })
-                        }
-
-                        add("contents", contents)
-                        if (systemParts.size() > 0) {
-                            add("system_instruction", JsonObject().apply {
-                                add("parts", systemParts)
-                            })
-                        }
-
-                        // BLOCK_NONE safety settings (matching chat.py)
-                        add("safetySettings", JsonArray().apply {
-                            GEMINI_SAFETY_CATEGORIES.forEach { category ->
-                                add(JsonObject().apply {
-                                    addProperty("category", category)
-                                    addProperty("threshold", "BLOCK_NONE")
-                                })
-                            }
-                        })
-
-                        add("generationConfig", JsonObject().apply {
-                            addProperty("temperature", temp)
-                            if (maxTokens > 0) addProperty("maxOutputTokens", maxTokens)
-                        })
-                    }
-
-                    val apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$apiKey"
-                    val request = Request.Builder()
-                        .url(apiUrl)
-                        .addHeader("Content-Type", "application/json")
-                        .post(payload.toString().toRequestBody("application/json".toMediaType()))
-                        .build()
-
-                    httpClient.newCall(request).execute().use { resp ->
-                        val body = resp.body?.string().orEmpty()
-                        if (!resp.isSuccessful) {
-                            throw Throwable("AI error ${resp.code}: ${body.take(260)}")
-                        }
-                        val root = JsonParser.parseString(body).asJsonObject
-                        val promptFeedback = root.getAsJsonObject("promptFeedback")
-                        val blockReason = promptFeedback?.get("blockReason")?.asString
-                        if (!blockReason.isNullOrBlank()) {
-                            throw Throwable("block_reason: $blockReason")
-                        }
-                        val candidates = root.getAsJsonArray("candidates")
-                        if (candidates == null || candidates.size() == 0) {
-                            throw Throwable("candidates is empty")
-                        }
-                        val firstCandidate = candidates.firstOrNull()?.asJsonObject
-                        val finishReason = firstCandidate?.get("finishReason")?.asString
-                        val parts = firstCandidate
-                            ?.getAsJsonObject("content")
-                            ?.getAsJsonArray("parts")
-                        val text = parts
-                            ?.mapNotNull { it.asJsonObject.get("text")?.asString }
-                            ?.joinToString("")
-                            ?.trim()
-                            .orEmpty()
-                        if (text.isEmpty() && finishReason != null &&
-                            (finishReason.contains("SAFETY", true) || finishReason.contains("PROHIBITED", true))
-                        ) {
-                            throw Throwable("prohibited_content: $finishReason")
-                        }
-                        text
-                    }
-                }
-
+                "gemini" -> performGeminiRequest(model, apiKey, structuredPrompt, inlinePhoto)
+                "openai", "deepseek", "openrouter" -> performOpenAiCompatRequest(
+                    provider = provider,
+                    model = model,
+                    apiKey = apiKey,
+                    rolePrompt = rolePrompt,
+                    structuredPrompt = structuredPrompt,
+                )
                 else -> throw IllegalArgumentException("Unsupported AI provider: $provider")
             }
         }
     }
 
-    private fun buildCurrentTimestamp(): String {
-        val tzId = context.config.messaging.autoReply.aiConfig.aiTimezone.get().trim()
-        val tz = if (tzId.isNotEmpty()) TimeZone.getTimeZone(tzId) else TimeZone.getDefault()
-        val sdf = SimpleDateFormat("yyyy-MM-dd HH:mm:ss z", Locale.US).apply {
-            timeZone = tz
-        }
-        return sdf.format(Date())
-    }
-
-    private fun buildSystemPrompt(
-        senderId: String,
-        senderName: String,
-        customRole: String?,
-        contentType: ContentType?,
-        hasInlineImages: Boolean,
-        isHalfSwipe: Boolean,
+    private fun performGeminiRequest(
+        model: String,
+        apiKey: String,
+        structuredPrompt: String,
+        inlinePhoto: AutoReplyMediaHelper.InlineImageData?,
     ): String {
-        val aiCfg = context.config.messaging.autoReply.aiConfig
-        val baseRole = customRole?.takeIf { it.isNotBlank() } ?: aiCfg.aiSystemPrompt.get()
-        val traits = aiCfg.aiPersonalityTraits.get()
-        val style = aiCfg.aiResponseStyle.get()
-        val language = aiCfg.aiResponseLanguage.get()
+        val parts = JsonArray()
+        if (inlinePhoto != null) {
+            parts.add(JsonObject().apply {
+                add("inline_data", JsonObject().apply {
+                    addProperty("mime_type", inlinePhoto.mimeType)
+                    addProperty("data", inlinePhoto.base64Data)
+                })
+            })
+        }
+        parts.add(JsonObject().apply { addProperty("text", structuredPrompt) })
 
-        val sb = StringBuilder()
-        sb.append("Current Time: ").append(buildCurrentTimestamp()).append("\n\n")
-        sb.append("Role:\n").append(baseRole)
+        val payload = JsonObject().apply {
+            add("contents", JsonArray().apply {
+                add(JsonObject().apply {
+                    addProperty("role", "user")
+                    add("parts", parts)
+                })
+            })
+            add("safetySettings", JsonArray().apply {
+                GEMINI_SAFETY_CATEGORIES.forEach { cat ->
+                    add(JsonObject().apply {
+                        addProperty("category", cat)
+                        addProperty("threshold", "BLOCK_NONE")
+                    })
+                }
+            })
+            add("generationConfig", JsonObject().apply {
+                addProperty("temperature", 0.75)
+                addProperty("maxOutputTokens", 512)
+            })
+        }
 
-        if (customRole.isNullOrBlank()) {
-            if (traits.isNotBlank()) {
-                sb.append("\n\nPersonality traits: ").append(traits)
+        val apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/$model:generateContent?key=$apiKey"
+        val request = Request.Builder()
+            .url(apiUrl)
+            .addHeader("Content-Type", "application/json")
+            .post(payload.toString().toRequestBody("application/json".toMediaType()))
+            .build()
+
+        httpClient.newCall(request).execute().use { resp ->
+            val body = resp.body?.string().orEmpty()
+            if (!resp.isSuccessful) {
+                throw IllegalStateException("HTTP ${resp.code}: ${body.take(300)}")
             }
-            if (style.isNotBlank()) {
-                sb.append("\nResponse style: ").append(style)
+
+            val root = JsonParser.parseString(body).asJsonObject
+            val blockReason = root.getAsJsonObject("promptFeedback")?.get("blockReason")?.asString
+            if (!blockReason.isNullOrBlank()) {
+                throw PermanentSafetyBlockException("block_reason=$blockReason")
             }
-        }
 
-        if (language != "auto") {
-            sb.append("\nRespond in language code: ").append(language)
-        } else {
-            sb.append("\nMatch the exact language/script of the user's latest message.")
-        }
-
-        if (aiCfg.aiIncludeFriendInfo.get()) {
-            sb.append("\nYou are chatting with: ").append(senderName)
-        }
-
-        if (isHalfSwipe) {
-            sb.append("\nContext: They just half-swiped your chat without opening it.")
-        } else if (hasInlineImages) {
-            sb.append("\nContext: They sent you a photo/snap attached to this turn. React naturally to what you see in the image.")
-        } else if (contentType != null && contentType != ContentType.CHAT) {
-            val ctx = when (contentType) {
-                ContentType.SNAP -> "They sent you a snap."
-                ContentType.STORY_REPLY -> "They replied to your story."
-                ContentType.SHARE -> "They shared a story with you."
-                ContentType.EXTERNAL_MEDIA -> "They sent you media from their camera roll."
-                ContentType.STICKER -> "They sent you a sticker or Bitmoji."
-                ContentType.NOTE -> "They sent you a voice note."
-                ContentType.TINY_SNAP -> "They sent you a tiny snap."
-                ContentType.MAP_REACTION -> "They reacted to your location on the map."
-                else -> "They sent you a message."
+            val candidates = root.getAsJsonArray("candidates")
+            if (candidates == null || candidates.size() == 0) {
+                throw PermanentSafetyBlockException("candidates is empty")
             }
-            sb.append("\nContext: ").append(ctx)
-        }
 
-        sb.append("\nReply concisely as a single direct chat message without prefixes or quotes.")
-        return sb.toString()
+            val firstCandidate = candidates[0].asJsonObject
+            val finishReason = firstCandidate.get("finishReason")?.asString
+            if (finishReason == "SAFETY" || finishReason == "PROHIBITED_CONTENT" || finishReason == "BLOCKLIST") {
+                throw PermanentSafetyBlockException("finishReason=$finishReason")
+            }
+
+            val responseParts = firstCandidate.getAsJsonObject("content")?.getAsJsonArray("parts")
+            val textBuilder = StringBuilder()
+            responseParts?.forEach { el ->
+                val partObj = el.asJsonObject
+                val isThought = partObj.get("thought")?.asBoolean == true
+                if (!isThought) {
+                    val piece = partObj.get("text")?.asString
+                    if (!piece.isNullOrEmpty()) textBuilder.append(piece)
+                }
+            }
+            return textBuilder.toString().trim()
+        }
     }
 
-    private fun extractMessageContent(message: Message, contentType: ContentType?): String = try {
-        val text = message.messageContent?.content?.let { buf ->
-            buf.getMessageText(contentType ?: ContentType.CHAT)
-        }
-        if (!text.isNullOrBlank() && text != "Failed to parse message") {
-            text.trim()
-        } else {
-            when (contentType) {
-                ContentType.SNAP -> "sent a snap"
-                ContentType.STORY_REPLY -> "replied to your story"
-                ContentType.SHARE -> "shared a story with you"
-                ContentType.EXTERNAL_MEDIA -> "shared a photo/media"
-                ContentType.STICKER -> "sent a sticker"
-                ContentType.NOTE -> "sent a voice note"
-                ContentType.TINY_SNAP -> "sent a tiny snap"
-                ContentType.MAP_REACTION -> "reacted to your map location"
-                else -> "sent a message"
-            }
-        }
-    } catch (e: Exception) {
-        "sent a message"
-    }
-
-    private fun formatMessageForAI(content: String, contentType: ContentType?): String = when (contentType) {
-        ContentType.CHAT -> content
-        ContentType.SNAP -> if (content == "sent a snap") content else "sent a snap: $content"
-        ContentType.EXTERNAL_MEDIA -> if (content == "shared a photo/media") content else "shared media: $content"
-        ContentType.STICKER -> "sent a sticker: $content"
-        ContentType.NOTE -> "sent a voice note: $content"
-        else -> content
-    }
-
-    private suspend fun buildTemplateReply(
-        senderId: String,
-        conversationId: String,
-        contentType: ContentType?,
+    private fun performOpenAiCompatRequest(
+        provider: String,
+        model: String,
+        apiKey: String,
+        rolePrompt: String,
+        structuredPrompt: String,
     ): String {
-        val triggerCfg = context.config.messaging.autoReply.autoTriggerConfig
-        val messageListJson = when (contentType) {
-            ContentType.CHAT -> triggerCfg.chatMessages.get()
-            ContentType.SNAP -> triggerCfg.snapMessages.get()
-            ContentType.EXTERNAL_MEDIA -> triggerCfg.externalMediaMessages.get()
-            ContentType.STICKER -> triggerCfg.stickerMessages.get()
-            ContentType.TINY_SNAP -> triggerCfg.tinySnapMessages.get()
-            ContentType.MAP_REACTION -> triggerCfg.mapReactionMessages.get()
-            ContentType.NOTE -> triggerCfg.voiceNoteMessages.get()
-            ContentType.SHARE -> triggerCfg.storyShareMessages.get()
-            ContentType.STORY_REPLY -> triggerCfg.storyReplyMessages.get()
-            else -> triggerCfg.chatMessages.get()
+        val payload = JsonObject().apply {
+            addProperty("model", model)
+            add("messages", JsonArray().apply {
+                add(JsonObject().apply {
+                    addProperty("role", "system")
+                    addProperty("content", rolePrompt)
+                })
+                add(JsonObject().apply {
+                    addProperty("role", "user")
+                    addProperty("content", structuredPrompt)
+                })
+            })
+            addProperty("max_tokens", 512)
+            addProperty("temperature", 0.75)
         }
-        val list = parseMessageList(messageListJson)
-        val base = getNextMessage(list, conversationId, contentType?.name ?: "CHAT")
-        return applyFriendGreeting(senderId, base)
+
+        val apiUrl = when (provider) {
+            "openrouter" -> "https://openrouter.ai/api/v1/chat/completions"
+            "openai" -> "https://api.openai.com/v1/chat/completions"
+            else -> "https://api.deepseek.com/v1/chat/completions"
+        }
+
+        val reqBuilder = Request.Builder()
+            .url(apiUrl)
+            .addHeader("Authorization", "Bearer $apiKey")
+            .addHeader("Content-Type", "application/json")
+
+        if (provider == "openrouter") {
+            reqBuilder
+                .addHeader("HTTP-Referer", "https://hollowify.app")
+                .addHeader("X-Title", "Hollowify")
+        }
+
+        val request = reqBuilder
+            .post(payload.toString().toRequestBody("application/json".toMediaType()))
+            .build()
+
+        httpClient.newCall(request).execute().use { resp ->
+            val body = resp.body?.string().orEmpty()
+            if (!resp.isSuccessful) {
+                throw IllegalStateException("HTTP ${resp.code}: ${body.take(300)}")
+            }
+            return JsonParser.parseString(body)
+                .asJsonObject
+                .getAsJsonArray("choices")
+                ?.firstOrNull()?.asJsonObject
+                ?.getAsJsonObject("message")
+                ?.get("content")
+                ?.asString
+                ?.trim()
+                .orEmpty()
+        }
     }
 
-    private fun applyFriendGreeting(senderId: String, baseMessage: String): String {
-        val triggerCfg = context.config.messaging.autoReply.autoTriggerConfig
-        if (!triggerCfg.friendSpecificGreeting.get()) return baseMessage
-        val friendInfo = runCatching { context.database.getFriendInfo(senderId) }.getOrNull()
-        val friendName = friendInfo?.displayName ?: friendInfo?.mutableUsername ?: "Friend"
-        val greeting = triggerCfg.friendGreeting.get().takeIf { it.isNotBlank() } ?: "Hey"
-        return "$greeting $friendName! $baseMessage"
-    }
-
-    private fun parseMessageList(jsonString: String): List<String> {
-        val input = jsonString.trim()
-        if (input.isBlank()) return listOf(DEFAULT_FALLBACK_MESSAGE)
+    private fun extractMessageText(message: Message, contentType: ContentType?): String {
         return try {
-            if (input.startsWith("[")) {
-                val type = object : TypeToken<List<String>>() {}.type
-                val parsed = gson.fromJson<List<String>>(input, type) ?: emptyList()
-                parsed.filter { it.isNotBlank() }.ifEmpty { listOf(DEFAULT_FALLBACK_MESSAGE) }
-            } else {
-                val single = runCatching { gson.fromJson(input, String::class.java) }.getOrElse { input }.trim()
-                if (single.isNotBlank()) listOf(single) else listOf(DEFAULT_FALLBACK_MESSAGE)
+            val content = message.messageContent
+            val bytes = content?.content
+            val directText = bytes?.getMessageText(contentType ?: content.contentType ?: ContentType.CHAT)?.trim()
+            if (!directText.isNullOrBlank()) return directText
+
+            if (bytes != null && bytes.isNotEmpty()) {
+                val reader = ProtoReader(bytes)
+                val protoText = reader.getString(2, 1)
+                    ?: reader.getString(4, 4, 2, 1)
+                    ?: reader.getString(7, 11, 1)
+                    ?: reader.getString(11, 1)
+                if (!protoText.isNullOrBlank()) return protoText.trim()
+            }
+
+            when (contentType) {
+                ContentType.SNAP -> "[Photo/Snap]"
+                ContentType.EXTERNAL_MEDIA -> "[Gallery Photo/Media]"
+                ContentType.STORY_REPLY -> "[Story Reply]"
+                else -> ""
             }
         } catch (e: Exception) {
-            listOf(DEFAULT_FALLBACK_MESSAGE)
+            aiLog("WARN", "extractMessageText fallback error: ${e.message}", "WARN")
+            ""
         }
     }
 
-    private suspend fun getNextMessage(messageList: List<String>, conversationId: String, contentType: String): String {
-        if (messageList.isEmpty()) return DEFAULT_FALLBACK_MESSAGE
-        if (messageList.size == 1) return messageList[0]
-        val key = "${conversationId}_${contentType}"
-        return indicesMutex.withLock {
-            if (messageIndices.size > MAX_MESSAGE_INDICES) messageIndices.clear()
-            val idx = messageIndices.getOrDefault(key, 0)
-            messageIndices[key] = (idx + 1) % messageList.size
-            messageList[idx]
+    private fun formatMessageForPrompt(content: String, contentType: ContentType?, hasPhoto: Boolean): String {
+        return when (contentType) {
+            ContentType.SNAP -> if (hasPhoto) "sent a photo snap" else "sent a snap ($content)"
+            ContentType.EXTERNAL_MEDIA -> if (hasPhoto) "shared a photo from gallery" else "shared media ($content)"
+            ContentType.STORY_REPLY -> "replied to your story: $content"
+            else -> content
         }
     }
 
-    private suspend fun updateCooldown(conversationId: String, currentTime: Long) {
-        cooldownMutex.withLock {
-            conversationCooldowns[conversationId] = currentTime
+    private fun sendTypingNotificationSafe(conversationId: String, senderName: String) {
+        runCatching {
+            messagingFeature.conversationManager?.sendTypingNotification(conversationId)
+            aiLog("TYPING", "Sent typing indicator to $senderName (conv=${shortConv(conversationId)})")
         }
     }
 
     private fun sendAutoReply(
         conversationId: String,
+        senderName: String,
         message: String,
         lastMessageId: Long?,
         markAsRead: Boolean,
@@ -1070,7 +1006,7 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
                     conversations = listOf(SnapUUID(conversationId)),
                     message = message,
                     onSuccess = {
-                        context.log.verbose("Auto-reply sent successfully to $conversationId")
+                        aiLog("SENT", "Delivered to $senderName (conv=${shortConv(conversationId)}) | markRead=$markAsRead | \"${previewText(message)}\"")
                         if (markAsRead && lastMessageId != null) {
                             runCatching {
                                 context.feature(StealthMode::class).addDisplayedMessageException(lastMessageId)
@@ -1079,18 +1015,17 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
                         }
                     },
                     onError = { error ->
-                        context.log.error("Failed to send auto-reply: $error")
+                        aiLog("ERR", "Snapchat failed to send reply to $senderName: $error", "ERROR")
                     }
                 )
             } catch (e: Exception) {
-                context.log.error("Failed to send auto-reply", e)
+                aiLog("ERR", "Exception while sending reply to $senderName: ${e.message}", "ERROR")
             }
         }
     }
 
     private fun notifyAiAlert(text: String) {
-        context.log.warn(text)
-        if (!context.config.messaging.autoReply.aiConfig.aiNotifyErrors.get()) return
+        if (!context.config.messaging.autoReply.aiNotifyErrors.get()) return
         runCatching {
             context.inAppOverlay.showStatusToast(
                 Icons.Default.Warning,
@@ -1108,25 +1043,10 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
         }
     }
 
-    private suspend fun performCleanup() {
-        val currentTime = System.currentTimeMillis()
-        lastCleanup.set(currentTime)
-        try {
-            if (processedMessages.size > MAX_PROCESSED_MESSAGES) {
-                processedMessages.clear()
-            }
-            cooldownMutex.withLock {
-                conversationCooldowns.entries.removeIf { (_, ts) ->
-                    currentTime - ts > COOLDOWN_CLEANUP_THRESHOLD_MS
-                }
-            }
-            indicesMutex.withLock {
-                if (messageIndices.size > MAX_MESSAGE_INDICES) {
-                    messageIndices.clear()
-                }
-            }
-        } catch (e: Exception) {
-            context.log.error("Error during auto-reply cleanup", e)
+    private fun performCleanup() {
+        lastCleanup.set(System.currentTimeMillis())
+        if (processedMessages.size > MAX_PROCESSED_MESSAGES) {
+            processedMessages.clear()
         }
     }
 }

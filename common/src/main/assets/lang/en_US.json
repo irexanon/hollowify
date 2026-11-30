@@ -328,6 +328,7 @@
         "log_category_system": "System",
         "log_category_tracker": "Tracker",
         "log_category_continuous_send": "Continuous Send",
+        "log_category_ai_auto_reply": "AI Auto Reply",
         "clear_logs_button": "Clear Logs",
         "export_logs_button": "Export Logs",
         "saving_logs_toast": "Saving logs, this may take a while ...",
@@ -2889,188 +2890,68 @@
             "description": "Sets a custom emoji reaction for the double tap chat action"
           },
           "auto_reply": {
-            "name": "Auto Reply",
-            "description": "Automatically sends replies to incoming messages when you're away",
+            "name": "AI Auto Reply",
+            "description": "Smart AI auto-replies with multi-key rotation, message batching, persistent chat history, and per-chat roles",
             "properties": {
+              "ai_provider": {
+                "name": "AI Provider",
+                "description": "Select which AI provider to use (Gemini recommended)"
+              },
+              "ai_model": {
+                "name": "AI Model",
+                "description": "Model name (default: gemini-3.1-flash-lite-preview)"
+              },
+              "ai_api_key": {
+                "name": "API Keys",
+                "description": "One or more API keys (separate by newline or comma). Automatically rotates keys on 429 RPM/RPD limits or invalid keys"
+              },
+              "ai_role_prompt": {
+                "name": "Global Role / Persona",
+                "description": "Default persona prompt used for all chats unless a custom per-chat role is set from a friend's menu"
+              },
+              "ai_history_limit": {
+                "name": "Chat History Limit",
+                "description": "Number of recent messages remembered per chat (0 = disabled, max 50)"
+              },
+              "ai_reply_to_snaps": {
+                "name": "Reply to Photo Snaps (Vision)",
+                "description": "OFF = reply to text chats only. ON = also reply to incoming photo snaps & gallery images with Gemini Vision"
+              },
+              "ai_min_delay_seconds": {
+                "name": "Min Reply Delay (s)",
+                "description": "Minimum wait before replying so multiple quick messages get batched together"
+              },
+              "ai_max_delay_seconds": {
+                "name": "Max Reply Delay (s)",
+                "description": "Maximum random wait before replying for natural human timing"
+              },
+              "ai_key_rpm_limit": {
+                "name": "Per-Key RPM Limit",
+                "description": "Max requests per minute allowed per API key before waiting or rotating"
+              },
+              "ai_max_response_chars": {
+                "name": "Max Reply Characters",
+                "description": "Trim AI responses longer than this limit (0 = unlimited)"
+              },
+              "ai_send_typing_indicator": {
+                "name": "Show Typing Indicator",
+                "description": "Send a typing notification while waiting to reply (respects Hide Typing Indicator)"
+              },
+              "ai_mark_as_read": {
+                "name": "Mark Chat as Read",
+                "description": "Automatically mark the incoming message as read after sending the AI reply"
+              },
+              "ai_timezone": {
+                "name": "Prompt Timezone",
+                "description": "Optional IANA timezone for current time in prompt (e.g. America/Phoenix, Asia/Karachi; blank = device local)"
+              },
               "allow_running_in_background": {
                 "name": "Allow Running in Background",
-                "description": "Allows Auto Reply to run in the background. Note: This will significantly drain your battery"
+                "description": "Keep Snapchat duplex connection active in background so Auto Reply can trigger while screen is off"
               },
-              "cooldown_seconds": {
-                "name": "Cooldown Seconds",
-                "description": "Minimum time between auto-replies to the same conversation (in seconds)"
-              },
-              "message_age_threshold": {
-                "name": "Message Age Threshold",
-                "description": "Only reply to messages received within this timeframe (in seconds)"
-              },
-              "ai_config": {
-                "name": "AI Configuration",
-                "description": "Settings for AI-powered auto-replies",
-                "properties": {
-                  "enable_ai_replies": {
-                    "name": "Enable AI Replies",
-                    "description": "Use AI to generate intelligent auto-replies instead of template messages"
-                  },
-                  "ai_provider": {
-                    "name": "AI Provider",
-                    "description": "Select which AI service to use for generating replies"
-                  },
-                  "ai_endpoint_url": {
-                    "name": "AI Endpoint URL",
-                    "description": "API endpoint URL for the AI service (e.g., OpenAI, local AI server)"
-                  },
-                  "ai_model": {
-                    "name": "AI Model",
-                    "description": "AI model to use for generating replies (e.g., gpt-3.5-turbo, gpt-4)"
-                  },
-                  "ai_api_key": {
-                    "name": "AI API Key",
-                    "description": "API key(s) for the AI service. Supports multiple keys (comma or newline separated) for automatic rotation on quota/RPM limits"
-                  },
-                  "ai_system_prompt": {
-                    "name": "AI System Prompt",
-                    "description": "System prompt that defines the AI's personality and behavior"
-                  },
-                  "ai_max_tokens": {
-                    "name": "AI Max Tokens",
-                    "description": "Maximum number of tokens (words) the AI can use in responses"
-                  },
-                  "ai_temperature": {
-                    "name": "AI Temperature",
-                    "description": "Controls randomness in AI responses (0.0 = deterministic, 2.0 = very random)"
-                  },
-                  "ai_context_length": {
-                    "name": "AI Context Length",
-                    "description": "Number of previous messages to include as context for AI responses"
-                  },
-                  "ai_personality_traits": {
-                    "name": "AI Personality Traits",
-                    "description": "Comma-separated personality traits for the AI (e.g., friendly, casual, helpful)"
-                  },
-                  "ai_response_style": {
-                    "name": "AI Response Style",
-                    "description": "Overall style for AI responses"
-                  },
-                  "ai_response_language": {
-                    "name": "AI Response Language",
-                    "description": "Language for AI responses (auto = same as received message)"
-                  },
-                  "ai_use_conversation_history": {
-                    "name": "Use Conversation History",
-                    "description": "Include previous messages as context for more relevant AI responses"
-                  },
-                  "ai_include_friend_info": {
-                    "name": "Include Friend Info",
-                    "description": "Include friend's name and other available info in AI context"
-                  },
-                  "ai_fallback_to_template": {
-                    "name": "Fallback to Template",
-                    "description": "Use template messages if AI fails to generate a response"
-                  },
-                  "ai_request_timeout": {
-                    "name": "AI Request Timeout",
-                    "description": "Maximum time to wait for AI response (in seconds)"
-                  },
-                  "ai_retry_attempts": {
-                    "name": "AI Retry Attempts",
-                    "description": "Number of times to retry AI requests if they fail"
-                  },
-                  "ai_enable_media_vision": {
-                    "name": "Incoming Photo/Snap Vision",
-                    "description": "Allow Gemini to see incoming photo snaps and gallery photos (OFF = text only)"
-                  },
-                  "ai_key_rpm_limit": {
-                    "name": "Per-Key RPM Limit",
-                    "description": "Maximum requests per minute allowed per API key before rotating or waiting"
-                  },
-                  "ai_min_delay_seconds": {
-                    "name": "Min Reply Delay (s)",
-                    "description": "Minimum wait before replying so multiple quick messages get batched together"
-                  },
-                  "ai_max_delay_seconds": {
-                    "name": "Max Reply Delay (s)",
-                    "description": "Maximum random wait before replying (simulates natural human response timing)"
-                  },
-                  "ai_send_typing_indicator": {
-                    "name": "Show Typing While Replying",
-                    "description": "Send a typing notification during the response delay (respects Hide Typing Indicator)"
-                  },
-                  "ai_mark_as_read": {
-                    "name": "Mark Chat as Read After Reply",
-                    "description": "Automatically mark the incoming message as read after the AI sends its reply"
-                  },
-                  "ai_max_response_chars": {
-                    "name": "Max Reply Characters",
-                    "description": "Trim AI responses longer than this character limit (0 = unlimited)"
-                  },
-                  "ai_timezone": {
-                    "name": "Prompt Timezone",
-                    "description": "Optional IANA timezone for current time in AI prompt (e.g. America/Phoenix, Asia/Karachi; blank = device local)"
-                  },
-                  "ai_notify_errors": {
-                    "name": "Show AI Key/Error Alerts",
-                    "description": "Show in-app toast alerts when an API key is invalid, rate-limited, or exhausted"
-                  }
-                }
-              },
-              "auto_trigger_config": {
-                "name": "Auto Trigger Configuration",
-                "description": "Settings for auto-reply triggers and message templates",
-                "properties": {
-                  "friendSpecificGreeting": {
-                    "name": "Friend Specific Greeting",
-                    "description": "Add friend's name to auto-replies for personalization"
-                  },
-                  "friendGreeting": {
-                    "name": "Friend Greeting",
-                    "description": "Greeting text to use when friend specific greeting is enabled"
-                  },
-                  "auto_reply_content_types": {
-                    "name": "Auto Reply Triggers",
-                    "description": "Select which message types should trigger auto-replies"
-                  },
-                  "chat_messages": {
-                    "name": "Chat Message Replies",
-                    "description": "Auto-reply messages for text chat messages"
-                  },
-                  "snap_messages": {
-                    "name": "Snap Replies",
-                    "description": "Auto-reply messages for snaps"
-                  },
-                  "story_share_messages": {
-                    "name": "Story Share Replies",
-                    "description": "Auto-reply messages for story shares"
-                  },
-                  "story_reply_messages": {
-                    "name": "Story Reply Responses",
-                    "description": "Auto-reply messages for story replies"
-                  },
-                  "external_media_messages": {
-                    "name": "External Media Replies",
-                    "description": "Auto-reply messages for external media"
-                  },
-                  "voice_note_messages": {
-                    "name": "Voice Note Replies",
-                    "description": "Auto-reply messages for voice notes"
-                  },
-                  "sticker_messages": {
-                    "name": "Sticker Replies",
-                    "description": "Auto-reply messages for stickers"
-                  },
-                  "tiny_snap_messages": {
-                    "name": "Tiny Snap Replies",
-                    "description": "Auto-reply messages for tiny snaps"
-                  },
-                  "map_reaction_messages": {
-                    "name": "Map Reaction Replies",
-                    "description": "Auto-reply messages for map reactions"
-                  },
-                  "half_swipe_messages": {
-                    "name": "Half Swipe Messages",
-                    "description": "Auto-reply messages for half swipes"
-                  }
-                }
+              "ai_notify_errors": {
+                "name": "Show Key/Error Alerts",
+                "description": "Show in-app toast alerts when an API key is invalid, rate-limited, or exhausted"
               }
             }
           },

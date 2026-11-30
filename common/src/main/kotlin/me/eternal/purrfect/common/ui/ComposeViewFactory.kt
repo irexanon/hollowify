@@ -38,6 +38,8 @@ fun createComposeView(
     val lifecycleOwner = OverlayLifecycleOwner().apply {
         performRestore(null)
         handleLifecycleEvent(Lifecycle.Event.ON_CREATE)
+        handleLifecycleEvent(Lifecycle.Event.ON_START)
+        handleLifecycleEvent(Lifecycle.Event.ON_RESUME)
     }
     setViewTreeLifecycleOwner(lifecycleOwner)
     setViewTreeSavedStateRegistryOwner(lifecycleOwner)

@@ -387,6 +387,12 @@ class AlertDialogs(
     fun KeyboardInputDialog(property: PropertyPair<*>, dismiss: () -> Unit = {}) {
         val focusRequester = remember { FocusRequester() }
         val context = LocalContext.current
+        val clipboardManager = remember(context) {
+            context.getSystemService(Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+        }
+        val isNumeric = property.key.params.digitsOnlyInput ||
+            property.key.dataType.type == DataProcessors.Type.INTEGER ||
+            property.key.dataType.type == DataProcessors.Type.FLOAT
 
         DefaultDialogCard {
             var fieldValue by remember {
@@ -399,13 +405,15 @@ class AlertDialogs(
                 })
             }
 
-            TextField(
+            LaunchedEffect(Unit) {
+                delay(120)
+                runCatching { focusRequester.requestFocus() }
+            }
+
+            OutlinedTextField(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(all = 10.dp)
-                    .onGloballyPositioned {
-                        focusRequester.requestFocus()
-                    }
+                    .padding(horizontal = 8.dp, vertical = 6.dp)
                     .focusRequester(focusRequester),
                 value = fieldValue,
                 onValueChange = { newVal ->
@@ -425,8 +433,60 @@ class AlertDialogs(
                     property.key.dataType.type == DataProcessors.Type.FLOAT -> KeyboardOptions(keyboardType = KeyboardType.Decimal)
                     else -> KeyboardOptions(keyboardType = KeyboardType.Text)
                 },
-                singleLine = true
+                singleLine = isNumeric,
+                minLines = if (isNumeric) 1 else 3,
+                maxLines = if (isNumeric) 1 else 8,
+                shape = RoundedCornerShape(12.dp)
             )
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                FilledTonalButton(
+                    onClick = {
+                        val clip = clipboardManager?.primaryClip
+                        val clipText = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()
+                        if (clipText.isBlank()) {
+                            Toast.makeText(context, "Clipboard is empty", Toast.LENGTH_SHORT).show()
+                            return@FilledTonalButton
+                        }
+                        val sanitized = if (property.key.params.digitsOnlyInput) clipText.filter { it.isDigit() } else clipText
+                        val start = fieldValue.selection.min.coerceIn(0, fieldValue.text.length)
+                        val end = fieldValue.selection.max.coerceIn(start, fieldValue.text.length)
+                        val merged = fieldValue.text.replaceRange(start, end, sanitized)
+                        val cursor = (start + sanitized.length).coerceAtMost(merged.length)
+                        fieldValue = TextFieldValue(text = merged, selection = TextRange(cursor))
+                    },
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                ) {
+                    Icon(Icons.Filled.ContentPaste, contentDescription = "Paste", modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text("Paste", fontSize = 12.sp)
+                }
+                if (fieldValue.text.isNotEmpty()) {
+                    FilledTonalButton(
+                        onClick = {
+                            clipboardManager?.setPrimaryClip(android.content.ClipData.newPlainText("Hollowify", fieldValue.text))
+                            Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
+                        },
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Icon(Icons.Filled.ContentCopy, contentDescription = "Copy", modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text("Copy", fontSize = 12.sp)
+                    }
+                    TextButton(
+                        onClick = { fieldValue = TextFieldValue("") },
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                    ) {
+                        Text("Clear", fontSize = 12.sp)
+                    }
+                }
+            }
 
             Row(
                 modifier = Modifier
@@ -525,26 +585,81 @@ class AlertDialogs(
     @Composable
     fun RawInputDialog(onDismiss: () -> Unit, onConfirm: (value: String) -> Unit) {
         val focusRequester = remember { FocusRequester() }
+        val context = LocalContext.current
+        val clipboardManager = remember(context) {
+            context.getSystemService(Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+        }
 
         DefaultDialogCard {
-            val fieldValue = remember {
+            var fieldValue by remember {
                 mutableStateOf(TextFieldValue())
             }
 
-            TextField(
+            LaunchedEffect(Unit) {
+                delay(120)
+                runCatching { focusRequester.requestFocus() }
+            }
+
+            OutlinedTextField(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(all = 10.dp)
-                    .onGloballyPositioned {
-                        focusRequester.requestFocus()
-                    }
+                    .padding(horizontal = 8.dp, vertical = 6.dp)
                     .focusRequester(focusRequester),
-                value = fieldValue.value,
-                onValueChange = {
-                    fieldValue.value = it
-                },
-                singleLine = true
+                value = fieldValue,
+                onValueChange = { fieldValue = it },
+                singleLine = false,
+                minLines = 2,
+                maxLines = 6,
+                shape = RoundedCornerShape(12.dp)
             )
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 8.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                FilledTonalButton(
+                    onClick = {
+                        val clip = clipboardManager?.primaryClip
+                        val clipText = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()
+                        if (clipText.isBlank()) {
+                            Toast.makeText(context, "Clipboard is empty", Toast.LENGTH_SHORT).show()
+                            return@FilledTonalButton
+                        }
+                        val start = fieldValue.selection.min.coerceIn(0, fieldValue.text.length)
+                        val end = fieldValue.selection.max.coerceIn(start, fieldValue.text.length)
+                        val merged = fieldValue.text.replaceRange(start, end, clipText)
+                        val cursor = (start + clipText.length).coerceAtMost(merged.length)
+                        fieldValue = TextFieldValue(text = merged, selection = TextRange(cursor))
+                    },
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                ) {
+                    Icon(Icons.Filled.ContentPaste, contentDescription = "Paste", modifier = Modifier.size(16.dp))
+                    Spacer(Modifier.width(4.dp))
+                    Text("Paste", fontSize = 12.sp)
+                }
+                if (fieldValue.text.isNotEmpty()) {
+                    FilledTonalButton(
+                        onClick = {
+                            clipboardManager?.setPrimaryClip(android.content.ClipData.newPlainText("Hollowify", fieldValue.text))
+                            Toast.makeText(context, "Copied", Toast.LENGTH_SHORT).show()
+                        },
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Icon(Icons.Filled.ContentCopy, contentDescription = "Copy", modifier = Modifier.size(16.dp))
+                        Spacer(Modifier.width(4.dp))
+                        Text("Copy", fontSize = 12.sp)
+                    }
+                    TextButton(
+                        onClick = { fieldValue = TextFieldValue("") },
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                    ) {
+                        Text("Clear", fontSize = 12.sp)
+                    }
+                }
+            }
 
             Row(
                 modifier = Modifier
@@ -557,7 +672,7 @@ class AlertDialogs(
                 }
                 Button(
                     onClick = {
-                        onConfirm(fieldValue.value.text)
+                        onConfirm(fieldValue.text)
                     }
                 ) {
                     Text(text = translation["button.ok"])

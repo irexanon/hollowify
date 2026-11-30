@@ -600,7 +600,18 @@ class FriendFeedInfoMenu : AbstractMenu() {
                 createComposeAlertDialog(mainActivity) { alertDialog ->
                     PurrfectOverlayTheme(this@FriendFeedInfoMenu.context) {
                         val skin = LocalPurrfectSkin.current
-                        var roleInput by remember { mutableStateOf(existingRole) }
+                        val localCtx = LocalContext.current
+                        val clipboardManager = remember(localCtx) {
+                            localCtx.getSystemService(android.content.Context.CLIPBOARD_SERVICE) as? android.content.ClipboardManager
+                        }
+                        var roleInput by remember {
+                            mutableStateOf(
+                                androidx.compose.ui.text.input.TextFieldValue(
+                                    text = existingRole,
+                                    selection = androidx.compose.ui.text.TextRange(existingRole.length)
+                                )
+                            )
+                        }
 
                         PurrfectGlassCard(
                             modifier = Modifier
@@ -614,7 +625,7 @@ class FriendFeedInfoMenu : AbstractMenu() {
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(top = 4.dp),
-                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                                verticalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
                                 Text(
                                     text = "Leave blank or tap Reset to use your global default prompt. Saving resets this chat's AI history.",
@@ -633,8 +644,57 @@ class FriendFeedInfoMenu : AbstractMenu() {
                                             color = skin.textSecondary.copy(alpha = 0.7f)
                                         )
                                     },
+                                    minLines = 3,
                                     maxLines = 8
                                 )
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    FilledTonalButton(
+                                        onClick = {
+                                            val clip = clipboardManager?.primaryClip
+                                            val clipText = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(localCtx)?.toString().orEmpty()
+                                            if (clipText.isBlank()) {
+                                                context.shortToast("Clipboard is empty")
+                                                return@FilledTonalButton
+                                            }
+                                            val start = roleInput.selection.min.coerceIn(0, roleInput.text.length)
+                                            val end = roleInput.selection.max.coerceIn(start, roleInput.text.length)
+                                            val merged = roleInput.text.replaceRange(start, end, clipText)
+                                            val cursor = (start + clipText.length).coerceAtMost(merged.length)
+                                            roleInput = androidx.compose.ui.text.input.TextFieldValue(
+                                                text = merged,
+                                                selection = androidx.compose.ui.text.TextRange(cursor)
+                                            )
+                                        },
+                                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                                    ) {
+                                        Icon(Icons.Outlined.ContentPaste, contentDescription = "Paste", modifier = Modifier.size(16.dp))
+                                        Spacer(Modifier.width(4.dp))
+                                        Text("Paste", fontSize = 12.sp)
+                                    }
+                                    if (roleInput.text.isNotEmpty()) {
+                                        FilledTonalButton(
+                                            onClick = {
+                                                clipboardManager?.setPrimaryClip(android.content.ClipData.newPlainText("AI Role", roleInput.text))
+                                                context.shortToast("Copied")
+                                            },
+                                            contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                                        ) {
+                                            Icon(Icons.Outlined.ContentCopy, contentDescription = "Copy", modifier = Modifier.size(16.dp))
+                                            Spacer(Modifier.width(4.dp))
+                                            Text("Copy", fontSize = 12.sp)
+                                        }
+                                        TextButton(
+                                            onClick = { roleInput = androidx.compose.ui.text.input.TextFieldValue("") },
+                                            contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp)
+                                        ) {
+                                            Text("Clear", fontSize = 12.sp, color = skin.textSecondary)
+                                        }
+                                    }
+                                }
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
                                     horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
@@ -661,7 +721,7 @@ class FriendFeedInfoMenu : AbstractMenu() {
                                         }
                                     }
                                     Button(onClick = {
-                                        val trimmed = roleInput.trim()
+                                        val trimmed = roleInput.text.trim()
                                         alertDialog.dismiss()
                                         context.coroutineScope.launch(Dispatchers.IO) {
                                             autoReply.setCustomRole(conversationId, trimmed.ifBlank { null })
@@ -723,8 +783,7 @@ class FriendFeedInfoMenu : AbstractMenu() {
                 val showMarkSnaps = friendFeedMenuOptions.contains("mark_snaps_as_seen")
                 val showMarkChat = friendFeedMenuOptions.contains("mark_chat_as_read")
                 val showMarkStories = targetUser != null && friendFeedMenuOptions.contains("mark_stories_as_seen_locally")
-                val showAiControls = context.config.messaging.autoReply.globalState == true &&
-                    context.config.messaging.autoReply.aiConfig.enableAiReplies.get()
+                val showAiControls = context.config.messaging.autoReply.globalState == true
 
                 if (showPreview) {
                     ListButton(

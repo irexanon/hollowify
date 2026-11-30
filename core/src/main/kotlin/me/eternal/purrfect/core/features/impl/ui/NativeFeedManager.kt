@@ -100,9 +100,7 @@ class NativeFeedManager : Feature("NativeFeedManager") {
     )
 
     private data class AdapterSubjectBinding(
-        val adapterRef: WeakReference<Any>,
-        val subjectField: Field,
-        val getValueMethod: Method,
+        val subjectRef: WeakReference<Any>,
         val onNextMethod: Method,
     )
 
@@ -110,6 +108,7 @@ class NativeFeedManager : Feature("NativeFeedManager") {
         val observerRef: WeakReference<Any>,
         val onNextMethod: Method,
         val lock: Any = Any(),
+        @Volatile var isFeedListStream: Boolean = false,
     )
 
     private enum class ConfirmActionType {
@@ -171,6 +170,9 @@ class NativeFeedManager : Feature("NativeFeedManager") {
     private var sectionMapperFeedEntryField: String? = null
 
     @Volatile
+    private var sectionMapperViewModelClass: Class<*>? = null
+
+    @Volatile
     private var sectionMapperListWrapperClass: Class<*>? = null
 
     @Volatile
@@ -179,8 +181,7 @@ class NativeFeedManager : Feature("NativeFeedManager") {
     @Volatile
     private var sectionMapperListWrapperCtor: Constructor<*>? = null
 
-    @Volatile
-    private var recyclerAdapterBinding: AdapterSubjectBinding? = null
+    private val adapterSubjects = CopyOnWriteArrayList<AdapterSubjectBinding>()
 
     @Volatile
     private var feedRecyclerViewRef: WeakReference<ViewGroup>? = null
@@ -189,7 +190,12 @@ class NativeFeedManager : Feature("NativeFeedManager") {
     private var lastRawFeedWrapper: Any? = null
 
     @Volatile
+    private var lastRawFeedItems: List<Any?>? = null
+
+    @Volatile
     private var lastSortMatchCount: Int = 0
+
+    private val isRebuildingSortedWrapper = ThreadLocal.withInitial { false }
 
     private val activeFeedObservers = CopyOnWriteArrayList<FeedObserverEntry>()
 
@@ -202,6 +208,9 @@ class NativeFeedManager : Feature("NativeFeedManager") {
     private val tr get() = context.translation
 
     override fun init() {
+        // Attach FriendsFeedSection & LTa wrapper hooks immediately in init() BEFORE Snapchat constructs the Feed!
+        installFeedSectionSortingHooks()
+
         onNextActivityCreate {
             // Backup capture of FriendRelationshipChanger in case AddFriendSourceSpoof did not run
             context.mappings.useMapper(FriendRelationshipChangerMapper::class) {
@@ -244,121 +253,7 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                 }
             }
 
-            // 2. Hook FriendsFeedSection.t() AFTER to intercept Observable emissions and sort items live
-            context.mappings.useMapper(FriendsFeedSectionMapper::class) {
-                if (classReference.get() == null || feedObservableMethod.get() == null) {
-                    runCatching { context.mappings.refresh() }.onFailure {
-                        context.log.error("Failed to refresh mappings for NativeFeedManager section", it)
-                    }
-                    classLoader = context.androidContext.classLoader
-                }
-
-                sectionMapperViewModelInnerField = viewModelInnerField.get()
-                sectionMapperConversationIdField = conversationIdField.get()
-                sectionMapperInteractionStateField = interactionStateField.get()
-                sectionMapperFeedEntryHolderField = feedEntryHolderField.get()
-                sectionMapperFeedEntryField = feedEntryField.get()
-                sectionMapperListWrapperClass = listWrapperClass.getAsClass()
-                sectionMapperListWrapperField = listWrapperField.get()
-                sectionMapperListWrapperCtor = sectionMapperListWrapperClass?.constructors?.firstOrNull {
-                    it.parameterTypes.size == 1 && it.parameterTypes[0] == List::class.java
-                }
-
-                val sectionClass = classReference.get() ?: return@useMapper
-                val obsMethodName = feedObservableMethod.get()?.toString() ?: return@useMapper
-
-                val classLoader = context.androidContext.classLoader
-                val obsMapClass = runCatching {
-                    classLoader.loadClass("io.reactivex.rxjava3.internal.operators.observable.ObservableMap")
-                }.getOrNull() ?: return@useMapper
-                val obsSourceClass = runCatching {
-                    classLoader.loadClass("io.reactivex.rxjava3.core.ObservableSource")
-                }.getOrNull() ?: return@useMapper
-                val rxObserverClass = runCatching {
-                    classLoader.loadClass("io.reactivex.rxjava3.core.Observer")
-                }.getOrNull() ?: return@useMapper
-                val rxFunctionClass = runCatching {
-                    classLoader.loadClass("io.reactivex.rxjava3.functions.Function")
-                }.getOrNull() ?: return@useMapper
-                val obsMapCtor = runCatching {
-                    obsMapClass.getConstructor(obsSourceClass, rxFunctionClass)
-                }.getOrNull() ?: return@useMapper
-                val subscribeMethod = obsSourceClass.declaredMethods.firstOrNull {
-                    it.parameterCount == 1
-                } ?: return@useMapper
-                val observerOnNextMethod = rxObserverClass.methods.firstOrNull {
-                    it.name == "onNext" && it.parameterCount == 1
-                } ?: return@useMapper
-
-                sectionClass.hook(obsMethodName, HookStage.AFTER) { param ->
-                    val originalObservable = param.getResult() ?: return@hook
-
-                    // Wrap ObservableSource so we capture downstream MapObserver + latest raw feed list
-                    val sourceProxy = Proxy.newProxyInstance(
-                        classLoader,
-                        arrayOf(obsSourceClass)
-                    ) { _, method, args ->
-                        if (method.name == subscribeMethod.name && args?.size == 1 && args[0] != null) {
-                            val downstreamObserver = args[0]
-                            val entry = FeedObserverEntry(
-                                observerRef = WeakReference(downstreamObserver),
-                                onNextMethod = observerOnNextMethod
-                            )
-                            activeFeedObservers.removeIf { it.observerRef.get() == null }
-                            activeFeedObservers.add(entry)
-
-                            val forwardingObserver = Proxy.newProxyInstance(
-                                classLoader,
-                                arrayOf(rxObserverClass)
-                            ) { _, obsMethod, obsArgs ->
-                                when (obsMethod.name) {
-                                    "onNext" -> {
-                                        val raw = obsArgs?.getOrNull(0)
-                                        if (raw != null) {
-                                            lastRawFeedWrapper = raw
-                                        }
-                                        synchronized(entry.lock) {
-                                            obsMethod.invoke(downstreamObserver, *(obsArgs ?: emptyArray()))
-                                        }
-                                    }
-                                    "onComplete", "onError" -> {
-                                        activeFeedObservers.remove(entry)
-                                        synchronized(entry.lock) {
-                                            obsMethod.invoke(downstreamObserver, *(obsArgs ?: emptyArray()))
-                                        }
-                                    }
-                                    else -> obsMethod.invoke(downstreamObserver, *(obsArgs ?: emptyArray()))
-                                }
-                            }
-                            subscribeMethod.invoke(originalObservable, forwardingObserver)
-                        } else {
-                            method.invoke(originalObservable, *(args ?: emptyArray()))
-                        }
-                    }
-
-                    val proxyFunction = Proxy.newProxyInstance(
-                        classLoader,
-                        arrayOf(rxFunctionClass)
-                    ) { _, method, args ->
-                        if (method.name == "apply") {
-                            val rawWrapper = args?.getOrNull(0)
-                            if (rawWrapper != null) {
-                                lastRawFeedWrapper = rawWrapper
-                            }
-                            applySortToWrapper(rawWrapper)
-                        } else {
-                            null
-                        }
-                    }
-                    runCatching {
-                        param.setResult(obsMapCtor.newInstance(sourceProxy, proxyFunction))
-                    }.onFailure {
-                        context.log.error("Failed to wrap FriendsFeedSection observable", it)
-                    }
-                }
-            }
-
-            // 3. Track bound rows, paint selection highlight, and capture RecyclerView Adapter BehaviorSubject
+            // 2. Track bound rows, paint selection highlight, and capture RecyclerView Adapter BehaviorSubjects
             context.event.subscribe(BindViewEvent::class) { event ->
                 val conversationId = event.getFeedConversationId() ?: return@subscribe
                 val view = event.view
@@ -369,13 +264,176 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                     trackedRowViews[view] = conversationId
                 }
 
-                if (recyclerAdapterBinding?.adapterRef?.get() == null) {
+                if (feedRecyclerViewRef?.get() == null || adapterSubjects.isEmpty()) {
                     tryCaptureRecyclerAdapter(view)
                 }
 
                 val selected = isSelectionMode && selectedConversations.containsKey(conversationId)
                 updateViewHighlight(view, selected)
             }
+        }
+    }
+
+    private fun installFeedSectionSortingHooks() {
+        context.mappings.useMapper(FriendsFeedSectionMapper::class) {
+            if (classReference.get() == null || feedObservableMethod.get() == null || listWrapperClass.getAsClass() == null) {
+                runCatching { context.mappings.refresh() }.onFailure {
+                    context.log.error("Failed to refresh mappings for NativeFeedManager section", it)
+                }
+                classLoader = context.androidContext.classLoader
+            }
+
+            sectionMapperViewModelClass = viewModelClass.getAsClass()
+            sectionMapperViewModelInnerField = viewModelInnerField.get()
+            sectionMapperConversationIdField = conversationIdField.get()
+            sectionMapperInteractionStateField = interactionStateField.get()
+            sectionMapperFeedEntryHolderField = feedEntryHolderField.get()
+            sectionMapperFeedEntryField = feedEntryField.get()
+            sectionMapperListWrapperClass = listWrapperClass.getAsClass()
+            sectionMapperListWrapperField = listWrapperField.get()
+            sectionMapperListWrapperCtor = sectionMapperListWrapperClass?.constructors?.firstOrNull {
+                it.parameterTypes.size == 1 && it.parameterTypes[0] == List::class.java
+            }
+
+            // Layer A: Hook LTa(List) constructor BEFORE so EVERY feed list created by Snapchat
+            // (initial load, Shortcut click, live snap arrival) records pristine native order and sorts if active!
+            sectionMapperListWrapperClass?.let { wrapperCls ->
+                runCatching {
+                    wrapperCls.hookConstructor(HookStage.BEFORE) { param ->
+                        if (isRebuildingSortedWrapper.get() == true) return@hookConstructor
+                        if (param.args().size != 1) return@hookConstructor
+                        val incomingList = param.argNullable<Any>(0) as? List<*> ?: return@hookConstructor
+                        if (!looksLikeFeedItemList(incomingList)) return@hookConstructor
+
+                        // Always capture the raw unsorted list from Snapchat
+                        lastRawFeedItems = ArrayList(incomingList)
+                        if (sortMode != SortMode.DEFAULT && incomingList.size > 1) {
+                            param.setArg(0, sortFeedItemList(incomingList))
+                        }
+                    }
+                    context.log.info("NativeFeedManager: hooked feed list wrapper ctor ${wrapperCls.name}")
+                }.onFailure {
+                    context.log.warn("NativeFeedManager: failed to hook wrapper ctor: ${it.message}")
+                }
+            }
+
+            // Layer B: Hook ALL zero-arg () -> Observable methods on FriendsFeedSection so we never miss
+            // the live feed Observable even if the section exposes multiple Observable getters!
+            val sectionClass = classReference.get() ?: return@useMapper
+            val classLoader = context.androidContext.classLoader
+            val obsClass = runCatching {
+                classLoader.loadClass("io.reactivex.rxjava3.core.Observable")
+            }.getOrNull() ?: return@useMapper
+            val obsMapClass = runCatching {
+                classLoader.loadClass("io.reactivex.rxjava3.internal.operators.observable.ObservableMap")
+            }.getOrNull() ?: return@useMapper
+            val obsSourceClass = runCatching {
+                classLoader.loadClass("io.reactivex.rxjava3.core.ObservableSource")
+            }.getOrNull() ?: return@useMapper
+            val rxObserverClass = runCatching {
+                classLoader.loadClass("io.reactivex.rxjava3.core.Observer")
+            }.getOrNull() ?: return@useMapper
+            val rxFunctionClass = runCatching {
+                classLoader.loadClass("io.reactivex.rxjava3.functions.Function")
+            }.getOrNull() ?: return@useMapper
+            val obsMapCtor = runCatching {
+                obsMapClass.getConstructor(obsSourceClass, rxFunctionClass)
+            }.getOrNull() ?: return@useMapper
+            val subscribeMethod = obsSourceClass.declaredMethods.firstOrNull {
+                it.parameterCount == 1
+            } ?: return@useMapper
+            val observerOnNextMethod = rxObserverClass.methods.firstOrNull {
+                it.name == "onNext" && it.parameterCount == 1
+            } ?: return@useMapper
+
+            val candidateMethodNames = LinkedHashSet<String>()
+            feedObservableMethod.get()?.toString()?.takeIf { it.isNotBlank() }?.let { candidateMethodNames.add(it) }
+            (sectionClass.declaredMethods.toList() + sectionClass.methods.toList()).forEach { m ->
+                if (!ReflectModifier.isStatic(m.modifiers) &&
+                    m.parameterCount == 0 &&
+                    obsClass.isAssignableFrom(m.returnType)
+                ) {
+                    candidateMethodNames.add(m.name)
+                }
+            }
+
+            candidateMethodNames.forEach { methodName ->
+                runCatching {
+                    sectionClass.hook(methodName, HookStage.AFTER) { param ->
+                        val originalObservable = param.getResult() ?: return@hook
+                        if (!obsSourceClass.isInstance(originalObservable)) return@hook
+
+                        val sourceProxy = Proxy.newProxyInstance(
+                            classLoader,
+                            arrayOf(obsSourceClass)
+                        ) { _, method, args ->
+                            if (method.name == subscribeMethod.name && args?.size == 1 && args[0] != null) {
+                                val downstreamObserver = args[0]
+                                val entry = FeedObserverEntry(
+                                    observerRef = WeakReference(downstreamObserver),
+                                    onNextMethod = observerOnNextMethod
+                                )
+                                activeFeedObservers.removeIf { it.observerRef.get() == null }
+                                activeFeedObservers.add(entry)
+
+                                val forwardingObserver = Proxy.newProxyInstance(
+                                    classLoader,
+                                    arrayOf(rxObserverClass)
+                                ) { _, obsMethod, obsArgs ->
+                                    when (obsMethod.name) {
+                                        "onNext" -> {
+                                            val raw = obsArgs?.getOrNull(0)
+                                            if (raw != null && isFeedWrapper(raw)) {
+                                                entry.isFeedListStream = true
+                                                lastRawFeedWrapper = raw
+                                            }
+                                            synchronized(entry.lock) {
+                                                obsMethod.invoke(downstreamObserver, *(obsArgs ?: emptyArray()))
+                                            }
+                                        }
+                                        "onComplete", "onError" -> {
+                                            activeFeedObservers.remove(entry)
+                                            synchronized(entry.lock) {
+                                                obsMethod.invoke(downstreamObserver, *(obsArgs ?: emptyArray()))
+                                            }
+                                        }
+                                        else -> obsMethod.invoke(downstreamObserver, *(obsArgs ?: emptyArray()))
+                                    }
+                                }
+                                subscribeMethod.invoke(originalObservable, forwardingObserver)
+                            } else {
+                                method.invoke(originalObservable, *(args ?: emptyArray()))
+                            }
+                        }
+
+                        val proxyFunction = Proxy.newProxyInstance(
+                            classLoader,
+                            arrayOf(rxFunctionClass)
+                        ) { _, method, args ->
+                            if (method.name == "apply") {
+                                val rawWrapper = args?.getOrNull(0)
+                                if (rawWrapper != null && isFeedWrapper(rawWrapper)) {
+                                    lastRawFeedWrapper = rawWrapper
+                                    applySortToWrapper(rawWrapper)
+                                } else {
+                                    rawWrapper
+                                }
+                            } else {
+                                null
+                            }
+                        }
+
+                        runCatching {
+                            param.setResult(obsMapCtor.newInstance(sourceProxy, proxyFunction))
+                        }.onFailure {
+                            context.log.error("Failed to wrap FriendsFeedSection.$methodName observable", it)
+                        }
+                    }
+                }.onFailure {
+                    context.log.warn("NativeFeedManager could not hook FriendsFeedSection.$methodName: ${it.message}")
+                }
+            }
+            context.log.info("NativeFeedManager: hooked ${sectionClass.name} methods=$candidateMethodNames")
         }
     }
 
@@ -451,9 +509,133 @@ class NativeFeedManager : Feature("NativeFeedManager") {
         }
     }
 
+    private fun looksLikeFeedItemList(list: List<*>): Boolean {
+        if (list.isEmpty()) return false
+        val vmClass = sectionMapperViewModelClass
+        var checked = 0
+        for (item in list) {
+            if (item == null) continue
+            if (vmClass != null && vmClass.isInstance(item)) return true
+            if (extractConversationIdFromViewModel(item) != null) return true
+            checked++
+            if (checked >= 4) break
+        }
+        return false
+    }
+
+    private fun extractListFromWrapper(wrapper: Any?): List<Any?>? {
+        if (wrapper == null) return null
+        if (wrapper is List<*>) return wrapper
+        val wrapperCls = sectionMapperListWrapperClass
+        val fieldName = sectionMapperListWrapperField
+        if (wrapperCls != null && fieldName != null && wrapperCls.isInstance(wrapper)) {
+            @Suppress("UNCHECKED_CAST")
+            return wrapper.getObjectFieldOrNull(fieldName) as? List<Any?>
+        }
+        return null
+    }
+
+    private fun isFeedWrapper(obj: Any?): Boolean {
+        val list = extractListFromWrapper(obj) ?: return false
+        return looksLikeFeedItemList(list)
+    }
+
+    private fun buildWrapperWithoutHook(items: List<Any?>): Any? {
+        val ctor = sectionMapperListWrapperCtor ?: return null
+        isRebuildingSortedWrapper.set(true)
+        return try {
+            runCatching { ctor.newInstance(ArrayList(items)) }.getOrNull()
+        } finally {
+            isRebuildingSortedWrapper.set(false)
+        }
+    }
+
+    private fun extractRxSubjectValue(subject: Any): Any? {
+        // 1. Try AtomicReference field directly (works even when BehaviorSubject.getValue() is R8-obfuscated)
+        var cls: Class<*>? = subject.javaClass
+        while (cls != null && cls != Any::class.java) {
+            for (f in cls.declaredFields) {
+                if (java.util.concurrent.atomic.AtomicReference::class.java.isAssignableFrom(f.type)) {
+                    runCatching {
+                        f.isAccessible = true
+                        val ref = f.get(subject) as? java.util.concurrent.atomic.AtomicReference<*>
+                        val value = ref?.get()
+                        if (value != null && !value.javaClass.name.contains("NotificationLite")) {
+                            return value
+                        }
+                    }
+                }
+            }
+            cls = cls.superclass
+        }
+        // 2. Try zero-arg Object getters (getValue / U0)
+        for (name in listOf("getValue", "U0")) {
+            val m = runCatching { subject.javaClass.getMethod(name) }.getOrNull() ?: continue
+            if (m.parameterCount == 0) {
+                val v = runCatching { m.invoke(subject) }.getOrNull()
+                if (v != null) return v
+            }
+        }
+        return null
+    }
+
+    private fun collectFeedSubjectsFromAdapter(adapter: Any) {
+        val visited = java.util.IdentityHashMap<Any, Boolean>()
+        val found = mutableListOf<AdapterSubjectBinding>()
+
+        fun scan(obj: Any?, depth: Int) {
+            if (obj == null || depth > 2) return
+            if (visited.put(obj, true) != null) return
+            val clsName = obj.javaClass.name
+            if (clsName.startsWith("android.") || clsName.startsWith("java.") || clsName.startsWith("kotlin.")) return
+
+            if (clsName.contains("BehaviorSubject") || clsName.contains("Subject")) {
+                val onNext = obj.javaClass.methods.firstOrNull { it.name == "onNext" && it.parameterCount == 1 }
+                val currentVal = extractRxSubjectValue(obj)
+                if (onNext != null && currentVal != null && isFeedWrapper(currentVal)) {
+                    if (lastRawFeedItems == null) {
+                        extractListFromWrapper(currentVal)?.let { lastRawFeedItems = ArrayList(it) }
+                    }
+                    if (lastRawFeedWrapper == null) {
+                        lastRawFeedWrapper = currentVal
+                    }
+                    found.add(AdapterSubjectBinding(WeakReference(obj), onNext))
+                }
+                return
+            }
+
+            var c: Class<*>? = obj.javaClass
+            while (c != null && c != Any::class.java) {
+                if (c.name.startsWith("android.") || c.name.startsWith("java.")) break
+                for (f in c.declaredFields) {
+                    if (ReflectModifier.isStatic(f.modifiers)) continue
+                    val ft = f.type
+                    if (ft.isPrimitive || ft == String::class.java) continue
+                    runCatching {
+                        f.isAccessible = true
+                        val child = f.get(obj)
+                        if (child != null) {
+                            val cn = child.javaClass.name
+                            if (cn.contains("Subject") || depth < 2) {
+                                scan(child, depth + 1)
+                            }
+                        }
+                    }
+                }
+                c = c.superclass
+            }
+        }
+
+        scan(adapter, 0)
+        if (found.isNotEmpty()) {
+            adapterSubjects.clear()
+            adapterSubjects.addAll(found)
+        }
+    }
+
     private fun tryCaptureRecyclerAdapter(rowView: View) {
         var current: Any? = rowView.parent
-        repeat(6) {
+        repeat(8) {
             if (current == null) return@repeat
             val clsName = current!!::class.java.name
             if (clsName.contains("RecyclerView") && current is ViewGroup) {
@@ -462,25 +644,7 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                     it.name == "getAdapter" && it.parameterCount == 0
                 } ?: return
                 val adapter = runCatching { getAdapterMethod.invoke(current) }.getOrNull() ?: return
-                val subjectField = adapter::class.java.declaredFields.firstOrNull { field ->
-                    field.type.name == "io.reactivex.rxjava3.subjects.BehaviorSubject"
-                }?.apply { isAccessible = true } ?: return
-                val subject = runCatching { subjectField.get(adapter) }.getOrNull() ?: return
-                val getValueMethod = subject::class.java.methods.firstOrNull { m ->
-                    !ReflectModifier.isStatic(m.modifiers) &&
-                        m.parameterCount == 0 &&
-                        m.returnType == Any::class.java
-                } ?: return
-                val onNextMethod = subject::class.java.methods.firstOrNull { m ->
-                    m.name == "onNext" && m.parameterCount == 1
-                } ?: return
-
-                recyclerAdapterBinding = AdapterSubjectBinding(
-                    adapterRef = WeakReference(adapter),
-                    subjectField = subjectField,
-                    getValueMethod = getValueMethod,
-                    onNextMethod = onNextMethod
-                )
+                collectFeedSubjectsFromAdapter(adapter)
                 return
             }
             current = (current as? View)?.parent
@@ -498,61 +662,86 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                 }
                 scrollMethod?.invoke(rv, 0)
             }
-        }, 110L)
+        }, 120L)
     }
 
     private fun triggerFeedRefresh(scrollToTop: Boolean = false): Boolean {
-        var emittedUpstream = false
-        val raw = lastRawFeedWrapper
+        val mainActivity = context.mainActivity
+        activeFeedObservers.removeIf { it.observerRef.get() == null }
+        val streamObservers = activeFeedObservers.filter { it.isFeedListStream }
 
-        // Primary path: Re-emit latest raw feed wrapper through our wrapped FriendsFeedSection ObservableMap
-        // so applySortToWrapper() re-runs with the updated SortMode and flows straight into Snapchat DiffUtil!
-        if (raw != null) {
-            activeFeedObservers.removeIf { it.observerRef.get() == null }
-            for (entry in activeFeedObservers) {
-                val observer = entry.observerRef.get() ?: continue
-                runCatching {
-                    synchronized(entry.lock) {
-                        entry.onNextMethod.invoke(observer, raw)
-                    }
-                    emittedUpstream = true
-                }.onFailure {
-                    context.log.warn("NativeFeedManager upstream re-emit error: ${it.message}")
-                }
+        // Ensure adapter subjects are scanned if upstream observers weren't captured
+        if (streamObservers.isEmpty() && adapterSubjects.isEmpty()) {
+            feedRecyclerViewRef?.get()?.let { rv ->
+                val getAdapter = rv.javaClass.methods.firstOrNull { it.name == "getAdapter" && it.parameterCount == 0 }
+                val adapter = runCatching { getAdapter?.invoke(rv) }.getOrNull()
+                if (adapter != null) collectFeedSubjectsFromAdapter(adapter)
             }
         }
 
-        // Fallback path: transform RecyclerView adapter BehaviorSubject directly if upstream observers were absent
-        if (!emittedUpstream) {
-            val binding = recyclerAdapterBinding
-            val adapter = binding?.adapterRef?.get()
-            val mainActivity = context.mainActivity
-            if (binding != null && adapter != null && mainActivity != null) {
-                mainActivity.runOnUiThread {
+        val rawBaseWrapper = lastRawFeedWrapper ?: lastRawFeedItems?.let { buildWrapperWithoutHook(it) }
+        var emitted = false
+        var usedPath = "none"
+
+        // Path 1: Re-emit into live FriendsFeedSection ObservableMap observers (identical pipeline to clicking a Shortcut!)
+        if (rawBaseWrapper != null && streamObservers.isNotEmpty() && mainActivity != null) {
+            mainActivity.runOnUiThread {
+                for (entry in streamObservers) {
+                    val observer = entry.observerRef.get() ?: continue
                     runCatching {
-                        val subject = binding.subjectField.get(adapter) ?: return@runCatching
-                        val currentValue = binding.getValueMethod.invoke(subject) ?: return@runCatching
-                        val wrapperCls = sectionMapperListWrapperClass
-                        val toEmit = if (wrapperCls != null && wrapperCls.isInstance(currentValue)) {
-                            applySortToWrapper(raw ?: currentValue) ?: currentValue
-                        } else {
-                            currentValue
+                        synchronized(entry.lock) {
+                            entry.onNextMethod.invoke(observer, rawBaseWrapper)
                         }
-                        binding.onNextMethod.invoke(subject, toEmit)
                     }.onFailure {
-                        context.log.warn("NativeFeedManager could not re-trigger feed adapter: ${it.message}")
+                        context.log.warn("NativeFeedManager upstream re-emit error: ${it.message}")
                     }
                 }
-                emittedUpstream = true
+            }
+            emitted = true
+            usedPath = "observable_map(${streamObservers.size})"
+        }
+
+        // Path 2: Direct BehaviorSubject emission into the captured Feed RecyclerView Adapter
+        if (!emitted && mainActivity != null) {
+            adapterSubjects.removeIf { it.subjectRef.get() == null }
+            val targetWrapper = buildTargetWrapperForCurrentMode(rawBaseWrapper)
+            if (targetWrapper != null && adapterSubjects.isNotEmpty()) {
+                mainActivity.runOnUiThread {
+                    for (binding in adapterSubjects) {
+                        val subject = binding.subjectRef.get() ?: continue
+                        runCatching {
+                            binding.onNextMethod.invoke(subject, targetWrapper)
+                        }.onFailure {
+                            context.log.warn("NativeFeedManager adapter subject re-emit error: ${it.message}")
+                        }
+                    }
+                }
+                emitted = true
+                usedPath = "adapter_subject(${adapterSubjects.size})"
             }
         }
 
-        if (scrollToTop) {
-            context.mainActivity?.runOnUiThread {
+        context.log.info(
+            "NativeFeedManager: refresh sort=$sortMode rawItems=${lastRawFeedItems?.size ?: 0} " +
+                "matches=$lastSortMatchCount streamObs=${streamObservers.size} subjects=${adapterSubjects.size} path=$usedPath"
+        )
+
+        if (scrollToTop && mainActivity != null) {
+            mainActivity.runOnUiThread {
                 scrollFeedToTop()
             }
         }
-        return emittedUpstream
+        return emitted
+    }
+
+    private fun buildTargetWrapperForCurrentMode(fallbackWrapper: Any?): Any? {
+        val rawItems = lastRawFeedItems ?: extractListFromWrapper(fallbackWrapper) ?: return fallbackWrapper
+        if (sortMode == SortMode.DEFAULT) {
+            lastSortMatchCount = 0
+            return buildWrapperWithoutHook(rawItems) ?: fallbackWrapper
+        }
+        val sorted = sortFeedItemList(rawItems)
+        return buildWrapperWithoutHook(sorted) ?: fallbackWrapper
     }
 
     private fun extractConversationIdFromViewModel(viewModel: Any): String? {
@@ -852,15 +1041,20 @@ class NativeFeedManager : Feature("NativeFeedManager") {
         view.invalidate()
     }
 
-    @Suppress("UNCHECKED_CAST")
     private fun applySortToWrapper(rawWrapper: Any?): Any? {
-        if (rawWrapper == null || sortMode == SortMode.DEFAULT) return rawWrapper
+        if (rawWrapper == null) return null
+        val sourceList = lastRawFeedItems ?: extractListFromWrapper(rawWrapper) ?: return rawWrapper
+        if (sortMode == SortMode.DEFAULT) {
+            lastSortMatchCount = 0
+            return buildWrapperWithoutHook(sourceList) ?: rawWrapper
+        }
+        if (sourceList.size <= 1) return rawWrapper
+        val sortedList = sortFeedItemList(sourceList)
+        return buildWrapperWithoutHook(sortedList) ?: rawWrapper
+    }
 
-        val wrapperFieldName = sectionMapperListWrapperField ?: return rawWrapper
-        val wrapperCtor = sectionMapperListWrapperCtor ?: return rawWrapper
-        val originalList = rawWrapper.getObjectFieldOrNull(wrapperFieldName) as? List<Any?>
-            ?: return rawWrapper
-        if (originalList.size <= 1) return rawWrapper
+    private fun sortFeedItemList(originalList: List<Any?>): List<Any?> {
+        if (originalList.size <= 1 || sortMode == SortMode.DEFAULT) return ArrayList(originalList)
 
         val statsSnapshot = sortStatsMap
         val mode = sortMode
@@ -912,11 +1106,8 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                 }
                 SortMode.UNOPENED_STREAKS_FIRST -> {
                     when {
-                        // 5-8+ unopened sent snaps (with streak/pending prioritized first)
                         unopenedCount >= 5 -> 4 to (unopenedCount + if (streakCount > 0 || isPendingSentSnap) 100 else 0)
-                        // 1-4 unopened snaps or active sent pending snap
                         unopenedCount >= 1 || isPendingSentSnap -> 3 to (unopenedCount + if (streakCount > 0) 20 else 0)
-                        // Inactive users (oldest interactions at top of inactive tier)
                         isInactive -> 2 to streakCount
                         else -> 1 to streakCount
                     }
@@ -954,7 +1145,6 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                 if (secCmp != 0) return@sortWith secCmp
             }
 
-            // Oldest last activity (most inactive) comes first when both have timestamps
             val aTs = if (a.activityTimestamp > 0L) a.activityTimestamp else Long.MAX_VALUE
             val bTs = if (b.activityTimestamp > 0L) b.activityTimestamp else Long.MAX_VALUE
             val tsCmp = aTs.compareTo(bTs)
@@ -966,12 +1156,10 @@ class NativeFeedManager : Feature("NativeFeedManager") {
             a.index.compareTo(b.index)
         }
 
-        val sortedList = ArrayList<Any?>(originalList.size).apply {
+        return ArrayList<Any?>(originalList.size).apply {
             addAll(nonFeedItems)
             feedItems.forEach { add(it.item) }
         }
-
-        return runCatching { wrapperCtor.newInstance(sortedList) }.getOrDefault(rawWrapper)
     }
 
     private fun selectAllVisibleRows() {
