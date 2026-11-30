@@ -7,10 +7,10 @@
             "important_confirm_timeout": "理解しました ({seconds}秒)",
             "important_confirm": "理解しました",
             "important_title": "重要！",
-            "important_message": "SnapEnhanceやPurrfect以外のModを使用していた場合は、すべてアンインストールし、1週間は通常のSnapchatを使用することをお勧めします。その後、次の金曜日以降にPurrfectに切り替えてください。",
-            "language_subtitle": "何よりも先に、Purrfectをあなたの言語に設定しましょう。",
+            "important_message": "SnapEnhanceやHollowify以外のModを使用していた場合は、すべてアンインストールし、1週間は通常のSnapchatを使用することをお勧めします。その後、次の金曜日以降にHollowifyに切り替えてください。",
+            "language_subtitle": "何よりも先に、Hollowifyをあなたの言語に設定しましょう。",
             "install_mode_title": "デバイスを選択",
-            "install_mode_subtitle": "Purrfectのインストール方法に合ったパスを選択してください。",
+            "install_mode_subtitle": "Hollowifyのインストール方法に合ったパスを選択してください。",
             "permissions_subtitle": "オーバーレイ、ダウンロード、アラートが確実に機能するために必要な権限を許可してください。",
             "patch_title": "自動パッチャー",
             "patch_subtitle": "ダウンロード、パッチ適用、インストールを1つのフローで効率化します。",
@@ -37,12 +37,12 @@
             "notice_title": "ご注意！",
             "notice_intro": "お使いのデバイスの種類（Root化済みまたは非Root）を選択してください。不明な場合は「非Root」を選択して続けてください。",
             "notice_non_root_title": "非Rootデバイス",
-            "notice_non_root_body": "「非Root」を選択すると、アプリがすべてを処理します。「パッチ済みSnapchatをインストール」が表示されたらタップしてください。インストール後はまだSnapchatを開かないでください。Purrfectのセットアップを続け、完了したらSnapchatを開いてお楽しみいただけます。",
+            "notice_non_root_body": "「非Root」を選択すると、アプリがすべてを処理します。「パッチ済みSnapchatをインストール」が表示されたらタップしてください。インストール後はまだSnapchatを開かないでください。Hollowifyのセットアップを続け、完了したらSnapchatを開いてお楽しみいただけます。",
             "notice_root_title": "Root化済みデバイス",
-            "notice_root_body": "まずLSPosedをフラッシュしていることを確認してください。JingMatrix LSPosedまたはLSPosed Irenaを推奨します。「Root」を選択すると、推奨バージョンのSnapchatがインストールされます。まだ開かずにPurrfectのセットアップを続けてください。セットアップ完了後、LSPosedでPurrfectを有効にし、再起動してください。その後Snapchatの使用を開始してください。自動更新を防ぐため、Zygisk DetachモジュールでSnapchatをPlayストアから切り離すことを強くお勧めします。",
+            "notice_root_body": "まずLSPosedをフラッシュしていることを確認してください。JingMatrix LSPosedまたはLSPosed Irenaを推奨します。「Root」を選択すると、推奨バージョンのSnapchatがインストールされます。まだ開かずにHollowifyのセットアップを続けてください。セットアップ完了後、LSPosedでHollowifyを有効にし、再起動してください。その後Snapchatの使用を開始してください。自動更新を防ぐため、Zygisk DetachモジュールでSnapchatをPlayストアから切り離すことを強くお勧めします。",
             "notice_issues_hint": "インストール中に問題が発生した場合、解決策がここに表示されます。よくお読みください。",
             "notice_note_prefix": "注: ",
-            "notice_note_body": "新しいアカウントはロックされやすいです！Purrfectでは古いアカウントの使用を推奨します。",
+            "notice_note_body": "新しいアカウントはロックされやすいです！Hollowifyでは古いアカウントの使用を推奨します。",
             "step_title": "デバイスを選択",
             "step_subtitle": "わからない場合は、非Rootデバイスを選択して進んでください。",
             "root_option_title": "Root化済みデバイス",
@@ -53,7 +53,7 @@
         },
         "mappings": {
             "dialog": "マッピングを生成中...",
-            "generate_failure_no_snapchat": "PurrfectはSnapchatを検出できませんでした。Snapchatを再インストールしてみてください。",
+            "generate_failure_no_snapchat": "HollowifyはSnapchatを検出できませんでした。Snapchatを再インストールしてみてください。",
             "generate_failure": "マッピングの生成中にエラーが発生しました。もう一度お試しください。",
             "confirm_understand_timeout": "理解しました ({seconds}秒)",
             "confirm_understand": "理解しました",
@@ -63,7 +63,7 @@
             "notice_step_2": "2. それでも失敗する場合は、ログインボタンを繰り返しタップしてください。通常はこれで解決します。",
             "notice_step_3": "3. それでもダメな場合は、Snapchatのデータを消去し、VPNを無効にして再度ログインしてください。",
             "notice_rooted_title": "Rootユーザーの場合：",
-            "notice_rooted_body": "Snapchatを開き直してログインしてください。それでも失敗する場合は、LSPosedでPurrfectを無効にしてログインし、その後Purrfectを再度有効にしてください。",
+            "notice_rooted_body": "Snapchatを開き直してログインしてください。それでも失敗する場合は、LSPosedでHollowifyを無効にしてログインし、その後Hollowifyを再度有効にしてください。",
             "warnings_info": "マッピング生成中に {count} 件の警告が発生しました:\n\n{warnings}",
             "progress_hint": "これには少し時間がかかります。魔法がかかる間、アプリを開いたままにしてください！"
         },
@@ -91,7 +91,7 @@
             "issues_conflict_fix": "修正: PlayストアからSnapchatをダウンロードし、データ保持なしでアンインストールしてください。その後、自動パッチャーを再度実行してください。それでも動作しない場合は、次を実行してください:",
             "issues_adb_command": "adb uninstall com.snapchat.android",
             "issues_invalid_issue": "問題: パッケージが無効なため、アプリがインストールされません。",
-            "issues_invalid_fix": "修正: JingMatrix LSPatchをダウンロードしてインストールし、この範囲（13.65.1.0 から 13.71.0.51 の間）のSnapchatバージョンを統合モード（Integrated mode）でパッチしてください。「Embed Modules（モジュールを埋め込む）」を選択し、Purrfect APKを埋め込みます。その後、Purrfectセットアップ中に「自動セットアップをスキップ」を選択して自動パッチャーをスキップしてください。",
+            "issues_invalid_fix": "修正: JingMatrix LSPatchをダウンロードしてインストールし、この範囲（13.65.1.0 から 13.71.0.51 の間）のSnapchatバージョンを統合モード（Integrated mode）でパッチしてください。「Embed Modules（モジュールを埋め込む）」を選択し、Hollowify APKを埋め込みます。その後、Hollowifyセットアップ中に「自動セットアップをスキップ」を選択して自動パッチャーをスキップしてください。",
             "status_downloading": "Snapchatをダウンロード中 {percent}%",
             "status_patching": "パッチ適用中...",
             "status_initializing": "初期化中...",
@@ -119,7 +119,7 @@
         "pick_language": {
             "current_selection": "現在の選択",
             "browse_languages": "言語を探す",
-            "change_anytime_hint": "これはPurrfectの設定からいつでも変更できます。",
+            "change_anytime_hint": "これはHollowifyの設定からいつでも変更できます。",
             "available_languages": "利用可能な言語"
         },
         "root_install": {
@@ -155,7 +155,7 @@
             "no_picker_title": "フォルダピッカーが利用できません",
             "no_picker_message": "一部のクローン/デュアルアプリ環境では、システムフォルダピッカーがブロックされます。システムデフォルトの保存場所を使用し続けるか、クローンモード外でアプリを開いてカスタムフォルダを選択してください。",
             "use_default_button": "デフォルトを使用",
-            "permission_hint": "PurrfectがSnapchatからメディアをダウンロード・保存するにはストレージ権限が必要です。"
+            "permission_hint": "HollowifyがSnapchatからメディアをダウンロード・保存するにはストレージ権限が必要です。"
         }
     },
     "scopes": {
@@ -198,7 +198,7 @@
         "sections": {
             "home": {
                 "version_title": "v{versionName}",
-                "update_title": "Purrfect アップデート",
+                "update_title": "Hollowify アップデート",
                 "update_content": "バージョン {version} が利用可能です！",
                 "update_button": "ダウンロード",
                 "hero_tagline": "Snapchat体験を向上させるためのXposedモジュール",
@@ -209,7 +209,7 @@
                 "purr_aura_inactive_label": "PurrAura 無効",
                 "open_settings_button": "設定を開く",
                 "wiki_button": "Wiki",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram",
                 "channel_label_stable": "安定版",
                 "channel_label_prerelease": "プレリリース",
@@ -219,7 +219,7 @@
                 "update_download_completed_toast": "ダウンロード完了",
                 "update_install_failed_toast": "アップデートのインストールに失敗しました。詳細はログを確認してください。",
                 "update_download_failed_toast": "ダウンロード失敗: {error}",
-                "debug_build_summary_title": "Purrfectのデバッグビルドを実行中です",
+                "debug_build_summary_title": "Hollowifyのデバッグビルドを実行中です",
                 "debug_build_summary_content": "バージョン {versionName} ({versionCode})",
                 "debug_build_summary_date": "ビルド日: {date} ({days}日前)",
                 "quick_actions_title": "クイックアクション",
@@ -243,14 +243,14 @@
                 "announcements_dialog_empty": "お知らせはありません"
             },
             "home_about": {
-                "about_title": "Purrfect",
+                "about_title": "Hollowify",
                 "about_tagline": "Snapchat体験を向上させるためのXposedモジュール！",
                 "about_lead_developers_title": "リード開発者",
                 "about_story_title": "私たちのストーリー",
-                "about_story": "Purrfectは、2025年10月2日にSnapEnhanceのフォークとして設立され、ユーザーにふさわしい高品質なSnapchat体験を提供することをビジョンとしています。このアプリは当初、SnapEnhanceリポジトリのマイナーアップデートとして意図されていましたが、コントリビューターが機能を追加し続けるうちに独立したアプリとなりました。その後、開発者 <RSR/> がチームに加わり、このアプリはすぐに大成功を収めました。多くの愛とサポートを受け、わずか2日で1,000回以上のダウンロードを達成しました！すべてのユーザーとコントリビューターに感謝します。皆さんのサポートがなければ、ここまで到達することはできませんでした。また、SnapEnhanceのリード開発者であるrhunk氏にも深く感謝いたします。彼がいなければ、このアプリは存在すらしなかったでしょう。私たちは彼に計り知れない感謝をしています。最後に、初期から私たちと共にあった管理者たち、特にCLASSIC GENIUS、Harry、Sujal、Zain、schrodingerspetに感謝します。また、継続的にテストを行いバグを報告してくれたテスター、特にLeoとToxicにも感謝します。皆さんの貢献に深く感謝しています。",
-                "about_thanks_title": "愛を込めて、Purrfectチームより",
+                "about_story": "Hollowifyは、2025年10月2日にSnapEnhanceのフォークとして設立され、ユーザーにふさわしい高品質なSnapchat体験を提供することをビジョンとしています。このアプリは当初、SnapEnhanceリポジトリのマイナーアップデートとして意図されていましたが、コントリビューターが機能を追加し続けるうちに独立したアプリとなりました。その後、開発者 <RSR/> がチームに加わり、このアプリはすぐに大成功を収めました。多くの愛とサポートを受け、わずか2日で1,000回以上のダウンロードを達成しました！すべてのユーザーとコントリビューターに感謝します。皆さんのサポートがなければ、ここまで到達することはできませんでした。また、SnapEnhanceのリード開発者であるrhunk氏にも深く感謝いたします。彼がいなければ、このアプリは存在すらしなかったでしょう。私たちは彼に計り知れない感謝をしています。最後に、初期から私たちと共にあった管理者たち、特にCLASSIC GENIUS、Harry、Sujal、Zain、schrodingerspetに感謝します。また、継続的にテストを行いバグを報告してくれたテスター、特にLeoとToxicにも感謝します。皆さんの貢献に深く感謝しています。",
+                "about_thanks_title": "愛を込めて、Hollowifyチームより",
                 "about_magic_toast": "この画面を5回タップすると魔法が見られます 😉！",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram"
             },
             "home_logs": {
@@ -288,7 +288,7 @@
                 "update_notification_channel_name": "アップデート",
                 "update_notification_channel_description": "新しいリリースが利用可能になったときに通知を受け取る",
                 "update_notification_title": "新しいアップデートが利用可能です",
-                "update_notification_text": "タップしてPurrfectを開き、最新ビルドをダウンロードしてください。",
+                "update_notification_text": "タップしてHollowifyを開き、最新ビルドをダウンロードしてください。",
                 "app_theme_title": "アプリのテーマ",
                 "theme_icon_description": "テーマ選択を開く",
                 "theme_mode_system": "システム",
@@ -305,10 +305,10 @@
                 "customize_bottom_bar_title": "ボトムバーのカスタマイズ",
                 "customize_bottom_bar_subtitle": "ホーム画面に表示するタブを選択",
                 "available_tabs_title": "利用可能なタブ",
-                "reset_setup_title": "Purrfectをリセット",
+                "reset_setup_title": "Hollowifyをリセット",
                 "reset_setup_action": "リセットしてセットアップを再開",
                 "reset_setup_dialog_title": "よろしいですか？",
-                "reset_setup_dialog_text": "これによりPurrfectがリセットされ、セットアップが再開されます。",
+                "reset_setup_dialog_text": "これによりHollowifyがリセットされ、セットアップが再開されます。",
                 "reset_button": "リセット",
                 "done_button": "完了",
                 "clear_friend_feed": "フレンドフィードをクリア",
@@ -331,8 +331,8 @@
             "tasks": {
                 "no_tasks": "タスクなし",
                 "merge_button": "マージ",
-                "summary_active": "{active} アクティブ \u00b7 {recent} 最近",
-                "summary_idle": "アイドル \u00b7 {recent} 最近",
+                "summary_active": "{active} アクティブ · {recent} 最近",
+                "summary_idle": "アイドル · {recent} 最近",
                 "running_count": "{count} 実行中",
                 "clear_button_description": "タスクをクリア",
                 "failed_to_open_file": "ファイルを開けませんでした",
@@ -345,17 +345,17 @@
                 "remove_all_tasks_confirm": "すべてのタスクを削除しますか？"
             },
             "features": {
-            "disabled": "無効",
-            "export_option": "エクスポート",
-            "import_option": "インポート",
-            "reset_option": "リセット",
-            "config_export_success_toast": "設定が正常にエクスポートされました",
-            "config_import_success_toast": "設定が正常にインポートされました",
-            "config_import_failure_toast": "設定のインポートに失敗しました {error}",
-            "config_export_failure_toast": "設定のエクスポートに失敗しました {error}",
-            "saved_config_snackbar": "設定を保存しました",
-            "older_required": "この機能が正しく動作するには、Snapchat v{version} 以前が必要です",
-            "newer_required": "この機能が正しく動作するには、Snapchat v{version} 以降が必要です",
+                "disabled": "無効",
+                "export_option": "エクスポート",
+                "import_option": "インポート",
+                "reset_option": "リセット",
+                "config_export_success_toast": "設定が正常にエクスポートされました",
+                "config_import_success_toast": "設定が正常にインポートされました",
+                "config_import_failure_toast": "設定のインポートに失敗しました {error}",
+                "config_export_failure_toast": "設定のエクスポートに失敗しました {error}",
+                "saved_config_snackbar": "設定を保存しました",
+                "older_required": "この機能が正しく動作するには、Snapchat v{version} 以前が必要です",
+                "newer_required": "この機能が正しく動作するには、Snapchat v{version} 以降が必要です",
                 "search_button": "検索",
                 "search_results_count": "{count} 件のメッセージ",
                 "clear_history": "検索履歴を消去",
@@ -517,7 +517,7 @@
             },
             "scripting_warning": {
                 "title": "警告",
-                "content": "Purrfectにはスクリプトツールが含まれており、デバイス上でユーザー定義コードを実行できます。細心の注意を払い、既知の信頼できるソースからのモジュールのみをインストールしてください。未承認または未確認のモジュールは、システムにセキュリティ上のリスクをもたらす可能性があります。"
+                "content": "Hollowifyにはスクリプトツールが含まれており、デバイス上でユーザー定義コードを実行できます。細心の注意を払い、既知の信頼できるソースからのモジュールのみをインストールしてください。未承認または未確認のモジュールは、システムにセキュリティ上のリスクをもたらす可能性があります。"
             },
             "reset_config": {
                 "title": "設定のリセット",
@@ -879,7 +879,7 @@
         },
         "change_language": {
             "name": "言語を変更",
-            "description": "Purrfectの言語を変更します"
+            "description": "Hollowifyの言語を変更します"
         },
         "file_imports": {
             "name": "ファイルインポート",
@@ -896,9 +896,9 @@
     },
     "features": {
         "notices": {
-            "unstable": "\u26a0 不安定",
-            "ban_risk": "\u26a0 この機能はBANの原因になる可能性があります",
-            "internal_behavior": "\u26a0 これはSnapchatの内部動作を壊す可能性があります"
+            "unstable": "⚠ 不安定",
+            "ban_risk": "⚠ この機能はBANの原因になる可能性があります",
+            "internal_behavior": "⚠ これはSnapchatの内部動作を壊す可能性があります"
         },
         "properties": {
             "downloader": {
@@ -1130,7 +1130,7 @@
                     },
                     "stealth_mode_indicator": {
                         "name": "ステルスモードインジケーター",
-                        "description": "ステルスモードの会話の横に \ud83d\udc7b 絵文字を追加します"
+                        "description": "ステルスモードの会話の横に 👻 絵文字を追加します"
                     },
                     "edit_text_override": {
                         "name": "テキスト編集のオーバーライド",
@@ -1147,6 +1147,14 @@
                     "settings_menu": {
                         "name": "設定メニュー",
                         "description": "新しい設定メニューレイアウトとレガシー設定メニューレイアウトを選択します"
+                    },
+                    "old_style_friend_shortcuts": {
+                        "name": "Old-Style Friend Shortcuts (Static Order)",
+                        "description": "Restores classic compact emoji pill shortcuts on the Friends Feed and locks shortcut order so custom shortcuts never reorder dynamically"
+                    },
+                    "send_to_select_all_shortcut": {
+                        "name": "Send To 'Select All' Shortcut",
+                        "description": "Adds a '⚡ All' shortcut pill to the Send To screen shortcuts bar to fetch and select all friends in one tap"
                     }
                 }
             },
@@ -1967,7 +1975,7 @@
                                     },
                                     "composer_logs": {
                                         "name": "Composerログ",
-                                        "description": "ComposerのコンソールログをPurrfectにリダイレクトします"
+                                        "description": "ComposerのコンソールログをHollowifyにリダイレクトします"
                                     }
                                 }
                             },
@@ -2117,7 +2125,7 @@
                         "properties": {
                             "encrypted_message_indicator": {
                                 "name": "暗号化メッセージインジケーター",
-                                "description": "暗号化されたメッセージの横に \ud83d\udd12 絵文字を追加します"
+                                "description": "暗号化されたメッセージの横に 🔒 絵文字を追加します"
                             },
                             "force_message_encryption": {
                                 "name": "メッセージ暗号化を強制",
@@ -2149,7 +2157,7 @@
             },
             "scripting": {
                 "name": "スクリプティング",
-                "description": "カスタムスクリプトを実行してPurrfectを拡張します",
+                "description": "カスタムスクリプトを実行してHollowifyを拡張します",
                 "properties": {
                     "developer_mode": {
                         "name": "開発者モード",
@@ -2214,7 +2222,7 @@
             },
             "auto_reload": {
                 "snapchat_only": "Snapchatのみリロード",
-                "all": "Snapchat + Purrfectをリロード",
+                "all": "Snapchat + Hollowifyをリロード",
                 "null": "デフォルト"
             },
             "walk_radius": {
@@ -2224,20 +2232,20 @@
                 "null": "実際のバッテリー残量を使用"
             },
             "friend_feed_menu_buttons": {
-                "auto_download": "\u2b07\ufe0f 自動ダウンロード",
-                "auto_save": "\ud83d\udcac メッセージを自動保存",
-                "unsaveable_messages": "\u2b07\ufe0f 保存不可メッセージ",
-                "auto_open_snaps": "\ud83d\udcf7 Snap自動開封",
-                "stealth": "\ud83d\udc7b ステルスモード",
-                "auto_reply": "\ud83d\udce8 自動返信",
-                "auto_delete_sent_messages": "\ud83d\uddd1\ufe0f 送信メッセージ自動削除",
-                "mark_snaps_as_seen": "\ud83d\udc40 Snapを既読にする",
-                "mark_stories_as_seen_locally": "\ud83d\udc40 ストーリーをローカルで既読にする",
-                "conversation_info": "\ud83d\udc64 会話情報",
-                "e2e_encryption": "\ud83d\udd12 E2E暗号化を使用",
-                "message_logger": "\ud83d\udcdd メッセージロガー",
-                "auto_read": "\u2705 自動既読",
-                "hide_typing_indicator": "\ud83d\ude48 入力インジケーターを隠す"
+                "auto_download": "⬇️ 自動ダウンロード",
+                "auto_save": "💬 メッセージを自動保存",
+                "unsaveable_messages": "⬇️ 保存不可メッセージ",
+                "auto_open_snaps": "📷 Snap自動開封",
+                "stealth": "👻 ステルスモード",
+                "auto_reply": "📨 自動返信",
+                "auto_delete_sent_messages": "🗑️ 送信メッセージ自動削除",
+                "mark_snaps_as_seen": "👀 Snapを既読にする",
+                "mark_stories_as_seen_locally": "👀 ストーリーをローカルで既読にする",
+                "conversation_info": "👤 会話情報",
+                "e2e_encryption": "🔒 E2E暗号化を使用",
+                "message_logger": "📝 メッセージロガー",
+                "auto_read": "✅ 自動既読",
+                "hide_typing_indicator": "🙈 入力インジケーターを隠す"
             },
             "schedule_scheduled_for": "{name} 向けに {time} 後に予約済み",
             "schedule_sending_in": "{time} 後に送信",
@@ -2340,16 +2348,16 @@
             "custom_android_id": {
                 "null": "実際のAndroid IDを使用"
             },
-	            "add_friend_source_spoof": {
-	                "added_by_username": "ユーザー名検索から",
-	                "added_by_mention": "メンションから",
-	                "added_by_group_chat": "グループチャットから",
-	                "added_by_qr_code": "QRコードから",
-	                "added_by_community": "コミュニティから",
-	                "added_by_quick_add": "クイック追加から（BANリスク高）",
-	                "added_by_spotlight": "スポットライトから",
-	                "null": "ソースを偽装しない"
-	            },
+            "add_friend_source_spoof": {
+                "added_by_username": "ユーザー名検索から",
+                "added_by_mention": "メンションから",
+                "added_by_group_chat": "グループチャットから",
+                "added_by_qr_code": "QRコードから",
+                "added_by_community": "コミュニティから",
+                "added_by_quick_add": "クイック追加から（BANリスク高）",
+                "added_by_spotlight": "スポットライトから",
+                "null": "ソースを偽装しない"
+            },
             "custom_streaks_expiration_format": {
                 "null": "システムデフォルト"
             },
@@ -2455,8 +2463,8 @@
             },
             "spotlight_comments_username_icon": {
                 "user": "ユーザー名アイコン",
-                "\ud83d\udc64": "ユーザー名アイコン",
-                "[\ud83d\udc64]": "ユーザー名アイコン",
+                "👤": "ユーザー名アイコン",
+                "[👤]": "ユーザー名アイコン",
                 "default": "ユーザー名アイコン",
                 "no_icon": "アイコンなし"
             },
@@ -2539,11 +2547,11 @@
                 "phone_calls": "電話"
             },
             "message_indicators": {
-                "encryption_indicator": "あなただけに送信されたメッセージの横に \ud83d\udd12 アイコンを追加します",
+                "encryption_indicator": "あなただけに送信されたメッセージの横に 🔒 アイコンを追加します",
                 "platform_indicator": "メディアが送信されたプラットフォームのアイコンを追加します（例: Android, iOS, Web）",
-                "location_indicator": "位置情報を有効にして送信されたSnapに \ud83d\udccd アイコンを追加します",
+                "location_indicator": "位置情報を有効にして送信されたSnapに 📍 アイコンを追加します",
                 "ovf_editor_indicator": "SnapがOVF Editorを使用して送信されたかを示します",
-                "director_mode_indicator": "Director Mode（ギャラリー画像をSnapとして送信するために使用可能）を使用して送信されたSnapに \u270f\ufe0f アイコンを追加します"
+                "director_mode_indicator": "Director Mode（ギャラリー画像をSnapとして送信するために使用可能）を使用して送信されたSnapに ✏️ アイコンを追加します"
             },
             "auto_mark_as_read": {
                 "conversation_read": "メッセージ送信時に会話を既読にする",
@@ -2767,7 +2775,6 @@
         "show_chat_edit_history": "チャット編集履歴を表示",
         "convert_message": "メッセージを変換"
     },
-
     "chat_wallpaper_downloader": {
         "download_button": "チャット壁紙をダウンロード"
     },
@@ -3108,7 +3115,7 @@
         "queue_cleared": "キューをクリアし統計をリセットしました",
         "queue_cleared_title": "キューをクリアしました",
         "queue_cleared_reset": "キューのクリアとリセット",
-        "queue_cleared_feedback": "{count} 個のキュー内のSnapをクリア \u2022 {processed} 個の処理済みカウントをリセット",
+        "queue_cleared_feedback": "{count} 個のキュー内のSnapをクリア • {processed} 個の処理済みカウントをリセット",
         "queue_cleared_feedback_simple": "{processed} 個の処理済みカウントをリセット",
         "unknown_sender": "不明",
         "unknown_user": "不明なユーザー",
@@ -3579,9 +3586,9 @@
     "toast_init_script_runtime_failed": "スクリプトランタイムの初期化に失敗しました！",
     "toast_database_corrupted": "データベース {path} が破損しています！再起動中...",
     "toast_feature_init_failed": "機能 {feature} の初期化に失敗しました！詳細はlogcatを確認してください。",
-    "toast_updating_purrfect": "Purrfectを更新中。お待ちください...",
-    "toast_update_purrfect_failed": "Purrfectの更新に失敗しました。詳細はlogcatを確認してください。",
-    "toast_purrfect_updated": "Purrfectが更新されました！",
+    "toast_updating_purrfect": "Hollowifyを更新中。お待ちください...",
+    "toast_update_purrfect_failed": "Hollowifyの更新に失敗しました。詳細はlogcatを確認してください。",
+    "toast_purrfect_updated": "Hollowifyが更新されました！",
     "toast_export_memories_failed": "メモリーズのエクスポートに失敗しました",
     "toast_exported_to_path": "{path} にエクスポートしました",
     "toast_open_memories_db_failed": "メモリーズデータベースを開けませんでした",

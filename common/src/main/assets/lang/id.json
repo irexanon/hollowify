@@ -7,10 +7,10 @@
             "important_confirm_timeout": "Saya mengerti ({seconds}d)",
             "important_confirm": "Saya mengerti",
             "important_title": "Penting!",
-            "important_message": "Jika Anda telah menggunakan SnapEnhance atau mod lain selain Purrfect, kami sarankan untuk menghapus semuanya dan tetap menggunakan Snapchat bawaan selama satu minggu. Kemudian beralihlah ke Purrfect setelah hari Jumat depan.",
-            "language_subtitle": "Atur Purrfect agar berbicara dalam bahasa Anda sebelum hal lainnya.",
+            "important_message": "Jika Anda telah menggunakan SnapEnhance atau mod lain selain Hollowify, kami sarankan untuk menghapus semuanya dan tetap menggunakan Snapchat bawaan selama satu minggu. Kemudian beralihlah ke Hollowify setelah hari Jumat depan.",
+            "language_subtitle": "Atur Hollowify agar berbicara dalam bahasa Anda sebelum hal lainnya.",
             "install_mode_title": "Pilih perangkat Anda",
-            "install_mode_subtitle": "Pilih jalur yang sesuai dengan cara Anda menginstal Purrfect.",
+            "install_mode_subtitle": "Pilih jalur yang sesuai dengan cara Anda menginstal Hollowify.",
             "permissions_subtitle": "Berikan izin dasar agar overlay, unduhan, dan peringatan tetap andal.",
             "patch_title": "Auto Patcher",
             "patch_subtitle": "Unduh, patch, dan instal dengan lancar dalam satu alur.",
@@ -37,12 +37,12 @@
             "notice_title": "Harap dicatat!",
             "notice_intro": "Pilih jenis perangkat yang Anda miliki: di-root (rooted) atau tidak di-root (non-rooted). Jika Anda tidak yakin, pilih Non-root dan lanjutkan.",
             "notice_non_root_title": "Perangkat non-root",
-            "notice_non_root_body": "Pilih Non-root dan aplikasi akan menangani semuanya. Ketuk Instal Snapchat yang Dipatch saat muncul. Setelah terinstal, jangan buka Snapchat dulu. Lanjutkan pengaturan Purrfect; setelah selesai, Anda dapat membuka Snapchat dan menikmatinya.",
+            "notice_non_root_body": "Pilih Non-root dan aplikasi akan menangani semuanya. Ketuk Instal Snapchat yang Dipatch saat muncul. Setelah terinstal, jangan buka Snapchat dulu. Lanjutkan pengaturan Hollowify; setelah selesai, Anda dapat membuka Snapchat dan menikmatinya.",
             "notice_root_title": "Perangkat yang di-root",
-            "notice_root_body": "Pastikan Anda telah mem-flash LSPosed terlebih dahulu. Kami merekomendasikan JingMatrix LSPosed atau LSPosed Irena. Setelah Anda memilih Root, aplikasi akan menginstal versi Snapchat yang direkomendasikan. Jangan dibuka dulu; lanjutkan pengaturan Purrfect. Saat pengaturan selesai, aktifkan Purrfect di LSPosed dan reboot ponsel Anda. Kemudian mulai gunakan Snapchat. Kami sangat menyarankan untuk melepaskan (detach) Snapchat dari Play Store dengan modul Zygisk Detach untuk mencegah pembaruan otomatis.",
+            "notice_root_body": "Pastikan Anda telah mem-flash LSPosed terlebih dahulu. Kami merekomendasikan JingMatrix LSPosed atau LSPosed Irena. Setelah Anda memilih Root, aplikasi akan menginstal versi Snapchat yang direkomendasikan. Jangan dibuka dulu; lanjutkan pengaturan Hollowify. Saat pengaturan selesai, aktifkan Hollowify di LSPosed dan reboot ponsel Anda. Kemudian mulai gunakan Snapchat. Kami sangat menyarankan untuk melepaskan (detach) Snapchat dari Play Store dengan modul Zygisk Detach untuk mencegah pembaruan otomatis.",
             "notice_issues_hint": "Jika Anda mengalami masalah instalasi, solusinya akan muncul di sini. Harap baca dengan saksama.",
             "notice_note_prefix": "Catatan: ",
-            "notice_note_body": "Akun Baru mudah terkunci! Disarankan untuk menggunakan akun lama dengan Purrfect.",
+            "notice_note_body": "Akun Baru mudah terkunci! Disarankan untuk menggunakan akun lama dengan Hollowify.",
             "step_title": "Pilih perangkat Anda",
             "step_subtitle": "Jika Anda tidak tahu, pilih perangkat Non-root dan lanjutkan.",
             "root_option_title": "Perangkat yang di-root",
@@ -53,7 +53,7 @@
         },
         "mappings": {
             "dialog": "Membuat Pemetaan...",
-            "generate_failure_no_snapchat": "Purrfect tidak dapat mendeteksi Snapchat, coba instal ulang Snapchat.",
+            "generate_failure_no_snapchat": "Hollowify tidak dapat mendeteksi Snapchat, coba instal ulang Snapchat.",
             "generate_failure": "Terjadi kesalahan saat mencoba membuat pemetaan, silakan coba lagi.",
             "confirm_understand_timeout": "Saya mengerti ({seconds}d)",
             "confirm_understand": "Saya mengerti",
@@ -63,7 +63,7 @@
             "notice_step_2": "2. Jika masih gagal, ketuk tombol masuk berulang kali.",
             "notice_step_3": "3. Jika masih gagal, hapus data Snapchat, nonaktifkan VPN apa pun, dan masuk lagi.",
             "notice_rooted_title": "Untuk pengguna root:",
-            "notice_rooted_body": "Buka kembali Snapchat dan masuk. Jika masih gagal, nonaktifkan Purrfect di LSPosed, masuk, lalu aktifkan kembali Purrfect.",
+            "notice_rooted_body": "Buka kembali Snapchat dan masuk. Jika masih gagal, nonaktifkan Hollowify di LSPosed, masuk, lalu aktifkan kembali Hollowify.",
             "warnings_info": "{count} peringatan terjadi saat membuat pemetaan:\n\n{warnings}",
             "progress_hint": "Ini hanya butuh sesaat. Biarkan aplikasi tetap terbuka sementara keajaiban terjadi!"
         },
@@ -91,7 +91,7 @@
             "issues_conflict_fix": "Perbaikan: Unduh Snapchat dari Play Store dan hapus instalasi tanpa menyimpan data. Jalankan Auto Patcher lagi. Jika masih tidak berhasil, jalankan:",
             "issues_adb_command": "adb uninstall com.snapchat.android",
             "issues_invalid_issue": "Masalah: Aplikasi tidak terinstal karena paket tampaknya tidak valid.",
-            "issues_invalid_fix": "Perbaikan: Unduh dan instal JingMatrix LSPatch, lalu patch versi Snapchat (salah satu) dari rentang ini, yaitu antara 13.65.1.0 dan 13.71.0.51, dalam mode Terintegrasi. Pilih Sematkan Modul dan sematkan APK Purrfect. Kemudian pilih Lewati pengaturan otomatis selama pengaturan Purrfect untuk melewati Auto Patcher.",
+            "issues_invalid_fix": "Perbaikan: Unduh dan instal JingMatrix LSPatch, lalu patch versi Snapchat (salah satu) dari rentang ini, yaitu antara 13.65.1.0 dan 13.71.0.51, dalam mode Terintegrasi. Pilih Sematkan Modul dan sematkan APK Hollowify. Kemudian pilih Lewati pengaturan otomatis selama pengaturan Hollowify untuk melewati Auto Patcher.",
             "status_downloading": "Mengunduh Snapchat {percent}%",
             "status_patching": "Menambal (Patching)...",
             "status_initializing": "Menginisialisasi...",
@@ -119,7 +119,7 @@
         "pick_language": {
             "current_selection": "Pilihan saat ini",
             "browse_languages": "Jelajahi bahasa",
-            "change_anytime_hint": "Anda dapat mengubah ini kapan saja dari pengaturan Purrfect.",
+            "change_anytime_hint": "Anda dapat mengubah ini kapan saja dari pengaturan Hollowify.",
             "available_languages": "Bahasa yang Tersedia"
         },
         "root_install": {
@@ -155,7 +155,7 @@
             "no_picker_title": "Pemilih folder tidak tersedia",
             "no_picker_message": "Beberapa lingkungan aplikasi kloning/ganda memblokir pemilih folder sistem. Anda dapat terus menggunakan lokasi penyimpanan default sistem, atau buka aplikasi di luar mode kloning untuk memilih folder khusus.",
             "use_default_button": "Gunakan default",
-            "permission_hint": "Purrfect memerlukan izin Penyimpanan untuk mengunduh dan Menyimpan Media dari Snapchat."
+            "permission_hint": "Hollowify memerlukan izin Penyimpanan untuk mengunduh dan Menyimpan Media dari Snapchat."
         }
     },
     "scopes": {
@@ -198,7 +198,7 @@
         "sections": {
             "home": {
                 "version_title": "v{versionName}",
-                "update_title": "Pembaruan Purrfect",
+                "update_title": "Pembaruan Hollowify",
                 "update_content": "Versi {version} tersedia!",
                 "update_button": "Unduh",
                 "hero_tagline": "Modul Xposed yang dimaksudkan untuk meningkatkan pengalaman Snapchat Anda",
@@ -209,7 +209,7 @@
                 "purr_aura_inactive_label": "PurrAura Tidak Aktif",
                 "open_settings_button": "Buka Pengaturan",
                 "wiki_button": "Wiki",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram",
                 "channel_label_stable": "Stabil",
                 "channel_label_prerelease": "Pra-rilis",
@@ -219,7 +219,7 @@
                 "update_download_completed_toast": "Unduhan selesai",
                 "update_install_failed_toast": "Gagal menginstal pembaruan. Periksa log untuk detail lebih lanjut.",
                 "update_download_failed_toast": "Unduhan gagal: {error}",
-                "debug_build_summary_title": "Anda menjalankan versi debug Purrfect",
+                "debug_build_summary_title": "Anda menjalankan versi debug Hollowify",
                 "debug_build_summary_content": "Versi {versionName} ({versionCode})",
                 "debug_build_summary_date": "Tanggal build: {date} ({days} hari yang lalu)",
                 "quick_actions_title": "Tindakan Cepat",
@@ -243,14 +243,14 @@
                 "announcements_dialog_empty": "Pengumuman tidak tersedia"
             },
             "home_about": {
-                "about_title": "Purrfect",
+                "about_title": "Hollowify",
                 "about_tagline": "Modul Xposed yang dimaksudkan untuk meningkatkan pengalaman Snapchat Anda!",
                 "about_lead_developers_title": "Pengembang Utama",
                 "about_story_title": "Cerita Kami",
-                "about_story": "Purrfect didirikan pada tanggal 2 Oktober 2025, sebagai percabangan (fork) dari SnapEnhance dengan visi untuk memberikan pengalaman Snapchat berkualitas yang layak didapatkan pengguna. Aplikasi ini awalnya hanya dimaksudkan sebagai pembaruan kecil di repositori SnapEnhance, tetapi segera menjadi aplikasi terpisah di mana para kontributor terus menambahkan fitur. Kemudian pengembang <RSR/> bergabung dengan tim, dan aplikasi ini segera menjadi sukses besar. Kami menerima banyak cinta dan dukungan serta memperoleh 1K+ unduhan hanya dalam dua hari! Kami berterima kasih kepada semua pengguna dan kontributor; tanpa dukungan Anda, kami tidak akan mencapai tempat ini. Kami juga ingin menyampaikan terima kasih yang sebesar-besarnya kepada rhunk, pengembang utama SnapEnhance, karena tanpanya, aplikasi ini bahkan tidak akan ada. Kami sangat berterima kasih padanya. Terakhir, kami ingin berterima kasih kepada semua admin kami, terutama: CLASSIC GENIUS, Harry, Sujal, Zain & schrodingerspet, yang selalu bersama kami sejak awal. Kami juga ingin berterima kasih kepada semua penguji, terutama Leo & Toxic, yang terus menguji dan melaporkan bug. Kami sangat berterima kasih atas kontribusi Anda.",
-                "about_thanks_title": "Dengan cinta, Tim Purrfect",
+                "about_story": "Hollowify didirikan pada tanggal 2 Oktober 2025, sebagai percabangan (fork) dari SnapEnhance dengan visi untuk memberikan pengalaman Snapchat berkualitas yang layak didapatkan pengguna. Aplikasi ini awalnya hanya dimaksudkan sebagai pembaruan kecil di repositori SnapEnhance, tetapi segera menjadi aplikasi terpisah di mana para kontributor terus menambahkan fitur. Kemudian pengembang <RSR/> bergabung dengan tim, dan aplikasi ini segera menjadi sukses besar. Kami menerima banyak cinta dan dukungan serta memperoleh 1K+ unduhan hanya dalam dua hari! Kami berterima kasih kepada semua pengguna dan kontributor; tanpa dukungan Anda, kami tidak akan mencapai tempat ini. Kami juga ingin menyampaikan terima kasih yang sebesar-besarnya kepada rhunk, pengembang utama SnapEnhance, karena tanpanya, aplikasi ini bahkan tidak akan ada. Kami sangat berterima kasih padanya. Terakhir, kami ingin berterima kasih kepada semua admin kami, terutama: CLASSIC GENIUS, Harry, Sujal, Zain & schrodingerspet, yang selalu bersama kami sejak awal. Kami juga ingin berterima kasih kepada semua penguji, terutama Leo & Toxic, yang terus menguji dan melaporkan bug. Kami sangat berterima kasih atas kontribusi Anda.",
+                "about_thanks_title": "Dengan cinta, Tim Hollowify",
                 "about_magic_toast": "Ketuk 5 kali di layar ini untuk melihat keajaiban 😉!",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram"
             },
             "home_logs": {
@@ -288,7 +288,7 @@
                 "update_notification_channel_name": "Pembaruan",
                 "update_notification_channel_description": "Dapatkan notifikasi saat rilis baru tersedia",
                 "update_notification_title": "Pembaruan baru tersedia",
-                "update_notification_text": "Ketuk untuk membuka Purrfect dan mengunduh build terbaru.",
+                "update_notification_text": "Ketuk untuk membuka Hollowify dan mengunduh build terbaru.",
                 "app_theme_title": "Tema Aplikasi",
                 "theme_icon_description": "Buka pemilih tema",
                 "theme_mode_system": "Sistem",
@@ -305,10 +305,10 @@
                 "customize_bottom_bar_title": "Kustomisasi Bar Bawah",
                 "customize_bottom_bar_subtitle": "Pilih tab mana yang ditampilkan di layar beranda Anda",
                 "available_tabs_title": "Tab Tersedia",
-                "reset_setup_title": "Reset Purrfect",
+                "reset_setup_title": "Reset Hollowify",
                 "reset_setup_action": "Reset dan mulai ulang pengaturan",
                 "reset_setup_dialog_title": "Apakah Anda yakin?",
-                "reset_setup_dialog_text": "Ini akan mereset Purrfect dan memulai ulang pengaturan.",
+                "reset_setup_dialog_text": "Ini akan mereset Hollowify dan memulai ulang pengaturan.",
                 "reset_button": "Reset",
                 "done_button": "Selesai",
                 "clear_friend_feed": "Bersihkan Feed Teman",
@@ -331,8 +331,8 @@
             "tasks": {
                 "no_tasks": "Tidak ada tugas",
                 "merge_button": "Gabung",
-                "summary_active": "{active} aktif \u00b7 {recent} baru",
-                "summary_idle": "Idle \u00b7 {recent} baru",
+                "summary_active": "{active} aktif · {recent} baru",
+                "summary_idle": "Idle · {recent} baru",
                 "running_count": "{count} berjalan",
                 "clear_button_description": "Hapus tugas",
                 "failed_to_open_file": "Gagal membuka file",
@@ -345,17 +345,17 @@
                 "remove_all_tasks_confirm": "Hapus semua tugas?"
             },
             "features": {
-            "disabled": "Dinonaktifkan",
-            "export_option": "Ekspor",
-            "import_option": "Impor",
-            "reset_option": "Reset",
-            "config_export_success_toast": "Konfigurasi berhasil diekspor",
-            "config_import_success_toast": "Konfigurasi berhasil diimpor",
-            "config_import_failure_toast": "Gagal mengimpor konfigurasi {error}",
-            "config_export_failure_toast": "Gagal mengekspor konfigurasi {error}",
-            "saved_config_snackbar": "Konfigurasi disimpan",
-            "older_required": "Fitur ini memerlukan Snapchat v{version} atau yang lebih lama agar berfungsi dengan benar",
-            "newer_required": "Fitur ini memerlukan Snapchat v{version} atau yang lebih baru agar berfungsi dengan benar",
+                "disabled": "Dinonaktifkan",
+                "export_option": "Ekspor",
+                "import_option": "Impor",
+                "reset_option": "Reset",
+                "config_export_success_toast": "Konfigurasi berhasil diekspor",
+                "config_import_success_toast": "Konfigurasi berhasil diimpor",
+                "config_import_failure_toast": "Gagal mengimpor konfigurasi {error}",
+                "config_export_failure_toast": "Gagal mengekspor konfigurasi {error}",
+                "saved_config_snackbar": "Konfigurasi disimpan",
+                "older_required": "Fitur ini memerlukan Snapchat v{version} atau yang lebih lama agar berfungsi dengan benar",
+                "newer_required": "Fitur ini memerlukan Snapchat v{version} atau yang lebih baru agar berfungsi dengan benar",
                 "search_button": "Cari",
                 "search_results_count": "{count} pesan",
                 "clear_history": "Hapus riwayat pencarian",
@@ -517,7 +517,7 @@
             },
             "scripting_warning": {
                 "title": "Peringatan",
-                "content": "Purrfect menyertakan alat scripting, yang memungkinkan eksekusi kode yang ditentukan pengguna di perangkat Anda. Gunakan dengan sangat hati-hati dan hanya instal modul dari sumber yang dikenal dan dapat dipercaya. Modul yang tidak sah atau tidak diverifikasi dapat menimbulkan risiko keamanan bagi sistem Anda."
+                "content": "Hollowify menyertakan alat scripting, yang memungkinkan eksekusi kode yang ditentukan pengguna di perangkat Anda. Gunakan dengan sangat hati-hati dan hanya instal modul dari sumber yang dikenal dan dapat dipercaya. Modul yang tidak sah atau tidak diverifikasi dapat menimbulkan risiko keamanan bagi sistem Anda."
             },
             "reset_config": {
                 "title": "Reset konfigurasi",
@@ -879,7 +879,7 @@
         },
         "change_language": {
             "name": "Ubah Bahasa",
-            "description": "Ubah bahasa Purrfect"
+            "description": "Ubah bahasa Hollowify"
         },
         "file_imports": {
             "name": "Impor File",
@@ -896,9 +896,9 @@
     },
     "features": {
         "notices": {
-            "unstable": "\u26a0 Tidak Stabil",
-            "ban_risk": "\u26a0 Fitur ini dapat menyebabkan pemblokiran",
-            "internal_behavior": "\u26a0 Ini dapat merusak perilaku internal Snapchat"
+            "unstable": "⚠ Tidak Stabil",
+            "ban_risk": "⚠ Fitur ini dapat menyebabkan pemblokiran",
+            "internal_behavior": "⚠ Ini dapat merusak perilaku internal Snapchat"
         },
         "properties": {
             "downloader": {
@@ -1130,7 +1130,7 @@
                     },
                     "stealth_mode_indicator": {
                         "name": "Indikator Mode Siluman",
-                        "description": "Menambahkan emoji \ud83d\udc7b di sebelah percakapan dalam mode siluman"
+                        "description": "Menambahkan emoji 👻 di sebelah percakapan dalam mode siluman"
                     },
                     "edit_text_override": {
                         "name": "Override Edit Teks",
@@ -1147,6 +1147,14 @@
                     "settings_menu": {
                         "name": "Menu Pengaturan",
                         "description": "Pilih antara tata letak menu pengaturan baru dan lama (legacy)"
+                    },
+                    "old_style_friend_shortcuts": {
+                        "name": "Old-Style Friend Shortcuts (Static Order)",
+                        "description": "Restores classic compact emoji pill shortcuts on the Friends Feed and locks shortcut order so custom shortcuts never reorder dynamically"
+                    },
+                    "send_to_select_all_shortcut": {
+                        "name": "Send To 'Select All' Shortcut",
+                        "description": "Adds a '⚡ All' shortcut pill to the Send To screen shortcuts bar to fetch and select all friends in one tap"
                     }
                 }
             },
@@ -1967,7 +1975,7 @@
                                     },
                                     "composer_logs": {
                                         "name": "Log Komposer",
-                                        "description": "Mengarahkan log konsol Composer ke Purrfect"
+                                        "description": "Mengarahkan log konsol Composer ke Hollowify"
                                     }
                                 }
                             },
@@ -2117,7 +2125,7 @@
                         "properties": {
                             "encrypted_message_indicator": {
                                 "name": "Indikator Pesan Terenkripsi",
-                                "description": "Menambahkan emoji \ud83d\udd12 di sebelah pesan terenkripsi"
+                                "description": "Menambahkan emoji 🔒 di sebelah pesan terenkripsi"
                             },
                             "force_message_encryption": {
                                 "name": "Paksa Enkripsi Pesan",
@@ -2149,7 +2157,7 @@
             },
             "scripting": {
                 "name": "Scripting",
-                "description": "Jalankan skrip kustom untuk memperluas Purrfect",
+                "description": "Jalankan skrip kustom untuk memperluas Hollowify",
                 "properties": {
                     "developer_mode": {
                         "name": "Mode Pengembang",
@@ -2214,7 +2222,7 @@
             },
             "auto_reload": {
                 "snapchat_only": "Muat ulang Snapchat saja",
-                "all": "Muat ulang Snapchat + Purrfect",
+                "all": "Muat ulang Snapchat + Hollowify",
                 "null": "Default"
             },
             "walk_radius": {
@@ -2224,20 +2232,20 @@
                 "null": "Gunakan level baterai nyata"
             },
             "friend_feed_menu_buttons": {
-                "auto_download": "\u2b07\ufe0f Unduh Otomatis",
-                "auto_save": "\ud83d\udcac Simpan Otomatis Pesan",
-                "unsaveable_messages": "\u2b07\ufe0f Pesan Tak Terhimpun",
-                "auto_open_snaps": "\ud83d\udcf7 Buka Snaps Otomatis",
-                "stealth": "\ud83d\udc7b Mode Siluman",
-                "auto_reply": "\ud83d\udce8 Balas Otomatis",
-                "auto_delete_sent_messages": "\ud83d\uddd1\ufe0f Hapus Otomatis Pesan Terkirim",
-                "mark_snaps_as_seen": "\ud83d\udc40 Tandai Snaps sebagai dilihat",
-                "mark_stories_as_seen_locally": "\ud83d\udc40 Tandai Stories sebagai dilihat secara lokal",
-                "conversation_info": "\ud83d\udc64 Info Percakapan",
-                "e2e_encryption": "\ud83d\udd12 Gunakan Enkripsi E2E",
-                "message_logger": "\ud83d\udcdd Pencatat Pesan",
-                "auto_read": "\u2705 Baca Otomatis",
-                "hide_typing_indicator": "\ud83d\ude48 Sembunyikan Indikator Mengetik"
+                "auto_download": "⬇️ Unduh Otomatis",
+                "auto_save": "💬 Simpan Otomatis Pesan",
+                "unsaveable_messages": "⬇️ Pesan Tak Terhimpun",
+                "auto_open_snaps": "📷 Buka Snaps Otomatis",
+                "stealth": "👻 Mode Siluman",
+                "auto_reply": "📨 Balas Otomatis",
+                "auto_delete_sent_messages": "🗑️ Hapus Otomatis Pesan Terkirim",
+                "mark_snaps_as_seen": "👀 Tandai Snaps sebagai dilihat",
+                "mark_stories_as_seen_locally": "👀 Tandai Stories sebagai dilihat secara lokal",
+                "conversation_info": "👤 Info Percakapan",
+                "e2e_encryption": "🔒 Gunakan Enkripsi E2E",
+                "message_logger": "📝 Pencatat Pesan",
+                "auto_read": "✅ Baca Otomatis",
+                "hide_typing_indicator": "🙈 Sembunyikan Indikator Mengetik"
             },
             "schedule_scheduled_for": "Dijadwalkan untuk {name} dalam {time}",
             "schedule_sending_in": "Mengirim dalam {time}",
@@ -2340,16 +2348,16 @@
             "custom_android_id": {
                 "null": "Gunakan ID Android nyata"
             },
-	            "add_friend_source_spoof": {
-	                "added_by_username": "Berdasarkan Nama Pengguna",
-	                "added_by_mention": "Berdasarkan Sebutan (Mention)",
-	                "added_by_group_chat": "Berdasarkan Obrolan Grup",
-	                "added_by_qr_code": "Berdasarkan Kode QR",
-	                "added_by_community": "Berdasarkan Komunitas",
-	                "added_by_quick_add": "Berdasarkan Tambah Cepat (risiko tinggi diblokir)",
-	                "added_by_spotlight": "Berdasarkan Spotlight",
-	                "null": "Jangan palsukan sumber"
-	            },
+            "add_friend_source_spoof": {
+                "added_by_username": "Berdasarkan Nama Pengguna",
+                "added_by_mention": "Berdasarkan Sebutan (Mention)",
+                "added_by_group_chat": "Berdasarkan Obrolan Grup",
+                "added_by_qr_code": "Berdasarkan Kode QR",
+                "added_by_community": "Berdasarkan Komunitas",
+                "added_by_quick_add": "Berdasarkan Tambah Cepat (risiko tinggi diblokir)",
+                "added_by_spotlight": "Berdasarkan Spotlight",
+                "null": "Jangan palsukan sumber"
+            },
             "custom_streaks_expiration_format": {
                 "null": "Default Sistem"
             },
@@ -2456,8 +2464,8 @@
             },
             "spotlight_comments_username_icon": {
                 "user": "Ikon Nama Pengguna",
-                "\ud83d\udc64": "Ikon Nama Pengguna",
-                "[\ud83d\udc64]": "Ikon Nama Pengguna",
+                "👤": "Ikon Nama Pengguna",
+                "[👤]": "Ikon Nama Pengguna",
                 "default": "Ikon Nama Pengguna",
                 "no_icon": "Tidak ada ikon"
             },
@@ -2540,11 +2548,11 @@
                 "phone_calls": "Panggilan Telepon"
             },
             "message_indicators": {
-                "encryption_indicator": "Menambahkan ikon \ud83d\udd12 di sebelah pesan yang hanya dikirim kepada Anda",
+                "encryption_indicator": "Menambahkan ikon 🔒 di sebelah pesan yang hanya dikirim kepada Anda",
                 "platform_indicator": "Menambahkan ikon platform dari mana media dikirim (mis. Android, iOS, Web)",
-                "location_indicator": "Menambahkan ikon \ud83d\udccd ke snaps ketika dikirim dengan lokasi diaktifkan",
+                "location_indicator": "Menambahkan ikon 📍 ke snaps ketika dikirim dengan lokasi diaktifkan",
                 "ovf_editor_indicator": "Menunjukkan jika snap dikirim menggunakan Editor OVF",
-                "director_mode_indicator": "Menambahkan ikon \u270f\ufe0f ke snaps ketika dikirim menggunakan Mode Direktur, yang dapat digunakan untuk mengirim gambar galeri sebagai snaps"
+                "director_mode_indicator": "Menambahkan ikon ✏️ ke snaps ketika dikirim menggunakan Mode Direktur, yang dapat digunakan untuk mengirim gambar galeri sebagai snaps"
             },
             "auto_mark_as_read": {
                 "conversation_read": "Tandai percakapan sebagai dibaca saat mengirim pesan",
@@ -2768,7 +2776,6 @@
         "show_chat_edit_history": "Tampilkan Riwayat Edit Obrolan",
         "convert_message": "Konversi Pesan"
     },
-
     "chat_wallpaper_downloader": {
         "download_button": "Unduh Wallpaper Obrolan"
     },
@@ -3109,7 +3116,7 @@
         "queue_cleared": "Antrean dibersihkan dan statistik direset",
         "queue_cleared_title": "Antrean dibersihkan",
         "queue_cleared_reset": "Antrean Dibersihkan & Direset",
-        "queue_cleared_feedback": "Membersihkan {count} snaps yang diantrekan \u2022 Reset {processed} hitungan diproses",
+        "queue_cleared_feedback": "Membersihkan {count} snaps yang diantrekan • Reset {processed} hitungan diproses",
         "queue_cleared_feedback_simple": "Reset {processed} hitungan diproses",
         "unknown_sender": "Tidak Diketahui",
         "unknown_user": "Pengguna Tidak Diketahui",
@@ -3580,9 +3587,9 @@
     "toast_init_script_runtime_failed": "Gagal menginisialisasi runtime skrip!",
     "toast_database_corrupted": "Basis data {path} rusak! Memulai ulang...",
     "toast_feature_init_failed": "Gagal menginisialisasi fitur {feature}! Periksa logcat untuk detail lebih lanjut.",
-    "toast_updating_purrfect": "Memperbarui Purrfect. Harap tunggu...",
-    "toast_update_purrfect_failed": "Gagal memperbarui Purrfect. Silakan periksa logcat untuk detail lebih lanjut.",
-    "toast_purrfect_updated": "Purrfect diperbarui!",
+    "toast_updating_purrfect": "Memperbarui Hollowify. Harap tunggu...",
+    "toast_update_purrfect_failed": "Gagal memperbarui Hollowify. Silakan periksa logcat untuk detail lebih lanjut.",
+    "toast_purrfect_updated": "Hollowify diperbarui!",
     "toast_export_memories_failed": "Gagal mengekspor memories",
     "toast_exported_to_path": "Diekspor ke {path}",
     "toast_open_memories_db_failed": "Gagal membuka basis data memories",

@@ -7,10 +7,10 @@
             "important_confirm_timeout": "Ymmärrän ({seconds}s)",
             "important_confirm": "Ymmärrän",
             "important_title": "Tärkeää!",
-            "important_message": "Jos olet käyttänyt SnapEnhancea tai muuta modia Purrfectin lisäksi, suosittelemme poistamaan kaiken ja käyttämään virallista Snapchatia viikon ajan. Vaihda Purrfectiin vasta ensi perjantaina.",
-            "language_subtitle": "Viritä Purrfect puhumaan kieltäsi ennen muita asetuksia.",
+            "important_message": "Jos olet käyttänyt SnapEnhancea tai muuta modia Hollowifyin lisäksi, suosittelemme poistamaan kaiken ja käyttämään virallista Snapchatia viikon ajan. Vaihda Hollowifyiin vasta ensi perjantaina.",
+            "language_subtitle": "Viritä Hollowify puhumaan kieltäsi ennen muita asetuksia.",
             "install_mode_title": "Valitse laitteesi",
-            "install_mode_subtitle": "Valitse tapa, jolla asennat Purrfectin.",
+            "install_mode_subtitle": "Valitse tapa, jolla asennat Hollowifyin.",
             "permissions_subtitle": "Myönnä tärkeät luvat, jotta päällekkäiskerrokset, lataukset ja ilmoitukset toimivat luotettavasti.",
             "patch_title": "Automaattinen paikkaus",
             "patch_subtitle": "Lataus, paikkaus ja asennus virtaviivaistettuna yhdellä kertaa.",
@@ -37,12 +37,12 @@
             "notice_title": "Huomio!",
             "notice_intro": "Valitse laitteesi tyyppi: rootattu tai ei-rootattu. Jos olet epävarma, valitse Ei-root ja jatka.",
             "notice_non_root_title": "Ei-rootatut laitteet",
-            "notice_non_root_body": "Valitse Ei-root, ja sovellus hoitaa kaiken. Napauta 'Asenna paikattu Snapchat', kun se ilmestyy. Asennuksen jälkeen älä avaa Snapchatia vielä. Jatka Purrfectin asennusta; kun se on valmis, voit avata Snapchatin ja nauttia.",
+            "notice_non_root_body": "Valitse Ei-root, ja sovellus hoitaa kaiken. Napauta 'Asenna paikattu Snapchat', kun se ilmestyy. Asennuksen jälkeen älä avaa Snapchatia vielä. Jatka Hollowifyin asennusta; kun se on valmis, voit avata Snapchatin ja nauttia.",
             "notice_root_title": "Rootatut laitteet",
-            "notice_root_body": "Varmista ensin, että olet flashannyt LSPosedin. Suosittelemme JingMatrix LSPosedia tai LSPosed Irenaa. Kun valitset Root, sovellus asentaa suositellun Snapchat-version. Älä avaa sitä vielä; jatka Purrfectin asennusta. Kun asennus on valmis, ota Purrfect käyttöön LSPosedissa ja käynnistä puhelin uudelleen. Aloita sitten Snapchatin käyttö. Suosittelemme vahvasti Snapchatin irrottamista Play Kaupasta Zygisk Detach -moduulilla automaattisten päivitysten estämiseksi.",
+            "notice_root_body": "Varmista ensin, että olet flashannyt LSPosedin. Suosittelemme JingMatrix LSPosedia tai LSPosed Irenaa. Kun valitset Root, sovellus asentaa suositellun Snapchat-version. Älä avaa sitä vielä; jatka Hollowifyin asennusta. Kun asennus on valmis, ota Hollowify käyttöön LSPosedissa ja käynnistä puhelin uudelleen. Aloita sitten Snapchatin käyttö. Suosittelemme vahvasti Snapchatin irrottamista Play Kaupasta Zygisk Detach -moduulilla automaattisten päivitysten estämiseksi.",
             "notice_issues_hint": "Jos kohtaat asennusongelmia, ratkaisu ilmestyy tähän. Lue se huolellisesti.",
             "notice_note_prefix": "Huomio: ",
-            "notice_note_body": "Uudet tilit lukitaan helposti! On suositeltavaa käyttää vanhempaa tiliä Purrfectin kanssa.",
+            "notice_note_body": "Uudet tilit lukitaan helposti! On suositeltavaa käyttää vanhempaa tiliä Hollowifyin kanssa.",
             "step_title": "Valitse laitteesi",
             "step_subtitle": "Jos et tiedä, valitse Ei-rootattu laite ja jatka.",
             "root_option_title": "Rootattu laite",
@@ -53,7 +53,7 @@
         },
         "mappings": {
             "dialog": "Luodaan kohdistuksia...",
-            "generate_failure_no_snapchat": "Purrfect ei havainnut Snapchatia. Yritä asentaa Snapchat uudelleen.",
+            "generate_failure_no_snapchat": "Hollowify ei havainnut Snapchatia. Yritä asentaa Snapchat uudelleen.",
             "generate_failure": "Virhe luotaessa kohdistuksia. Yritä uudelleen.",
             "confirm_understand_timeout": "Ymmärrän ({seconds}s)",
             "confirm_understand": "Ymmärrän",
@@ -63,7 +63,7 @@
             "notice_step_2": "2. Jos se epäonnistuu edelleen, napauta kirjautumispainiketta toistuvasti. Tämä yleensä auttaa.",
             "notice_step_3": "3. Jos se epäonnistuu edelleen, tyhjennä Snapchatin tiedot, poista VPN käytöstä ja kirjaudu uudelleen.",
             "notice_rooted_title": "Root-käyttäjille:",
-            "notice_rooted_body": "Avaa Snapchat uudelleen ja kirjaudu sisään. Jos se epäonnistuu edelleen, poista Purrfect käytöstä LSPosedissa, kirjaudu sisään ja ota Purrfect uudelleen käyttöön.",
+            "notice_rooted_body": "Avaa Snapchat uudelleen ja kirjaudu sisään. Jos se epäonnistuu edelleen, poista Hollowify käytöstä LSPosedissa, kirjaudu sisään ja ota Hollowify uudelleen käyttöön.",
             "warnings_info": "{count} varoitus(ta) ilmeni luotaessa kohdistuksia:\n\n{warnings}",
             "progress_hint": "Tämä kestää vain hetken. Pidä sovellus auki, kun taika tapahtuu!"
         },
@@ -91,7 +91,7 @@
             "issues_conflict_fix": "Korjaus: Lataa Snapchat Play Kaupasta ja poista se säilyttämättä tietoja. Suorita automaattinen paikkaus uudelleen. Jos se ei vieläkään toimi, suorita:",
             "issues_adb_command": "adb uninstall com.snapchat.android",
             "issues_invalid_issue": "Ongelma: Sovellusta ei asennettu, koska paketti vaikuttaa virheelliselt.",
-            "issues_invalid_fix": "Korjaus: Lataa ja asenna JingMatrix LSPatch, ja paikkaa sitten mikä tahansa Snapchat-versio väliltä 13.65.1.0 – 13.71.0.51 Integrated-tilassa. Valitse 'Embed Modules' ja upota Purrfect APK. Valitse sitten Purrfect-asennuksessa 'Skip auto setup' ohittaaksesi automaattisen paikkauksen.",
+            "issues_invalid_fix": "Korjaus: Lataa ja asenna JingMatrix LSPatch, ja paikkaa sitten mikä tahansa Snapchat-versio väliltä 13.65.1.0 – 13.71.0.51 Integrated-tilassa. Valitse 'Embed Modules' ja upota Hollowify APK. Valitse sitten Hollowify-asennuksessa 'Skip auto setup' ohittaaksesi automaattisen paikkauksen.",
             "status_downloading": "Ladataan Snapchatia {percent}%",
             "status_patching": "Paikataan...",
             "status_initializing": "Alustetaan...",
@@ -119,7 +119,7 @@
         "pick_language": {
             "current_selection": "Nykyinen valinta",
             "browse_languages": "Selaa kieliä",
-            "change_anytime_hint": "Voit vaihtaa tämän milloin tahansa Purrfectin asetuksista.",
+            "change_anytime_hint": "Voit vaihtaa tämän milloin tahansa Hollowifyin asetuksista.",
             "available_languages": "Saatavilla olevat kielet"
         },
         "root_install": {
@@ -155,7 +155,7 @@
             "no_picker_title": "Kansion valitsin ei käytettävissä",
             "no_picker_message": "Jotkin klooni-/kaksoissovellusympäristöt estävät järjestelmän kansion valitsimen. Voit jatkaa järjestelmän oletustallennuspaikalla tai avata sovelluksen kloonitilan ulkopuolella valitaksesi mukautetun kansion.",
             "use_default_button": "Käytä oletusta",
-            "permission_hint": "Purrfect vaatii tallennustilaluvat median lataamiseen ja tallentamiseen Snapchatista."
+            "permission_hint": "Hollowify vaatii tallennustilaluvat median lataamiseen ja tallentamiseen Snapchatista."
         }
     },
     "scopes": {
@@ -198,7 +198,7 @@
         "sections": {
             "home": {
                 "version_title": "v{versionName}",
-                "update_title": "Purrfect-päivitys",
+                "update_title": "Hollowify-päivitys",
                 "update_content": "Versio {version} on saatavilla!",
                 "update_button": "Lataa",
                 "hero_tagline": "Xposed-moduuli, joka on tarkoitettu parantamaan Snapchat-kokemustasi",
@@ -209,7 +209,7 @@
                 "purr_aura_inactive_label": "PurrAura Ei aktiivinen",
                 "open_settings_button": "Avaa asetukset",
                 "wiki_button": "Wiki",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram",
                 "channel_label_stable": "Vakaa",
                 "channel_label_prerelease": "Esijulkaisu",
@@ -219,7 +219,7 @@
                 "update_download_completed_toast": "Lataus valmistui",
                 "update_install_failed_toast": "Päivityksen asennus epäonnistui. Tarkista lokit saadaksesi lisätietoja.",
                 "update_download_failed_toast": "Lataus epäonnistui: {error}",
-                "debug_build_summary_title": "Käytät Purrfectin debug-versiota",
+                "debug_build_summary_title": "Käytät Hollowifyin debug-versiota",
                 "debug_build_summary_content": "Versio {versionName} ({versionCode})",
                 "debug_build_summary_date": "Käännöspäivä: {date} ({days} päivää sitten)",
                 "quick_actions_title": "Pikatoiminnot",
@@ -243,14 +243,14 @@
                 "announcements_dialog_empty": "Ilmoituksia ei saatavilla"
             },
             "home_about": {
-                "about_title": "Purrfect",
+                "about_title": "Hollowify",
                 "about_tagline": "Xposed-moduuli, joka on tarkoitettu parantamaan Snapchat-kokemustasi!",
                 "about_lead_developers_title": "Pääkehittäjät",
                 "about_story_title": "Tarinamme",
-                "about_story": "Purrfect perustettiin 2. lokakuuta 2025, SnapEnhancen forkkausversiona visionaan tarjota käyttäjille laadukas Snapchat-kokemus. Tämän sovelluksen piti olla vain pieni päivitys SnapEnhance-repositoriossa, mutta siitä tuli pian erillinen sovellus, johon avustajat lisäsivät ominaisuuksia. Sitten kehittäjä <RSR/> liittyi tiimiin, ja sovelluksesta tuli suuri menestys. Saimme paljon rakkautta ja tukea, saavuttaen yli 1000 latausta vain kahdessa päivässä! Kiitämme kaikkia käyttäjiä ja avustajia; ilman tukeanne emme olisi päässeet tähän pisteeseen. Haluamme myös välittää suuret kiitokset rhunkille, SnapEnhancen pääkehittäjälle, sillä ilman häntä tätä sovellusta ei olisi edes olemassa. Olemme hänelle erittäin kiitollisia. Lopuksi haluamme kiittää kaikkia ylläpitäjiämme, erityisesti: CLASSIC GENIUS, Harry, Sujal, Zain & schrodingerspet, jotka olivat mukana alusta alkaen. Haluamme myös kiittää kaikkia testaajia, erityisesti Leo & Toxic, jotka testasivat ja raportoivat bugeja jatkuvasti. Olemme erittäin kiitollisia panoksestanne.",
-                "about_thanks_title": "Rakkaudella, Purrfect-tiimi",
+                "about_story": "Hollowify perustettiin 2. lokakuuta 2025, SnapEnhancen forkkausversiona visionaan tarjota käyttäjille laadukas Snapchat-kokemus. Tämän sovelluksen piti olla vain pieni päivitys SnapEnhance-repositoriossa, mutta siitä tuli pian erillinen sovellus, johon avustajat lisäsivät ominaisuuksia. Sitten kehittäjä <RSR/> liittyi tiimiin, ja sovelluksesta tuli suuri menestys. Saimme paljon rakkautta ja tukea, saavuttaen yli 1000 latausta vain kahdessa päivässä! Kiitämme kaikkia käyttäjiä ja avustajia; ilman tukeanne emme olisi päässeet tähän pisteeseen. Haluamme myös välittää suuret kiitokset rhunkille, SnapEnhancen pääkehittäjälle, sillä ilman häntä tätä sovellusta ei olisi edes olemassa. Olemme hänelle erittäin kiitollisia. Lopuksi haluamme kiittää kaikkia ylläpitäjiämme, erityisesti: CLASSIC GENIUS, Harry, Sujal, Zain & schrodingerspet, jotka olivat mukana alusta alkaen. Haluamme myös kiittää kaikkia testaajia, erityisesti Leo & Toxic, jotka testasivat ja raportoivat bugeja jatkuvasti. Olemme erittäin kiitollisia panoksestanne.",
+                "about_thanks_title": "Rakkaudella, Hollowify-tiimi",
                 "about_magic_toast": "Napauta 5 kertaa tässä näytössä nähdäksesi taikaa 😉!",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram"
             },
             "home_logs": {
@@ -288,7 +288,7 @@
                 "update_notification_channel_name": "Päivitykset",
                 "update_notification_channel_description": "Saa ilmoitus, kun uusia julkaisuja on saatavilla",
                 "update_notification_title": "Uusi päivitys saatavilla",
-                "update_notification_text": "Napauta avataksesi Purrfect ja ladataksesi uusin versio.",
+                "update_notification_text": "Napauta avataksesi Hollowify ja ladataksesi uusin versio.",
                 "app_theme_title": "Sovelluksen teema",
                 "theme_icon_description": "Avaa teeman valitsin",
                 "theme_mode_system": "Järjestelmä",
@@ -305,10 +305,10 @@
                 "customize_bottom_bar_title": "Muokkaa alapalkkia",
                 "customize_bottom_bar_subtitle": "Valitse mitkä välilehdet näkyvät aloitusnäytöllä",
                 "available_tabs_title": "Saatavilla olevat välilehdet",
-                "reset_setup_title": "Nollaa Purrfect",
+                "reset_setup_title": "Nollaa Hollowify",
                 "reset_setup_action": "Nollaa ja käynnistä asennus uudelleen",
                 "reset_setup_dialog_title": "Oletko varma?",
-                "reset_setup_dialog_text": "Tämä nollaa Purrfectin ja käynnistää asennuksen uudelleen.",
+                "reset_setup_dialog_text": "Tämä nollaa Hollowifyin ja käynnistää asennuksen uudelleen.",
                 "reset_button": "Nollaa",
                 "done_button": "Valmis",
                 "clear_friend_feed": "Tyhjennä kaverinäkymä",
@@ -331,8 +331,8 @@
             "tasks": {
                 "no_tasks": "Ei tehtäviä",
                 "merge_button": "Yhdistä",
-                "summary_active": "{active} aktiivista \u00b7 {recent} viimeaikaista",
-                "summary_idle": "Joutilas \u00b7 {recent} viimeaikaista",
+                "summary_active": "{active} aktiivista · {recent} viimeaikaista",
+                "summary_idle": "Joutilas · {recent} viimeaikaista",
                 "running_count": "{count} käynnissä",
                 "clear_button_description": "Tyhjennä tehtävät",
                 "failed_to_open_file": "Tiedoston avaaminen epäonnistui",
@@ -345,17 +345,17 @@
                 "remove_all_tasks_confirm": "Poista kaikki tehtävät?"
             },
             "features": {
-            "disabled": "Pois käytöstä",
-            "export_option": "Vie",
-            "import_option": "Tuo",
-            "reset_option": "Nollaa",
-            "config_export_success_toast": "Konfiguraatio viety onnistuneesti",
-            "config_import_success_toast": "Konfiguraatio tuotu onnistuneesti",
-            "config_import_failure_toast": "Konfiguraation tuonti epäonnistui: {error}",
-            "config_export_failure_toast": "Konfiguraation vienti epäonnistui: {error}",
-            "saved_config_snackbar": "Konfiguraatio tallennettu",
-            "older_required": "Tämä ominaisuus vaatii Snapchatin version {version} tai vanhemman toimiakseen oikein",
-            "newer_required": "Tämä ominaisuus vaatii Snapchatin version {version} tai uudemman toimiakseen oikein",
+                "disabled": "Pois käytöstä",
+                "export_option": "Vie",
+                "import_option": "Tuo",
+                "reset_option": "Nollaa",
+                "config_export_success_toast": "Konfiguraatio viety onnistuneesti",
+                "config_import_success_toast": "Konfiguraatio tuotu onnistuneesti",
+                "config_import_failure_toast": "Konfiguraation tuonti epäonnistui: {error}",
+                "config_export_failure_toast": "Konfiguraation vienti epäonnistui: {error}",
+                "saved_config_snackbar": "Konfiguraatio tallennettu",
+                "older_required": "Tämä ominaisuus vaatii Snapchatin version {version} tai vanhemman toimiakseen oikein",
+                "newer_required": "Tämä ominaisuus vaatii Snapchatin version {version} tai uudemman toimiakseen oikein",
                 "search_button": "Hae",
                 "search_results_count": "{count} viestiä",
                 "clear_history": "Tyhjennä hakuhistoria",
@@ -517,7 +517,7 @@
             },
             "scripting_warning": {
                 "title": "Varoitus",
-                "content": "Purrfect sisältää skriptaustyökalun, joka mahdollistaa käyttäjän määrittelemän koodin suorittamisen laitteellasi. Noudata äärimmäistä varovaisuutta ja asenna moduuleja vain tunnetuista, luotettavista lähteistä. Luvattomat tai vahvistamattomat moduulit voivat aiheuttaa turvallisuusriskejä järjestelmällesi."
+                "content": "Hollowify sisältää skriptaustyökalun, joka mahdollistaa käyttäjän määrittelemän koodin suorittamisen laitteellasi. Noudata äärimmäistä varovaisuutta ja asenna moduuleja vain tunnetuista, luotettavista lähteistä. Luvattomat tai vahvistamattomat moduulit voivat aiheuttaa turvallisuusriskejä järjestelmällesi."
             },
             "reset_config": {
                 "title": "Nollaa asetukset",
@@ -879,7 +879,7 @@
         },
         "change_language": {
             "name": "Vaihda kieli",
-            "description": "Vaihda Purrfectin kieli"
+            "description": "Vaihda Hollowifyin kieli"
         },
         "file_imports": {
             "name": "Tiedostojen tuonti",
@@ -896,9 +896,9 @@
     },
     "features": {
         "notices": {
-            "unstable": "\u26a0 Epävakaa",
-            "ban_risk": "\u26a0 Tämä ominaisuus voi aiheuttaa porttikiellon",
-            "internal_behavior": "\u26a0 Tämä voi rikkoa Snapchatin sisäisen toiminnan"
+            "unstable": "⚠ Epävakaa",
+            "ban_risk": "⚠ Tämä ominaisuus voi aiheuttaa porttikiellon",
+            "internal_behavior": "⚠ Tämä voi rikkoa Snapchatin sisäisen toiminnan"
         },
         "properties": {
             "downloader": {
@@ -1130,7 +1130,7 @@
                     },
                     "stealth_mode_indicator": {
                         "name": "Häivytystilan ilmaisin",
-                        "description": "Lisää \ud83d\udc7b -emojin häivytystilassa olevien keskustelujen viereen"
+                        "description": "Lisää 👻 -emojin häivytystilassa olevien keskustelujen viereen"
                     },
                     "edit_text_override": {
                         "name": "Tekstin muokkauksen ohitus",
@@ -1147,6 +1147,14 @@
                     "settings_menu": {
                         "name": "Asetusvalikko",
                         "description": "Valitse uuden ja vanhan asetusvalikon asettelun välillä"
+                    },
+                    "old_style_friend_shortcuts": {
+                        "name": "Old-Style Friend Shortcuts (Static Order)",
+                        "description": "Restores classic compact emoji pill shortcuts on the Friends Feed and locks shortcut order so custom shortcuts never reorder dynamically"
+                    },
+                    "send_to_select_all_shortcut": {
+                        "name": "Send To 'Select All' Shortcut",
+                        "description": "Adds a '⚡ All' shortcut pill to the Send To screen shortcuts bar to fetch and select all friends in one tap"
                     }
                 }
             },
@@ -1967,7 +1975,7 @@
                                     },
                                     "composer_logs": {
                                         "name": "Composer-lokit",
-                                        "description": "Uudelleenohjaa Composerin konsolilokit Purrfectiin"
+                                        "description": "Uudelleenohjaa Composerin konsolilokit Hollowifyiin"
                                     }
                                 }
                             },
@@ -2117,7 +2125,7 @@
                         "properties": {
                             "encrypted_message_indicator": {
                                 "name": "Salatun viestin ilmaisin",
-                                "description": "Lisää \ud83d\udd12 -emojin salattujen viestien viereen"
+                                "description": "Lisää 🔒 -emojin salattujen viestien viereen"
                             },
                             "force_message_encryption": {
                                 "name": "Pakota viestien salaus",
@@ -2149,7 +2157,7 @@
             },
             "scripting": {
                 "name": "Skriptaus",
-                "description": "Suorita mukautettuja skriptejä laajentaaksesi Purrfectia",
+                "description": "Suorita mukautettuja skriptejä laajentaaksesi Hollowifyia",
                 "properties": {
                     "developer_mode": {
                         "name": "Kehittäjätila",
@@ -2214,7 +2222,7 @@
             },
             "auto_reload": {
                 "snapchat_only": "Lataa vain Snapchat uudelleen",
-                "all": "Lataa Snapchat + Purrfect uudelleen",
+                "all": "Lataa Snapchat + Hollowify uudelleen",
                 "null": "Oletus"
             },
             "walk_radius": {
@@ -2224,20 +2232,20 @@
                 "null": "Käytä oikeaa akun tasoa"
             },
             "friend_feed_menu_buttons": {
-                "auto_download": "\u2b07\ufe0f Automaattinen lataus",
-                "auto_save": "\ud83d\udcac Tallenna viestit automaattisesti",
-                "unsaveable_messages": "\u2b07\ufe0f Ei-tallennettavat viestit",
-                "auto_open_snaps": "\ud83d\udcf7 Avaa snapit automaattisesti",
-                "stealth": "\ud83d\udc7b Häivytystila",
-                "auto_reply": "\ud83d\udce8 Automaattivastaus",
-                "auto_delete_sent_messages": "\ud83d\uddd1\ufe0f Poista lähetetyt viestit automaattisesti",
-                "mark_snaps_as_seen": "\ud83d\udc40 Merkitse snapit nähdyiksi",
-                "mark_stories_as_seen_locally": "\ud83d\udc40 Merkitse tarinat nähdyiksi paikallisesti",
-                "conversation_info": "\ud83d\udc64 Keskustelun tiedot",
-                "e2e_encryption": "\ud83d\udd12 Käytä E2E-salausta",
-                "message_logger": "\ud83d\udcdd Viestien lokitus",
-                "auto_read": "\u2705 Automaattinen luku",
-                "hide_typing_indicator": "\ud83d\ude48 Piilota kirjoitusilmaisin"
+                "auto_download": "⬇️ Automaattinen lataus",
+                "auto_save": "💬 Tallenna viestit automaattisesti",
+                "unsaveable_messages": "⬇️ Ei-tallennettavat viestit",
+                "auto_open_snaps": "📷 Avaa snapit automaattisesti",
+                "stealth": "👻 Häivytystila",
+                "auto_reply": "📨 Automaattivastaus",
+                "auto_delete_sent_messages": "🗑️ Poista lähetetyt viestit automaattisesti",
+                "mark_snaps_as_seen": "👀 Merkitse snapit nähdyiksi",
+                "mark_stories_as_seen_locally": "👀 Merkitse tarinat nähdyiksi paikallisesti",
+                "conversation_info": "👤 Keskustelun tiedot",
+                "e2e_encryption": "🔒 Käytä E2E-salausta",
+                "message_logger": "📝 Viestien lokitus",
+                "auto_read": "✅ Automaattinen luku",
+                "hide_typing_indicator": "🙈 Piilota kirjoitusilmaisin"
             },
             "schedule_scheduled_for": "Ajastettu henkilölle {name} ajassa {time}",
             "schedule_sending_in": "Lähetetään ajassa {time}",
@@ -2340,16 +2348,16 @@
             "custom_android_id": {
                 "null": "Käytä oikeaa Android ID:tä"
             },
-	            "add_friend_source_spoof": {
-	                "added_by_username": "Käyttäjänimellä",
-	                "added_by_mention": "Maininnalla",
-	                "added_by_group_chat": "Ryhmäkeskustelulla",
-	                "added_by_qr_code": "QR-koodilla",
-	                "added_by_community": "Yhteisön kautta",
-	                "added_by_quick_add": "Pikalisäyksellä (korkea banni-riski)",
-	                "added_by_spotlight": "Spotlightin kautta",
-	                "null": "Älä väärennä lähdettä"
-	            },
+            "add_friend_source_spoof": {
+                "added_by_username": "Käyttäjänimellä",
+                "added_by_mention": "Maininnalla",
+                "added_by_group_chat": "Ryhmäkeskustelulla",
+                "added_by_qr_code": "QR-koodilla",
+                "added_by_community": "Yhteisön kautta",
+                "added_by_quick_add": "Pikalisäyksellä (korkea banni-riski)",
+                "added_by_spotlight": "Spotlightin kautta",
+                "null": "Älä väärennä lähdettä"
+            },
             "custom_streaks_expiration_format": {
                 "null": "Järjestelmän oletus"
             },
@@ -2455,8 +2463,8 @@
             },
             "spotlight_comments_username_icon": {
                 "user": "Käyttäjänimikuvake",
-                "\ud83d\udc64": "Käyttäjänimikuvake",
-                "[\ud83d\udc64]": "Käyttäjänimikuvake",
+                "👤": "Käyttäjänimikuvake",
+                "[👤]": "Käyttäjänimikuvake",
                 "default": "Käyttäjänimikuvake",
                 "no_icon": "Ei kuvaketta"
             },
@@ -2539,11 +2547,11 @@
                 "phone_calls": "Puhelut"
             },
             "message_indicators": {
-                "encryption_indicator": "Lisää \ud83d\udd12 -ikonin viesteihin, jotka on lähetetty vain sinulle",
+                "encryption_indicator": "Lisää 🔒 -ikonin viesteihin, jotka on lähetetty vain sinulle",
                 "platform_indicator": "Lisää alustaikonin, josta media lähetettiin (esim. Android, iOS, Web)",
-                "location_indicator": "Lisää \ud83d\udccd -ikonin snapeihin, kun ne on lähetetty sijainnin ollessa päällä",
+                "location_indicator": "Lisää 📍 -ikonin snapeihin, kun ne on lähetetty sijainnin ollessa päällä",
                 "ovf_editor_indicator": "Ilmaisee, jos snap on lähetetty käyttäen OVF Editoria",
-                "director_mode_indicator": "Lisää \u270f\ufe0f -ikonin snapeihin, kun ne on lähetetty käyttäen Director Modea, jolla voi lähettää galleriakuvia snappeina"
+                "director_mode_indicator": "Lisää ✏️ -ikonin snapeihin, kun ne on lähetetty käyttäen Director Modea, jolla voi lähettää galleriakuvia snappeina"
             },
             "auto_mark_as_read": {
                 "conversation_read": "Merkitse keskustelu luetuksi viestiä lähetettäessä",
@@ -2767,7 +2775,6 @@
         "show_chat_edit_history": "Näytä chatin muokkaushistoria",
         "convert_message": "Muunna viesti"
     },
-
     "chat_wallpaper_downloader": {
         "download_button": "Lataa chat-taustakuva"
     },
@@ -3108,7 +3115,7 @@
         "queue_cleared": "Jono tyhjennetty ja tilastot nollattu",
         "queue_cleared_title": "Jono tyhjennetty",
         "queue_cleared_reset": "Jono tyhjennetty & nollattu",
-        "queue_cleared_feedback": "Tyhjennetty {count} jonotettua snappia \u2022 Nollattu {processed} käsiteltyä",
+        "queue_cleared_feedback": "Tyhjennetty {count} jonotettua snappia • Nollattu {processed} käsiteltyä",
         "queue_cleared_feedback_simple": "Nollattu {processed} käsiteltyä",
         "unknown_sender": "Tuntematon",
         "unknown_user": "Tuntematon käyttäjä",
@@ -3579,9 +3586,9 @@
     "toast_init_script_runtime_failed": "Skriptin ajonaikaisen ympäristön alustus epäonnistui!",
     "toast_database_corrupted": "Tietokanta {path} on korruptoitunut! Käynnistetään uudelleen ...",
     "toast_feature_init_failed": "Ominaisuuden {feature} alustus epäonnistui! Tarkista logcat lisätietoja varten.",
-    "toast_updating_purrfect": "Päivitetään Purrfect. Odota hetki...",
-    "toast_update_purrfect_failed": "Purrfectin päivitys epäonnistui. Tarkista logcat lisätietoja varten.",
-    "toast_purrfect_updated": "Purrfect päivitetty!",
+    "toast_updating_purrfect": "Päivitetään Hollowify. Odota hetki...",
+    "toast_update_purrfect_failed": "Hollowifyin päivitys epäonnistui. Tarkista logcat lisätietoja varten.",
+    "toast_purrfect_updated": "Hollowify päivitetty!",
     "toast_export_memories_failed": "Muistojen vienti epäonnistui",
     "toast_exported_to_path": "Viety kohteeseen {path}",
     "toast_open_memories_db_failed": "Muistojen tietokannan avaaminen epäonnistui",

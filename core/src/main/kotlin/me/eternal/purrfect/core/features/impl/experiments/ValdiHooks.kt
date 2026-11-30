@@ -113,7 +113,8 @@ class ValdiHooks: Feature("ValdiHooks") {
 
     @Suppress("UNCHECKED_CAST")
     override fun init() {
-        if (config.globalState != true) return
+        val experimentalHooksEnabled = config.globalState == true
+        if (!experimentalHooksEnabled) return
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
             context.log.warn("ValdiHooks disabled on Android 9 and below")
             return
@@ -138,11 +139,13 @@ class ValdiHooks: Feature("ValdiHooks") {
 
         valdiFunction("getConfig") {
             pushUntyped(mapOf<String, Any>(
-                "operaDownloadButton" to context.config.downloader.operaDownloadButton.get(),
-                "bypassCameraRollLimit" to config.bypassCameraRollLimit.get(),
-                "showFirstCreatedUsername" to config.showFirstCreatedUsername.get(),
-                "valdiLogs" to config.valdiLogs.get(),
-                "customSelfDestructSnapDelay" to config.customSelfDestructSnapDelay.get(),
+                "operaDownloadButton" to (experimentalHooksEnabled && context.config.downloader.operaDownloadButton.get()),
+                "bypassCameraRollLimit" to (experimentalHooksEnabled && config.bypassCameraRollLimit.get()),
+                "showFirstCreatedUsername" to (experimentalHooksEnabled && config.showFirstCreatedUsername.get()),
+                "valdiLogs" to (experimentalHooksEnabled && config.valdiLogs.get()),
+                "customSelfDestructSnapDelay" to (experimentalHooksEnabled && config.customSelfDestructSnapDelay.get()),
+                "oldStyleFriendShortcuts" to context.config.userInterface.oldStyleFriendShortcuts.get(),
+                "sendToSelectAllShortcut" to context.config.userInterface.sendToSelectAllShortcut.get(),
             ))
         }
 
@@ -199,20 +202,35 @@ class ValdiHooks: Feature("ValdiHooks") {
                 context.log.error("Failed to load valdi loader script", it)
             }.getOrNull() ?: return
             context.native.setValdiLoader("""
-                const i = setInterval(() => {
-                    try {
-                        const _runtimeName = "${if (Purrfect.classCache.nativeBridge.name == "com.snapchat.client.valdi.NativeBridge") "valdi" else "composer"}";
-                        require(_runtimeName + '_core/src/DeviceBridge').getDisplayWidth();
-                        clearInterval(i);
-                        (() => { const _getImportsFunctionName = "$getImportsFunctionName"; $loaderScript })();
-                    } catch (e) {}
-                }, 200)
+                (function() {
+                    if (globalThis.__purrfectValdiLoaderStarted) return;
+                    globalThis.__purrfectValdiLoaderStarted = true;
+                    const _runtimeName = "${if (Purrfect.classCache.nativeBridge.name == "com.snapchat.client.valdi.NativeBridge") "valdi" else "composer"}";
+                    const _boot = () => {
+                        const _paths = ['src/DeviceBridge', 'DeviceBridge', 'src/Device', 'Device'];
+                        for (const _p of _paths) {
+                            try {
+                                const _db = require(_runtimeName + '_core/' + _p);
+                                if (_db && typeof _db["$getImportsFunctionName"] === 'function') {
+                                    (() => { const _getImportsFunctionName = "$getImportsFunctionName"; $loaderScript })();
+                                    return true;
+                                }
+                            } catch (e) {}
+                        }
+                        return false;
+                    };
+                    if (!_boot()) {
+                        const i = setInterval(() => {
+                            if (_boot()) clearInterval(i);
+                        }, 25);
+                    }
+                })();
             """.trimIndent().trim())
         }
 
         loadHooks()
 
-        if (config.valdiConsole.get()) {
+        if (experimentalHooksEnabled && config.valdiConsole.get()) {
             context.inAppOverlay.addCustomComposable {
                 FilledIconButton(
                     onClick = {

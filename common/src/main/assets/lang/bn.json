@@ -7,10 +7,10 @@
             "important_confirm_timeout": "আমি বুঝতে পেরেছি ({seconds}s)",
             "important_confirm": "আমি বুঝতে পেরেছি",
             "important_title": "গুরুত্বপূর্ণ!",
-            "important_message": "আপনি যদি SnapEnhance বা Purrfect ছাড়া অন্য কোনো মড ব্যবহার করে থাকেন, তবে আমরা সব আনইনস্টল করে এক সপ্তাহের জন্য স্টক স্ন্যাপচ্যাটে থাকার পরামর্শ দিই। এরপর আগামী শুক্রবারের পর Purrfect-এ স্যুইচ করুন।",
-            "language_subtitle": "অন্য কিছুর আগে Purrfect-কে আপনার ভাষায় কথা বলান।",
+            "important_message": "আপনি যদি SnapEnhance বা Hollowify ছাড়া অন্য কোনো মড ব্যবহার করে থাকেন, তবে আমরা সব আনইনস্টল করে এক সপ্তাহের জন্য স্টক স্ন্যাপচ্যাটে থাকার পরামর্শ দিই। এরপর আগামী শুক্রবারের পর Hollowify-এ স্যুইচ করুন।",
+            "language_subtitle": "অন্য কিছুর আগে Hollowify-কে আপনার ভাষায় কথা বলান।",
             "install_mode_title": "আপনার ডিভাইস নির্বাচন করুন",
-            "install_mode_subtitle": "Purrfect ইনস্টল করার জন্য আপনার উপযুক্ত পদ্ধতিটি বেছে নিন।",
+            "install_mode_subtitle": "Hollowify ইনস্টল করার জন্য আপনার উপযুক্ত পদ্ধতিটি বেছে নিন।",
             "permissions_subtitle": "ওভারলে, ডাউনলোড এবং অ্যালার্টগুলো নির্ভরযোগ্য রাখতে প্রয়োজনীয় অনুমতি দিন।",
             "patch_title": "অটো প্যাচার",
             "patch_subtitle": "একই ফ্লো-তে সহজ ডাউনলোড, প্যাচ এবং ইনস্টল।",
@@ -37,12 +37,12 @@
             "notice_title": "দয়া করে লক্ষ্য করুন!",
             "notice_intro": "আপনার ডিভাইসের ধরন নির্বাচন করুন: রুটেড (rooted) বা নন-রুটেড (non-rooted)। নিশ্চিত না হলে, নন-রুটেড নির্বাচন করে এগিয়ে যান।",
             "notice_non_root_title": "নন-রুটেড ডিভাইস",
-            "notice_non_root_body": "নন-রুটেড নির্বাচন করুন এবং অ্যাপটি সব সামলে নেবে। 'প্যাচড স্ন্যাপচ্যাট ইনস্টল করুন' অপশনটি আসলে ট্যাপ করুন। ইনস্টল হওয়ার পর এখনই স্ন্যাপচ্যাট খুলবেন না। Purrfect সেটআপ চালিয়ে যান; শেষ হলে স্ন্যাপচ্যাট খুলে উপভোগ করতে পারেন।",
+            "notice_non_root_body": "নন-রুটেড নির্বাচন করুন এবং অ্যাপটি সব সামলে নেবে। 'প্যাচড স্ন্যাপচ্যাট ইনস্টল করুন' অপশনটি আসলে ট্যাপ করুন। ইনস্টল হওয়ার পর এখনই স্ন্যাপচ্যাট খুলবেন না। Hollowify সেটআপ চালিয়ে যান; শেষ হলে স্ন্যাপচ্যাট খুলে উপভোগ করতে পারেন।",
             "notice_root_title": "রুটেড ডিভাইস",
-            "notice_root_body": "নিশ্চিত করুন যে আপনি প্রথমে LSPosed ফ্ল্যাশ করেছেন। আমরা JingMatrix LSPosed বা LSPosed Irena ব্যবহারের পরামর্শ দিই। রুট নির্বাচন করার পর অ্যাপটি প্রস্তাবিত স্ন্যাপচ্যাট ভার্সন ইনস্টল করবে। এটি এখনই খুলবেন না; Purrfect সেটআপ চালিয়ে যান। সেটআপ শেষ হলে LSPosed-এ Purrfect চালু করুন এবং ফোন রিবুট করুন। তারপর স্ন্যাপচ্যাট ব্যবহার শুরু করুন। অটো-আপডেট রোধ করতে আমরা Zygisk Detach মডিউল দিয়ে প্লে স্টোর থেকে স্ন্যাপচ্যাট ডিটাচ করার পরামর্শ দিই।",
+            "notice_root_body": "নিশ্চিত করুন যে আপনি প্রথমে LSPosed ফ্ল্যাশ করেছেন। আমরা JingMatrix LSPosed বা LSPosed Irena ব্যবহারের পরামর্শ দিই। রুট নির্বাচন করার পর অ্যাপটি প্রস্তাবিত স্ন্যাপচ্যাট ভার্সন ইনস্টল করবে। এটি এখনই খুলবেন না; Hollowify সেটআপ চালিয়ে যান। সেটআপ শেষ হলে LSPosed-এ Hollowify চালু করুন এবং ফোন রিবুট করুন। তারপর স্ন্যাপচ্যাট ব্যবহার শুরু করুন। অটো-আপডেট রোধ করতে আমরা Zygisk Detach মডিউল দিয়ে প্লে স্টোর থেকে স্ন্যাপচ্যাট ডিটাচ করার পরামর্শ দিই।",
             "notice_issues_hint": "ইনস্টলেশনে কোনো সমস্যা হলে সমাধান এখানে দেখানো হবে। দয়া করে এটি মনোযোগ দিয়ে পড়ুন।",
             "notice_note_prefix": "নোট: ",
-            "notice_note_body": "নতুন অ্যাকাউন্ট সহজেই লক হয়ে যায়! Purrfect-এর সাথে কোনো পুরনো অ্যাকাউন্ট ব্যবহার করার পরামর্শ দেওয়া হচ্ছে।",
+            "notice_note_body": "নতুন অ্যাকাউন্ট সহজেই লক হয়ে যায়! Hollowify-এর সাথে কোনো পুরনো অ্যাকাউন্ট ব্যবহার করার পরামর্শ দেওয়া হচ্ছে।",
             "step_title": "আপনার ডিভাইস নির্বাচন করুন",
             "step_subtitle": "না জানলে, নন-রুটেড ডিভাইস নির্বাচন করে এগিয়ে যান।",
             "root_option_title": "রুটেড ডিভাইস",
@@ -53,7 +53,7 @@
         },
         "mappings": {
             "dialog": "ম্যাপিং তৈরি হচ্ছে...",
-            "generate_failure_no_snapchat": "Purrfect স্ন্যাপচ্যাট শনাক্ত করতে পারেনি, দয়া করে স্ন্যাপচ্যাট পুনরায় ইনস্টল করার চেষ্টা করুন।",
+            "generate_failure_no_snapchat": "Hollowify স্ন্যাপচ্যাট শনাক্ত করতে পারেনি, দয়া করে স্ন্যাপচ্যাট পুনরায় ইনস্টল করার চেষ্টা করুন।",
             "generate_failure": "ম্যাপিং তৈরির সময় একটি ত্রুটি ঘটেছে, দয়া করে আবার চেষ্টা করুন।",
             "confirm_understand_timeout": "আমি বুঝতে পেরেছি ({seconds}s)",
             "confirm_understand": "আমি বুঝতে পেরেছি",
@@ -63,7 +63,7 @@
             "notice_step_2": "২. তবুও ব্যর্থ হলে, লগইন বাটনে বারবার ট্যাপ করতে থাকুন। এটি সাধারণত পরবর্তী ধাপে কাজ করে।",
             "notice_step_3": "৩. তবুও ব্যর্থ হলে, স্ন্যাপচ্যাটের ডেটা ক্লিয়ার করুন, ভিপিএন বন্ধ করুন এবং আবার লগইন করুন।",
             "notice_rooted_title": "রুটেড ব্যবহারকারীদের জন্য:",
-            "notice_rooted_body": "স্ন্যাপচ্যাট পুনরায় খুলুন এবং লগইন করুন। তবুও ব্যর্থ হলে, LSPosed-এ Purrfect নিষ্ক্রিয় করুন, লগইন করুন, তারপর Purrfect পুনরায় সক্রিয় করুন।",
+            "notice_rooted_body": "স্ন্যাপচ্যাট পুনরায় খুলুন এবং লগইন করুন। তবুও ব্যর্থ হলে, LSPosed-এ Hollowify নিষ্ক্রিয় করুন, লগইন করুন, তারপর Hollowify পুনরায় সক্রিয় করুন।",
             "warnings_info": "ম্যাপিং তৈরির সময় {count}টি সতর্কবার্তা দেখা দিয়েছে:\n\n{warnings}",
             "progress_hint": "এটি মাত্র এক মুহূর্ত সময় নেবে। ম্যাজিক চলাকালীন অ্যাপটি খোলা রাখুন!"
         },
@@ -91,7 +91,7 @@
             "issues_conflict_fix": "সমাধান: প্লে স্টোর থেকে স্ন্যাপচ্যাট ডাউনলোড করুন এবং ডেটা না রেখে আনইনস্টল করুন। অটো প্যাচার আবার চালান। যদি এখনও কাজ না করে, তবে রান করুন:",
             "issues_adb_command": "adb uninstall com.snapchat.android",
             "issues_invalid_issue": "সমস্যা: প্যাকেজটি অবৈধ মনে হওয়ায় অ্যাপ ইনস্টল হয়নি।",
-            "issues_invalid_fix": "সমাধান: JingMatrix LSPatch ডাউনলোড ও ইনস্টল করুন, তারপর 13.65.1.0 এবং 13.71.0.51 এর মধ্যবর্তী যেকোনো স্ন্যাপচ্যাট ভার্সন ইন্টিগ্রেটেড মোডে প্যাচ করুন। Embed Modules নির্বাচন করুন এবং Purrfect APK এম্বেড করুন। তারপর Purrfect সেটআপের সময় 'অটো সেটআপ এড়িয়ে যান' নির্বাচন করে অটো প্যাচার বাদ দিন।",
+            "issues_invalid_fix": "সমাধান: JingMatrix LSPatch ডাউনলোড ও ইনস্টল করুন, তারপর 13.65.1.0 এবং 13.71.0.51 এর মধ্যবর্তী যেকোনো স্ন্যাপচ্যাট ভার্সন ইন্টিগ্রেটেড মোডে প্যাচ করুন। Embed Modules নির্বাচন করুন এবং Hollowify APK এম্বেড করুন। তারপর Hollowify সেটআপের সময় 'অটো সেটআপ এড়িয়ে যান' নির্বাচন করে অটো প্যাচার বাদ দিন।",
             "status_downloading": "স্ন্যাপচ্যাট ডাউনলোড হচ্ছে {percent}%",
             "status_patching": "প্যাচ করা হচ্ছে...",
             "status_initializing": "শুরু হচ্ছে...",
@@ -119,7 +119,7 @@
         "pick_language": {
             "current_selection": "বর্তমান নির্বাচন",
             "browse_languages": "ভাষা ব্রাউজ করুন",
-            "change_anytime_hint": "আপনি Purrfect সেটিংস থেকে যেকোনো সময় এটি পরিবর্তন করতে পারেন।",
+            "change_anytime_hint": "আপনি Hollowify সেটিংস থেকে যেকোনো সময় এটি পরিবর্তন করতে পারেন।",
             "available_languages": "উপলব্ধ ভাষা"
         },
         "root_install": {
@@ -155,7 +155,7 @@
             "no_picker_title": "ফোল্ডার পিকার অনুপলব্ধ",
             "no_picker_message": "কিছু ক্লোন/ডুয়াল-অ্যাপ এনভায়রনমেন্ট সিস্টেম ফোল্ডার পিকার ব্লক করে। আপনি সিস্টেম ডিফল্ট সেভ লোকেশন ব্যবহার চালিয়ে যেতে পারেন, অথবা কাস্টম ফোল্ডার নির্বাচন করতে ক্লোন মোডের বাইরে অ্যাপটি খুলুন।",
             "use_default_button": "ডিফল্ট ব্যবহার করুন",
-            "permission_hint": "স্ন্যাপচ্যাট থেকে মিডিয়া ডাউনলোড ও সেভ করার জন্য Purrfect-এর স্টোরেজ পারমিশন প্রয়োজন।"
+            "permission_hint": "স্ন্যাপচ্যাট থেকে মিডিয়া ডাউনলোড ও সেভ করার জন্য Hollowify-এর স্টোরেজ পারমিশন প্রয়োজন।"
         }
     },
     "scopes": {
@@ -198,7 +198,7 @@
         "sections": {
             "home": {
                 "version_title": "v{versionName}",
-                "update_title": "Purrfect আপডেট",
+                "update_title": "Hollowify আপডেট",
                 "update_content": "ভার্সন {version} এখন উপলব্ধ!",
                 "update_button": "ডাউনলোড",
                 "hero_tagline": "একটি Xposed মডিউল যা আপনার স্ন্যাপচ্যাট অভিজ্ঞতা উন্নত করার জন্য তৈরি",
@@ -219,7 +219,7 @@
                 "update_download_completed_toast": "ডাউনলোড সম্পন্ন হয়েছে",
                 "update_install_failed_toast": "আপডেট ইনস্টল করতে ব্যর্থ। বিস্তারিত জানতে লগ দেখুন।",
                 "update_download_failed_toast": "ডাউনলোড ব্যর্থ: {error}",
-                "debug_build_summary_title": "আপনি Purrfect-এর একটি ডিবাগ বিল্ড চালাচ্ছেন",
+                "debug_build_summary_title": "আপনি Hollowify-এর একটি ডিবাগ বিল্ড চালাচ্ছেন",
                 "debug_build_summary_content": "ভার্সন {versionName} ({versionCode})",
                 "debug_build_summary_date": "বিল্ড তারিখ: {date} ({days} দিন আগে)",
                 "quick_actions_title": "কুইক অ্যাকশন",
@@ -243,12 +243,12 @@
                 "announcements_dialog_empty": "ঘোষণা উপলব্ধ নেই"
             },
             "home_about": {
-                "about_title": "Purrfect",
+                "about_title": "Hollowify",
                 "about_tagline": "একটি Xposed মডিউল যা আপনার স্ন্যাপচ্যাট অভিজ্ঞতা উন্নত করার জন্য তৈরি!",
                 "about_lead_developers_title": "প্রধান ডেভেলপারগণ",
                 "about_story_title": "আমাদের গল্প",
-                "about_story": "Purrfect ২রা অক্টোবর, ২০২৫-এ SnapEnhance-এর একটি ফর্ক হিসেবে প্রতিষ্ঠিত হয়, যার উদ্দেশ্য ছিল ব্যবহারকারীদের তাদের প্রাপ্য মানসম্মত স্ন্যাপচ্যাট অভিজ্ঞতা প্রদান করা। এই অ্যাপটি SnapEnhance রিপোজিটরিতে একটি ছোট আপডেট হিসেবে আসার কথা ছিল, কিন্তু শীঘ্রই এটি একটি আলাদা অ্যাপে পরিণত হয় যেখানে কন্ট্রিবিউটররা ফিচার যোগ করতে থাকে। এরপর ডেভেলপার <RSR/> দলে যোগ দেন এবং অ্যাপটি দ্রুত একটি বড় সাফল্যে পরিণত হয়। আমরা অনেক ভালোবাসা ও সমর্থন পেয়েছি এবং মাত্র দুই দিনে ১ হাজারেরও বেশি ডাউনলোড অর্জন করেছি! আমরা সকল ব্যবহারকারী ও কন্ট্রিবিউটরদের ধন্যবাদ জানাই; আপনাদের সমর্থন ছাড়া আমরা এই পর্যায়ে পৌঁছাতে পারতাম না। আমরা SnapEnhance-এর প্রধান ডেভেলপার rhunk-কেও বিশেষ ধন্যবাদ জানাতে চাই, কারণ তিনি না থাকলে এই অ্যাপটির অস্তিত্বই থাকত না। আমরা তার কাছে চিরঋণী। পরিশেষে, আমরা আমাদের সকল অ্যাডমিন, বিশেষ করে: CLASSIC GENIUS, Harry, Sujal, Zain এবং schrodingerspet-কে ধন্যবাদ জানাতে চাই, যারা শুরু থেকেই আমাদের সাথে ছিলেন। আমরা Leo এবং Toxic-সহ সকল টেস্টারকেও ধন্যবাদ জানাই যারা ক্রমাগত টেস্ট করেছেন এবং বাগ রিপোর্ট করেছেন। আপনাদের অবদানের জন্য আমরা অত্যন্ত কৃতজ্ঞ।",
-                "about_thanks_title": "ভালোবাসাসহ, Purrfect টিম",
+                "about_story": "Hollowify ২রা অক্টোবর, ২০২৫-এ SnapEnhance-এর একটি ফর্ক হিসেবে প্রতিষ্ঠিত হয়, যার উদ্দেশ্য ছিল ব্যবহারকারীদের তাদের প্রাপ্য মানসম্মত স্ন্যাপচ্যাট অভিজ্ঞতা প্রদান করা। এই অ্যাপটি SnapEnhance রিপোজিটরিতে একটি ছোট আপডেট হিসেবে আসার কথা ছিল, কিন্তু শীঘ্রই এটি একটি আলাদা অ্যাপে পরিণত হয় যেখানে কন্ট্রিবিউটররা ফিচার যোগ করতে থাকে। এরপর ডেভেলপার <RSR/> দলে যোগ দেন এবং অ্যাপটি দ্রুত একটি বড় সাফল্যে পরিণত হয়। আমরা অনেক ভালোবাসা ও সমর্থন পেয়েছি এবং মাত্র দুই দিনে ১ হাজারেরও বেশি ডাউনলোড অর্জন করেছি! আমরা সকল ব্যবহারকারী ও কন্ট্রিবিউটরদের ধন্যবাদ জানাই; আপনাদের সমর্থন ছাড়া আমরা এই পর্যায়ে পৌঁছাতে পারতাম না। আমরা SnapEnhance-এর প্রধান ডেভেলপার rhunk-কেও বিশেষ ধন্যবাদ জানাতে চাই, কারণ তিনি না থাকলে এই অ্যাপটির অস্তিত্বই থাকত না। আমরা তার কাছে চিরঋণী। পরিশেষে, আমরা আমাদের সকল অ্যাডমিন, বিশেষ করে: CLASSIC GENIUS, Harry, Sujal, Zain এবং schrodingerspet-কে ধন্যবাদ জানাতে চাই, যারা শুরু থেকেই আমাদের সাথে ছিলেন। আমরা Leo এবং Toxic-সহ সকল টেস্টারকেও ধন্যবাদ জানাই যারা ক্রমাগত টেস্ট করেছেন এবং বাগ রিপোর্ট করেছেন। আপনাদের অবদানের জন্য আমরা অত্যন্ত কৃতজ্ঞ।",
+                "about_thanks_title": "ভালোবাসাসহ, Hollowify টিম",
                 "about_magic_toast": "কিছু ম্যাজিক দেখতে এই স্ক্রিনে ৫ বার ট্যাপ করুন 😉!",
                 "github_button": "গিটহাব",
                 "telegram_button": "টেলিগ্রাম"
@@ -288,7 +288,7 @@
                 "update_notification_channel_name": "আপডেট",
                 "update_notification_channel_description": "নতুন রিলিজ এলে নোটিফিকেশন পান",
                 "update_notification_title": "নতুন আপডেট উপলব্ধ",
-                "update_notification_text": "Purrfect খুলতে এবং সর্বশেষ বিল্ড ডাউনলোড করতে ট্যাপ করুন।",
+                "update_notification_text": "Hollowify খুলতে এবং সর্বশেষ বিল্ড ডাউনলোড করতে ট্যাপ করুন।",
                 "app_theme_title": "অ্যাপ থিম",
                 "theme_icon_description": "থিম চুজার খুলুন",
                 "theme_mode_system": "সিস্টেম",
@@ -305,10 +305,10 @@
                 "customize_bottom_bar_title": "বটম বার কাস্টমাইজ করুন",
                 "customize_bottom_bar_subtitle": "আপনার হোম স্ক্রিনে কোন ট্যাবগুলো দেখাবে তা বেছে নিন",
                 "available_tabs_title": "উপলব্ধ ট্যাব",
-                "reset_setup_title": "Purrfect রিসেট করুন",
+                "reset_setup_title": "Hollowify রিসেট করুন",
                 "reset_setup_action": "রিসেট করুন এবং সেটআপ পুনরায় শুরু করুন",
                 "reset_setup_dialog_title": "আপনি কি নিশ্চিত?",
-                "reset_setup_dialog_text": "এটি Purrfect রিসেট করবে এবং সেটআপ পুনরায় শুরু করবে।",
+                "reset_setup_dialog_text": "এটি Hollowify রিসেট করবে এবং সেটআপ পুনরায় শুরু করবে।",
                 "reset_button": "রিসেট",
                 "done_button": "সম্পন্ন",
                 "clear_friend_feed": "ফ্রেন্ড ফিড পরিষ্কার করুন",
@@ -331,8 +331,8 @@
             "tasks": {
                 "no_tasks": "কোনো টাস্ক নেই",
                 "merge_button": "একত্রিত করুন",
-                "summary_active": "{active} সক্রিয় \u00b7 {recent} সাম্প্রতিক",
-                "summary_idle": "অলস \u00b7 {recent} সাম্প্রতিক",
+                "summary_active": "{active} সক্রিয় · {recent} সাম্প্রতিক",
+                "summary_idle": "অলস · {recent} সাম্প্রতিক",
                 "running_count": "{count} টি চলছে",
                 "clear_button_description": "টাস্ক পরিষ্কার করুন",
                 "failed_to_open_file": "ফাইল খুলতে ব্যর্থ",
@@ -345,17 +345,17 @@
                 "remove_all_tasks_confirm": "সব টাস্ক সরাবেন?"
             },
             "features": {
-            "disabled": "নিষ্ক্রিয়",
-            "export_option": "এক্সপোর্ট",
-            "import_option": "ইম্পোর্ট",
-            "reset_option": "রিসেট",
-            "config_export_success_toast": "কনফিগারেশন সফলভাবে এক্সপোর্ট হয়েছে",
-            "config_import_success_toast": "কনফিগারেশন সফলভাবে ইম্পোর্ট হয়েছে",
-            "config_import_failure_toast": "কনফিগারেশন ইম্পোর্ট করতে ব্যর্থ {error}",
-            "config_export_failure_toast": "কনফিগারেশন এক্সপোর্ট করতে ব্যর্থ {error}",
-            "saved_config_snackbar": "কনফিগারেশন সেভ হয়েছে",
-            "older_required": "এই ফিচারটি সঠিকভাবে কাজ করার জন্য স্ন্যাপচ্যাট v{version} বা পুরনো ভার্সন প্রয়োজন",
-            "newer_required": "এই ফিচারটি সঠিকভাবে কাজ করার জন্য স্ন্যাপচ্যাট v{version} বা নতুন ভার্সন প্রয়োজন",
+                "disabled": "নিষ্ক্রিয়",
+                "export_option": "এক্সপোর্ট",
+                "import_option": "ইম্পোর্ট",
+                "reset_option": "রিসেট",
+                "config_export_success_toast": "কনফিগারেশন সফলভাবে এক্সপোর্ট হয়েছে",
+                "config_import_success_toast": "কনফিগারেশন সফলভাবে ইম্পোর্ট হয়েছে",
+                "config_import_failure_toast": "কনফিগারেশন ইম্পোর্ট করতে ব্যর্থ {error}",
+                "config_export_failure_toast": "কনফিগারেশন এক্সপোর্ট করতে ব্যর্থ {error}",
+                "saved_config_snackbar": "কনফিগারেশন সেভ হয়েছে",
+                "older_required": "এই ফিচারটি সঠিকভাবে কাজ করার জন্য স্ন্যাপচ্যাট v{version} বা পুরনো ভার্সন প্রয়োজন",
+                "newer_required": "এই ফিচারটি সঠিকভাবে কাজ করার জন্য স্ন্যাপচ্যাট v{version} বা নতুন ভার্সন প্রয়োজন",
                 "search_button": "অনুসন্ধান",
                 "search_results_count": "{count}টি মেসেজ",
                 "clear_history": "সার্চ হিস্ট্রি পরিষ্কার করুন",
@@ -517,7 +517,7 @@
             },
             "scripting_warning": {
                 "title": "সতর্কতা",
-                "content": "Purrfect-এ একটি স্ক্রিপ্টিং টুল আছে, যা আপনার ডিভাইসে ব্যবহারকারীর নির্দিষ্ট কোড চালানোর অনুমতি দেয়। অত্যন্ত সতর্ক থাকুন এবং শুধুমাত্র পরিচিত, নির্ভরযোগ্য উৎস থেকে মডিউল ইনস্টল করুন। অনুমোদিত নয় বা যাচাই করা হয়নি এমন মডিউল আপনার সিস্টেমের নিরাপত্তার জন্য ঝুঁকিপূর্ণ হতে পারে।"
+                "content": "Hollowify-এ একটি স্ক্রিপ্টিং টুল আছে, যা আপনার ডিভাইসে ব্যবহারকারীর নির্দিষ্ট কোড চালানোর অনুমতি দেয়। অত্যন্ত সতর্ক থাকুন এবং শুধুমাত্র পরিচিত, নির্ভরযোগ্য উৎস থেকে মডিউল ইনস্টল করুন। অনুমোদিত নয় বা যাচাই করা হয়নি এমন মডিউল আপনার সিস্টেমের নিরাপত্তার জন্য ঝুঁকিপূর্ণ হতে পারে।"
             },
             "reset_config": {
                 "title": "কনফিগারেশন রিসেট করবেন?",
@@ -879,7 +879,7 @@
         },
         "change_language": {
             "name": "ভাষা পরিবর্তন করুন",
-            "description": "Purrfect-এর ভাষা পরিবর্তন করুন"
+            "description": "Hollowify-এর ভাষা পরিবর্তন করুন"
         },
         "file_imports": {
             "name": "ফাইল ইম্পোর্টস",
@@ -896,9 +896,9 @@
     },
     "features": {
         "notices": {
-            "unstable": "\u26a0 অস্থির",
-            "ban_risk": "\u26a0 এই ফিচারটি ব্যানের কারণ হতে পারে",
-            "internal_behavior": "\u26a0 এটি স্ন্যাপচ্যাটের অভ্যন্তরীণ আচরণ নষ্ট করতে পারে"
+            "unstable": "⚠ অস্থির",
+            "ban_risk": "⚠ এই ফিচারটি ব্যানের কারণ হতে পারে",
+            "internal_behavior": "⚠ এটি স্ন্যাপচ্যাটের অভ্যন্তরীণ আচরণ নষ্ট করতে পারে"
         },
         "properties": {
             "downloader": {
@@ -1130,7 +1130,7 @@
                     },
                     "stealth_mode_indicator": {
                         "name": "স্টেলথ মোড ইন্ডিকেটর",
-                        "description": "স্টেলথ মোডে থাকা কনভারসেশনের পাশে একটি \ud83d\udc7b ইমোজি যোগ করে"
+                        "description": "স্টেলথ মোডে থাকা কনভারসেশনের পাশে একটি 👻 ইমোজি যোগ করে"
                     },
                     "edit_text_override": {
                         "name": "এডিট টেক্সট ওভাররাইড",
@@ -1147,6 +1147,14 @@
                     "settings_menu": {
                         "name": "সেটিংস মেনু",
                         "description": "নতুন এবং লিগ্যাসি সেটিংস মেনু লেআউটের মধ্যে বেছে নিন"
+                    },
+                    "old_style_friend_shortcuts": {
+                        "name": "Old-Style Friend Shortcuts (Static Order)",
+                        "description": "Restores classic compact emoji pill shortcuts on the Friends Feed and locks shortcut order so custom shortcuts never reorder dynamically"
+                    },
+                    "send_to_select_all_shortcut": {
+                        "name": "Send To 'Select All' Shortcut",
+                        "description": "Adds a '⚡ All' shortcut pill to the Send To screen shortcuts bar to fetch and select all friends in one tap"
                     }
                 }
             },
@@ -1967,7 +1975,7 @@
                                     },
                                     "composer_logs": {
                                         "name": "কম্পোজার লগস",
-                                        "description": "কম্পোজারের কনসোল লগগুলো Purrfect-এ রিডাইরেক্ট করে"
+                                        "description": "কম্পোজারের কনসোল লগগুলো Hollowify-এ রিডাইরেক্ট করে"
                                     }
                                 }
                             },
@@ -2117,7 +2125,7 @@
                         "properties": {
                             "encrypted_message_indicator": {
                                 "name": "এনক্রিপ্টেড মেসেজ ইন্ডিকেটর",
-                                "description": "এনক্রিপ্টেড মেসেজের পাশে একটি \ud83d\udd12 ইমোজি যোগ করে"
+                                "description": "এনক্রিপ্টেড মেসেজের পাশে একটি 🔒 ইমোজি যোগ করে"
                             },
                             "force_message_encryption": {
                                 "name": "মেসেজ এনক্রিপশন ফোর্স করুন",
@@ -2149,7 +2157,7 @@
             },
             "scripting": {
                 "name": "স্ক্রিপ্টিং",
-                "description": "Purrfect-এর ক্ষমতা বাড়াতে কাস্টম স্ক্রিপ্ট রান করুন",
+                "description": "Hollowify-এর ক্ষমতা বাড়াতে কাস্টম স্ক্রিপ্ট রান করুন",
                 "properties": {
                     "developer_mode": {
                         "name": "ডেভেলপার মোড",
@@ -2214,7 +2222,7 @@
             },
             "auto_reload": {
                 "snapchat_only": "শুধুমাত্র স্ন্যাপচ্যাট রিলোড করুন",
-                "all": "স্ন্যাপচ্যাট + Purrfect রিলোড করুন",
+                "all": "স্ন্যাপচ্যাট + Hollowify রিলোড করুন",
                 "null": "ডিফল্ট"
             },
             "walk_radius": {
@@ -2224,20 +2232,20 @@
                 "null": "আসল ব্যাটারি লেভেল ব্যবহার করুন"
             },
             "friend_feed_menu_buttons": {
-                "auto_download": "\u2b07\ufe0f অটো ডাউনলোড",
-                "auto_save": "\ud83d\udcac মেসেজ অটো সেভ",
-                "unsaveable_messages": "\u2b07\ufe0f আনসেভেবল মেসেজ",
-                "auto_open_snaps": "\ud83d\udcf7 অটো ওপেন স্ন্যাপস",
-                "stealth": "\ud83d\udc7b স্টেলথ মোড",
-                "auto_reply": "\ud83d\udce8 অটো রিপ্লাই",
-                "auto_delete_sent_messages": "\ud83d\uddd1\ufe0f পাঠানো মেসেজ অটো ডিলিট",
-                "mark_snaps_as_seen": "\ud83d\udc40 স্ন্যাপ 'সিন' মার্ক করুন",
-                "mark_stories_as_seen_locally": "\ud83d\udc40 স্টোরি 'সিন' মার্ক করুন (লোকালি)",
-                "conversation_info": "\ud83d\udc64 কনভারসেশন ইনফো",
-                "e2e_encryption": "\ud83d\udd12 E2E এনক্রিপশন ব্যবহার করুন",
-                "message_logger": "\ud83d\udcdd মেসেজ লগার",
-                "auto_read": "\u2705 অটো রিড",
-                "hide_typing_indicator": "\ud83d\ude48 টাইপিং ইন্ডিকেটর লুকান"
+                "auto_download": "⬇️ অটো ডাউনলোড",
+                "auto_save": "💬 মেসেজ অটো সেভ",
+                "unsaveable_messages": "⬇️ আনসেভেবল মেসেজ",
+                "auto_open_snaps": "📷 অটো ওপেন স্ন্যাপস",
+                "stealth": "👻 স্টেলথ মোড",
+                "auto_reply": "📨 অটো রিপ্লাই",
+                "auto_delete_sent_messages": "🗑️ পাঠানো মেসেজ অটো ডিলিট",
+                "mark_snaps_as_seen": "👀 স্ন্যাপ 'সিন' মার্ক করুন",
+                "mark_stories_as_seen_locally": "👀 স্টোরি 'সিন' মার্ক করুন (লোকালি)",
+                "conversation_info": "👤 কনভারসেশন ইনফো",
+                "e2e_encryption": "🔒 E2E এনক্রিপশন ব্যবহার করুন",
+                "message_logger": "📝 মেসেজ লগার",
+                "auto_read": "✅ অটো রিড",
+                "hide_typing_indicator": "🙈 টাইপিং ইন্ডিকেটর লুকান"
             },
             "schedule_scheduled_for": "{name}-এর জন্য {time}-এ শিডিউল করা হয়েছে",
             "schedule_sending_in": "{time}-এর মধ্যে পাঠানো হচ্ছে",
@@ -2340,16 +2348,16 @@
             "custom_android_id": {
                 "null": "আসল অ্যান্ড্রয়েড ID ব্যবহার করুন"
             },
-	            "add_friend_source_spoof": {
-	                "added_by_username": "ইউজারনেম দ্বারা",
-	                "added_by_mention": "মেনশন দ্বারা",
-	                "added_by_group_chat": "গ্রুপ চ্যাট দ্বারা",
-	                "added_by_qr_code": "QR কোড দ্বারা",
-	                "added_by_community": "কমিউনিটি দ্বারা",
-	                "added_by_quick_add": "কুইক অ্যাড দ্বারা (ব্যান হওয়ার উচ্চ ঝুঁকি)",
-	                "added_by_spotlight": "স্পটলাইট দ্বারা",
-	                "null": "সোর্স স্পুফ করবেন না"
-	            },
+            "add_friend_source_spoof": {
+                "added_by_username": "ইউজারনেম দ্বারা",
+                "added_by_mention": "মেনশন দ্বারা",
+                "added_by_group_chat": "গ্রুপ চ্যাট দ্বারা",
+                "added_by_qr_code": "QR কোড দ্বারা",
+                "added_by_community": "কমিউনিটি দ্বারা",
+                "added_by_quick_add": "কুইক অ্যাড দ্বারা (ব্যান হওয়ার উচ্চ ঝুঁকি)",
+                "added_by_spotlight": "স্পটলাইট দ্বারা",
+                "null": "সোর্স স্পুফ করবেন না"
+            },
             "custom_streaks_expiration_format": {
                 "null": "সিস্টেম ডিফল্ট"
             },
@@ -2456,8 +2464,8 @@
             },
             "spotlight_comments_username_icon": {
                 "user": "ইউজারনেম আইকন",
-                "\ud83d\udc64": "ইউজারনেম আইকন",
-                "[\ud83d\udc64]": "ইউজারনেম আইকন",
+                "👤": "ইউজারনেম আইকন",
+                "[👤]": "ইউজারনেম আইকন",
                 "default": "ইউজারনেম আইকন",
                 "no_icon": "কোনো আইকন নেই"
             },
@@ -2540,11 +2548,11 @@
                 "phone_calls": "ফোন কল"
             },
             "message_indicators": {
-                "encryption_indicator": "শুধুমাত্র আপনাকে পাঠানো মেসেজের পাশে একটি \ud83d\udd12 আইকন যোগ করে",
+                "encryption_indicator": "শুধুমাত্র আপনাকে পাঠানো মেসেজের পাশে একটি 🔒 আইকন যোগ করে",
                 "platform_indicator": "যে প্ল্যাটফর্ম থেকে মিডিয়া পাঠানো হয়েছে তার আইকন যোগ করে (যেমন Android, iOS, Web)",
-                "location_indicator": "লোকেশন চালু রেখে পাঠানো স্ন্যাপে একটি \ud83d\udccd আইকন যোগ করে",
+                "location_indicator": "লোকেশন চালু রেখে পাঠানো স্ন্যাপে একটি 📍 আইকন যোগ করে",
                 "ovf_editor_indicator": "OVF এডিটর ব্যবহার করে স্ন্যাপ পাঠানো হয়েছে কিনা তা নির্দেশ করে",
-                "director_mode_indicator": "ডিরেক্টর মোড ব্যবহার করে পাঠানো স্ন্যাপে একটি \u270f\ufe0f আইকন যোগ করে, যা গ্যালারি ছবি স্ন্যাপ হিসেবে পাঠাতে ব্যবহার করা যেতে পারে"
+                "director_mode_indicator": "ডিরেক্টর মোড ব্যবহার করে পাঠানো স্ন্যাপে একটি ✏️ আইকন যোগ করে, যা গ্যালারি ছবি স্ন্যাপ হিসেবে পাঠাতে ব্যবহার করা যেতে পারে"
             },
             "auto_mark_as_read": {
                 "conversation_read": "মেসেজ পাঠানোর সময় কনভারসেশন 'পড়া হয়েছে' হিসেবে মার্ক করুন",
@@ -2768,7 +2776,6 @@
         "show_chat_edit_history": "চ্যাট এডিট হিস্ট্রি দেখান",
         "convert_message": "মেসেজ কনভার্ট করুন"
     },
-
     "chat_wallpaper_downloader": {
         "download_button": "চ্যাট ওয়ালপেপার ডাউনলোড করুন"
     },
@@ -3109,7 +3116,7 @@
         "queue_cleared": "কিউ পরিষ্কার করা হয়েছে এবং পরিসংখ্যান রিসেট হয়েছে",
         "queue_cleared_title": "কিউ পরিষ্কার হয়েছে",
         "queue_cleared_reset": "কিউ পরিষ্কার ও রিসেট হয়েছে",
-        "queue_cleared_feedback": "{count} টি কিউড স্ন্যাপ পরিষ্কার হয়েছে \u2022 {processed} টি প্রসেসড গণনা রিসেট হয়েছে",
+        "queue_cleared_feedback": "{count} টি কিউড স্ন্যাপ পরিষ্কার হয়েছে • {processed} টি প্রসেসড গণনা রিসেট হয়েছে",
         "queue_cleared_feedback_simple": "{processed} টি প্রসেসড গণনা রিসেট হয়েছে",
         "unknown_sender": "অজানা",
         "unknown_user": "অজানা ব্যবহারকারী",
@@ -3580,9 +3587,9 @@
     "toast_init_script_runtime_failed": "স্ক্রিপ্ট রানটাইম শুরু করতে ব্যর্থ!",
     "toast_database_corrupted": "{path} ডাটাবেস নষ্ট হয়ে গেছে! রিস্টার্ট হচ্ছে...",
     "toast_feature_init_failed": "{feature} ফিচার শুরু করতে ব্যর্থ! আরও বিস্তারিত জানতে logcat চেক করুন।",
-    "toast_updating_purrfect": "Purrfect আপডেট হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন...",
-    "toast_update_purrfect_failed": "Purrfect আপডেট করতে ব্যর্থ। অনুগ্রহ করে আরও বিস্তারিত জানতে logcat চেক করুন।",
-    "toast_purrfect_updated": "Purrfect আপডেট হয়েছে!",
+    "toast_updating_purrfect": "Hollowify আপডেট হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন...",
+    "toast_update_purrfect_failed": "Hollowify আপডেট করতে ব্যর্থ। অনুগ্রহ করে আরও বিস্তারিত জানতে logcat চেক করুন।",
+    "toast_purrfect_updated": "Hollowify আপডেট হয়েছে!",
     "toast_export_memories_failed": "মেমোরিজ এক্সপোর্ট করতে ব্যর্থ",
     "toast_exported_to_path": "{path}-এ এক্সপোর্ট করা হয়েছে",
     "toast_open_memories_db_failed": "মেমোরিজ ডাটাবেস খুলতে ব্যর্থ",

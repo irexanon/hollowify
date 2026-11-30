@@ -7,10 +7,10 @@
             "important_confirm_timeout": "Jeg forstår ({seconds}s)",
             "important_confirm": "Jeg forstår",
             "important_title": "Viktig!",
-            "important_message": "Hvis du har brukt SnapEnhance eller andre mods bortsett fra Purrfect, anbefaler vi å avinstallere alt og bli på original Snapchat i én uke. Bytt deretter til Purrfect etter neste fredag.",
-            "language_subtitle": "Still inn Purrfect til å snakke ditt språk før noe annet.",
+            "important_message": "Hvis du har brukt SnapEnhance eller andre mods bortsett fra Hollowify, anbefaler vi å avinstallere alt og bli på original Snapchat i én uke. Bytt deretter til Hollowify etter neste fredag.",
+            "language_subtitle": "Still inn Hollowify til å snakke ditt språk før noe annet.",
             "install_mode_title": "Velg enheten din",
-            "install_mode_subtitle": "Velg metoden som passer hvordan du vil installere Purrfect.",
+            "install_mode_subtitle": "Velg metoden som passer hvordan du vil installere Hollowify.",
             "permissions_subtitle": "Gi nødvendige tilganger slik at overlegg, nedlastinger og varsler fungerer pålitelig.",
             "patch_title": "Auto-patcher",
             "patch_subtitle": "Strømlinjeformet nedlasting, patching og installasjon i én flyt.",
@@ -37,12 +37,12 @@
             "notice_title": "Vennligst merk!",
             "notice_intro": "Velg hvilken type enhet du har: rootet eller ikke-rootet. Hvis du er usikker, velg Ikke-root og fortsett.",
             "notice_non_root_title": "Ikke-rootede enheter",
-            "notice_non_root_body": "Velg Ikke-root, så håndterer appen alt. Trykk på Installer Patchet Snapchat når det dukker opp. Etter at den er installert, ikke åpne Snapchat ennå. Fortsett Purrfect-oppsettet; når det er ferdig, kan du åpne Snapchat og nyte.",
+            "notice_non_root_body": "Velg Ikke-root, så håndterer appen alt. Trykk på Installer Patchet Snapchat når det dukker opp. Etter at den er installert, ikke åpne Snapchat ennå. Fortsett Hollowify-oppsettet; når det er ferdig, kan du åpne Snapchat og nyte.",
             "notice_root_title": "Rootede enheter",
-            "notice_root_body": "Sørg for at du har flashet LSPosed først. Vi anbefaler JingMatrix LSPosed eller LSPosed Irena. Etter at du velger Root, vil appen installere den anbefalte Snapchat-versjonen. Ikke åpne den ennå; fortsett Purrfect-oppsettet. Når oppsettet er ferdig, aktiver Purrfect i LSPosed og start telefonen på nytt. Deretter kan du begynne å bruke Snapchat. Vi anbefaler sterkt å koble Snapchat fra Play Store med Zygisk Detach-modulen for å forhindre automatiske oppdateringer.",
+            "notice_root_body": "Sørg for at du har flashet LSPosed først. Vi anbefaler JingMatrix LSPosed eller LSPosed Irena. Etter at du velger Root, vil appen installere den anbefalte Snapchat-versjonen. Ikke åpne den ennå; fortsett Hollowify-oppsettet. Når oppsettet er ferdig, aktiver Hollowify i LSPosed og start telefonen på nytt. Deretter kan du begynne å bruke Snapchat. Vi anbefaler sterkt å koble Snapchat fra Play Store med Zygisk Detach-modulen for å forhindre automatiske oppdateringer.",
             "notice_issues_hint": "Hvis du støter på installasjonsproblemer, vil løsningen vises her. Vennligst les den nøye.",
             "notice_note_prefix": "Merk: ",
-            "notice_note_body": "Nye kontoer blir lett låst! Det anbefales å bruke en eldre konto med Purrfect.",
+            "notice_note_body": "Nye kontoer blir lett låst! Det anbefales å bruke en eldre konto med Hollowify.",
             "step_title": "Velg enheten din",
             "step_subtitle": "Hvis du ikke vet, velg Ikke-rootet enhet og fortsett.",
             "root_option_title": "Rootet enhet",
@@ -53,7 +53,7 @@
         },
         "mappings": {
             "dialog": "Genererer tilordninger...",
-            "generate_failure_no_snapchat": "Purrfect kunne ikke oppdage Snapchat, vennligst prøv å installere Snapchat på nytt.",
+            "generate_failure_no_snapchat": "Hollowify kunne ikke oppdage Snapchat, vennligst prøv å installere Snapchat på nytt.",
             "generate_failure": "En feil oppstod under generering av tilordninger, vennligst prøv igjen.",
             "confirm_understand_timeout": "Jeg forstår ({seconds}s)",
             "confirm_understand": "Jeg forstår",
@@ -63,7 +63,7 @@
             "notice_step_2": "2. Hvis det fortsatt feiler, trykk på logg inn-knappen gjentatte ganger. Dette dekker vanligvis neste del.",
             "notice_step_3": "3. Hvis det fortsatt feiler, tøm Snapchats data, deaktiver eventuell VPN og logg inn igjen.",
             "notice_rooted_title": "For rootede brukere:",
-            "notice_rooted_body": "Åpne Snapchat på nytt og logg inn. Hvis det fortsatt feiler, deaktiver Purrfect i LSPosed, logg inn, og aktiver deretter Purrfect igjen.",
+            "notice_rooted_body": "Åpne Snapchat på nytt og logg inn. Hvis det fortsatt feiler, deaktiver Hollowify i LSPosed, logg inn, og aktiver deretter Hollowify igjen.",
             "warnings_info": "{count} advarsel(er) oppstod under generering av tilordninger:\n\n{warnings}",
             "progress_hint": "Dette tar bare et øyeblikk. Hold appen åpen mens magien skjer!"
         },
@@ -91,7 +91,7 @@
             "issues_conflict_fix": "Løsning: Last ned Snapchat fra Play Store og avinstaller den uten å beholde data. Kjør Auto-patcher igjen. Hvis det fortsatt ikke fungerer, kjør:",
             "issues_adb_command": "adb uninstall com.snapchat.android",
             "issues_invalid_issue": "Problem: App ikke installert fordi pakken ser ut til å være ugyldig.",
-            "issues_invalid_fix": "Løsning: Last ned og installer JingMatrix LSPatch, patch deretter en Snapchat-versjon (hvilken som helst) fra dette området, dvs. mellom 13.65.1.0 og 13.71.0.51, i integrert modus. Velg 'Embed Modules' og legg inn Purrfect APK. Velg deretter 'Hopp over automatisk oppsett' under Purrfect-oppsettet for å hoppe over Auto-patcher.",
+            "issues_invalid_fix": "Løsning: Last ned og installer JingMatrix LSPatch, patch deretter en Snapchat-versjon (hvilken som helst) fra dette området, dvs. mellom 13.65.1.0 og 13.71.0.51, i integrert modus. Velg 'Embed Modules' og legg inn Hollowify APK. Velg deretter 'Hopp over automatisk oppsett' under Hollowify-oppsettet for å hoppe over Auto-patcher.",
             "status_downloading": "Laster ned Snapchat {percent}%",
             "status_patching": "Patcher...",
             "status_initializing": "Initialiserer...",
@@ -119,7 +119,7 @@
         "pick_language": {
             "current_selection": "Nåværende valg",
             "browse_languages": "Bla gjennom språk",
-            "change_anytime_hint": "Du kan endre dette når som helst fra Purrfect-innstillinger.",
+            "change_anytime_hint": "Du kan endre dette når som helst fra Hollowify-innstillinger.",
             "available_languages": "Tilgjengelige språk"
         },
         "root_install": {
@@ -155,7 +155,7 @@
             "no_picker_title": "Mappevalg utilgjengelig",
             "no_picker_message": "Noen klonede/dobbel-app-miljøer blokkerer systemets mappevalg. Du kan fortsette med systemets standard lagringsplassering, eller åpne appen utenfor klonemodus for å velge en egendefinert mappe.",
             "use_default_button": "Bruk standard",
-            "permission_hint": "Purrfect krever lagringstillatelser for å laste ned og lagre medier fra Snapchat."
+            "permission_hint": "Hollowify krever lagringstillatelser for å laste ned og lagre medier fra Snapchat."
         }
     },
     "scopes": {
@@ -198,7 +198,7 @@
         "sections": {
             "home": {
                 "version_title": "v{versionName}",
-                "update_title": "Purrfect-oppdatering",
+                "update_title": "Hollowify-oppdatering",
                 "update_content": "Versjon {version} er tilgjengelig!",
                 "update_button": "Last ned",
                 "hero_tagline": "En Xposed-modul ment for å forbedre Snapchat-opplevelsen din",
@@ -209,7 +209,7 @@
                 "purr_aura_inactive_label": "PurrAura inaktiv",
                 "open_settings_button": "Åpne innstillinger",
                 "wiki_button": "Wiki",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram",
                 "channel_label_stable": "Stabil",
                 "channel_label_prerelease": "Forhåndsutgivelse",
@@ -219,7 +219,7 @@
                 "update_download_completed_toast": "Nedlasting fullført",
                 "update_install_failed_toast": "Kunne ikke installere oppdatering. Sjekk logger for flere detaljer.",
                 "update_download_failed_toast": "Nedlasting mislyktes: {error}",
-                "debug_build_summary_title": "Du kjører en debug-versjon av Purrfect",
+                "debug_build_summary_title": "Du kjører en debug-versjon av Hollowify",
                 "debug_build_summary_content": "Versjon {versionName} ({versionCode})",
                 "debug_build_summary_date": "Byggedato: {date} ({days} dager siden)",
                 "quick_actions_title": "Hurtighandlinger",
@@ -243,14 +243,14 @@
                 "announcements_dialog_empty": "Kunngjøringer ikke tilgjengelig"
             },
             "home_about": {
-                "about_title": "Purrfect",
+                "about_title": "Hollowify",
                 "about_tagline": "En Xposed-modul ment for å forbedre Snapchat-opplevelsen din!",
                 "about_lead_developers_title": "Hovedutviklere",
                 "about_story_title": "Vår historie",
-                "about_story": "Purrfect ble grunnlagt 2. oktober 2025, som en fork av SnapEnhance med en visjon om å gi brukere kvalitetsopplevelsen på Snapchat de fortjener. Denne appen var bare ment å være en mindre oppdatering i SnapEnhance-repoet, men ble snart en egen app hvor bidragsyterne fortsatte å legge til funksjoner. Deretter ble utvikleren <RSR/> med på laget, og denne appen ble snart en stor suksess. Vi fikk mye kjærlighet og støtte og oppnådde 1000+ nedlastinger på bare to dager! Vi takker alle brukere og bidragsytere; uten deres støtte ville vi ikke ha nådd hit. Vi vil også rette en stor takk til rhunk, hovedutvikleren av SnapEnhance, da denne appen ikke ville eksistert uten ham. Vi er enormt takknemlige overfor ham. Til slutt vil vi takke alle våre administratorer, spesielt: CLASSIC GENIUS, Harry, Sujal, Zain & schrodingerspet, som var med oss fra begynnelsen. Vi vil også takke alle testere, spesielt Leo & Toxic, som testet og rapporterte feil kontinuerlig. Vi er enormt takknemlige for deres bidrag.",
-                "about_thanks_title": "Med kjærlighet, Purrfect-teamet",
+                "about_story": "Hollowify ble grunnlagt 2. oktober 2025, som en fork av SnapEnhance med en visjon om å gi brukere kvalitetsopplevelsen på Snapchat de fortjener. Denne appen var bare ment å være en mindre oppdatering i SnapEnhance-repoet, men ble snart en egen app hvor bidragsyterne fortsatte å legge til funksjoner. Deretter ble utvikleren <RSR/> med på laget, og denne appen ble snart en stor suksess. Vi fikk mye kjærlighet og støtte og oppnådde 1000+ nedlastinger på bare to dager! Vi takker alle brukere og bidragsytere; uten deres støtte ville vi ikke ha nådd hit. Vi vil også rette en stor takk til rhunk, hovedutvikleren av SnapEnhance, da denne appen ikke ville eksistert uten ham. Vi er enormt takknemlige overfor ham. Til slutt vil vi takke alle våre administratorer, spesielt: CLASSIC GENIUS, Harry, Sujal, Zain & schrodingerspet, som var med oss fra begynnelsen. Vi vil også takke alle testere, spesielt Leo & Toxic, som testet og rapporterte feil kontinuerlig. Vi er enormt takknemlige for deres bidrag.",
+                "about_thanks_title": "Med kjærlighet, Hollowify-teamet",
                 "about_magic_toast": "Trykk 5 ganger på denne skjermen for å se litt magi 😉!",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram"
             },
             "home_logs": {
@@ -288,7 +288,7 @@
                 "update_notification_channel_name": "Oppdateringer",
                 "update_notification_channel_description": "Bli varslet når nye utgivelser er tilgjengelige",
                 "update_notification_title": "Ny oppdatering tilgjengelig",
-                "update_notification_text": "Trykk for å åpne Purrfect og laste ned siste versjon.",
+                "update_notification_text": "Trykk for å åpne Hollowify og laste ned siste versjon.",
                 "app_theme_title": "App-tema",
                 "theme_icon_description": "Åpne temavelger",
                 "theme_mode_system": "System",
@@ -305,10 +305,10 @@
                 "customize_bottom_bar_title": "Tilpass bunnlinjen",
                 "customize_bottom_bar_subtitle": "Velg hvilke faner som vises på hjemskjermen din",
                 "available_tabs_title": "Tilgjengelige faner",
-                "reset_setup_title": "Tilbakestill Purrfect",
+                "reset_setup_title": "Tilbakestill Hollowify",
                 "reset_setup_action": "Tilbakestill og start oppsett på nytt",
                 "reset_setup_dialog_title": "Er du sikker?",
-                "reset_setup_dialog_text": "Dette vil tilbakestille Purrfect og starte oppsettet på nytt.",
+                "reset_setup_dialog_text": "Dette vil tilbakestille Hollowify og starte oppsettet på nytt.",
                 "reset_button": "Tilbakestill",
                 "done_button": "Ferdig",
                 "clear_friend_feed": "Tøm vennefeed",
@@ -331,8 +331,8 @@
             "tasks": {
                 "no_tasks": "Ingen oppgaver",
                 "merge_button": "Slå sammen",
-                "summary_active": "{active} aktive \u00b7 {recent} nylige",
-                "summary_idle": "Inaktiv \u00b7 {recent} nylige",
+                "summary_active": "{active} aktive · {recent} nylige",
+                "summary_idle": "Inaktiv · {recent} nylige",
                 "running_count": "{count} kjører",
                 "clear_button_description": "Tøm oppgaver",
                 "failed_to_open_file": "Kunne ikke åpne fil",
@@ -345,17 +345,17 @@
                 "remove_all_tasks_confirm": "Fjerne alle oppgaver?"
             },
             "features": {
-            "disabled": "Deaktivert",
-            "export_option": "Eksporter",
-            "import_option": "Importer",
-            "reset_option": "Tilbakestill",
-            "config_export_success_toast": "Konfigurasjon eksportert",
-            "config_import_success_toast": "Konfigurasjon importert",
-            "config_import_failure_toast": "Kunne ikke importere konfigurasjon {error}",
-            "config_export_failure_toast": "Kunne ikke eksportere konfigurasjon {error}",
-            "saved_config_snackbar": "Konfigurasjon lagret",
-            "older_required": "Denne funksjonen krever Snapchat v{version} eller eldre for å fungere korrekt",
-            "newer_required": "Denne funksjonen krever Snapchat v{version} eller nyere for å fungere korrekt",
+                "disabled": "Deaktivert",
+                "export_option": "Eksporter",
+                "import_option": "Importer",
+                "reset_option": "Tilbakestill",
+                "config_export_success_toast": "Konfigurasjon eksportert",
+                "config_import_success_toast": "Konfigurasjon importert",
+                "config_import_failure_toast": "Kunne ikke importere konfigurasjon {error}",
+                "config_export_failure_toast": "Kunne ikke eksportere konfigurasjon {error}",
+                "saved_config_snackbar": "Konfigurasjon lagret",
+                "older_required": "Denne funksjonen krever Snapchat v{version} eller eldre for å fungere korrekt",
+                "newer_required": "Denne funksjonen krever Snapchat v{version} eller nyere for å fungere korrekt",
                 "search_button": "Søk",
                 "search_results_count": "{count} meldinger",
                 "clear_history": "Tøm søkehistorikk",
@@ -517,7 +517,7 @@
             },
             "scripting_warning": {
                 "title": "Advarsel",
-                "content": "Purrfect inkluderer et skriptverktøy som tillater kjøring av brukerdefinert kode på enheten din. Vær ekstremt forsiktig og installer kun moduler fra kjente, pålitelige kilder. Uautoriserte eller ubekreftede moduler kan utgjøre en sikkerhetsrisiko for systemet ditt."
+                "content": "Hollowify inkluderer et skriptverktøy som tillater kjøring av brukerdefinert kode på enheten din. Vær ekstremt forsiktig og installer kun moduler fra kjente, pålitelige kilder. Uautoriserte eller ubekreftede moduler kan utgjøre en sikkerhetsrisiko for systemet ditt."
             },
             "reset_config": {
                 "title": "Tilbakestill konfigurasjon",
@@ -879,7 +879,7 @@
         },
         "change_language": {
             "name": "Endre språk",
-            "description": "Endre språket til Purrfect"
+            "description": "Endre språket til Hollowify"
         },
         "file_imports": {
             "name": "Filimporter",
@@ -896,9 +896,9 @@
     },
     "features": {
         "notices": {
-            "unstable": "\u26a0 Ustabil",
-            "ban_risk": "\u26a0 Denne funksjonen kan føre til utestengelse",
-            "internal_behavior": "\u26a0 Dette kan ødelegge Snapchats interne oppførsel"
+            "unstable": "⚠ Ustabil",
+            "ban_risk": "⚠ Denne funksjonen kan føre til utestengelse",
+            "internal_behavior": "⚠ Dette kan ødelegge Snapchats interne oppførsel"
         },
         "properties": {
             "downloader": {
@@ -1130,7 +1130,7 @@
                     },
                     "stealth_mode_indicator": {
                         "name": "Indikator for usynlig modus",
-                        "description": "Legger til en \ud83d\udc7b emoji ved siden av samtaler i usynlig modus"
+                        "description": "Legger til en 👻 emoji ved siden av samtaler i usynlig modus"
                     },
                     "edit_text_override": {
                         "name": "Overstyring av tekstredigering",
@@ -1147,6 +1147,14 @@
                     "settings_menu": {
                         "name": "Innstillingsmeny",
                         "description": "Velg mellom ny og gammel layout for innstillingsmenyen"
+                    },
+                    "old_style_friend_shortcuts": {
+                        "name": "Old-Style Friend Shortcuts (Static Order)",
+                        "description": "Restores classic compact emoji pill shortcuts on the Friends Feed and locks shortcut order so custom shortcuts never reorder dynamically"
+                    },
+                    "send_to_select_all_shortcut": {
+                        "name": "Send To 'Select All' Shortcut",
+                        "description": "Adds a '⚡ All' shortcut pill to the Send To screen shortcuts bar to fetch and select all friends in one tap"
                     }
                 }
             },
@@ -1967,7 +1975,7 @@
                                     },
                                     "composer_logs": {
                                         "name": "Composer-logger",
-                                        "description": "Omdirigerer konsollogger fra Composer til Purrfect"
+                                        "description": "Omdirigerer konsollogger fra Composer til Hollowify"
                                     }
                                 }
                             },
@@ -2117,7 +2125,7 @@
                         "properties": {
                             "encrypted_message_indicator": {
                                 "name": "Indikator for kryptert melding",
-                                "description": "Legger til en \ud83d\udd12 emoji ved siden av krypterte meldinger"
+                                "description": "Legger til en 🔒 emoji ved siden av krypterte meldinger"
                             },
                             "force_message_encryption": {
                                 "name": "Tving meldingskryptering",
@@ -2149,7 +2157,7 @@
             },
             "scripting": {
                 "name": "Skripting",
-                "description": "Kjør egendefinerte skript for å utvide Purrfect",
+                "description": "Kjør egendefinerte skript for å utvide Hollowify",
                 "properties": {
                     "developer_mode": {
                         "name": "Utviklermodus",
@@ -2214,7 +2222,7 @@
             },
             "auto_reload": {
                 "snapchat_only": "Last inn kun Snapchat på nytt",
-                "all": "Last inn Snapchat + Purrfect på nytt",
+                "all": "Last inn Snapchat + Hollowify på nytt",
                 "null": "Standard"
             },
             "walk_radius": {
@@ -2224,20 +2232,20 @@
                 "null": "Bruk ekte batterinivå"
             },
             "friend_feed_menu_buttons": {
-                "auto_download": "\u2b07\ufe0f Automatisk nedlasting",
-                "auto_save": "\ud83d\udcac Lagre meldinger automatisk",
-                "unsaveable_messages": "\u2b07\ufe0f Ulagrelige meldinger",
-                "auto_open_snaps": "\ud83d\udcf7 Åpne snaps automatisk",
-                "stealth": "\ud83d\udc7b Usynlig modus",
-                "auto_reply": "\ud83d\udce8 Automatisk svar",
-                "auto_delete_sent_messages": "\ud83d\uddd1\ufe0f Slett sendte meldinger automatisk",
-                "mark_snaps_as_seen": "\ud83d\udc40 Marker snaps som sett",
-                "mark_stories_as_seen_locally": "\ud83d\udc40 Marker stories som sett lokalt",
-                "conversation_info": "\ud83d\udc64 Samtaleinfo",
-                "e2e_encryption": "\ud83d\udd12 Bruk E2E-kryptering",
-                "message_logger": "\ud83d\udcdd Meldingslogger",
-                "auto_read": "\u2705 Automatisk lest",
-                "hide_typing_indicator": "\ud83d\ude48 Skjul skriveindikator"
+                "auto_download": "⬇️ Automatisk nedlasting",
+                "auto_save": "💬 Lagre meldinger automatisk",
+                "unsaveable_messages": "⬇️ Ulagrelige meldinger",
+                "auto_open_snaps": "📷 Åpne snaps automatisk",
+                "stealth": "👻 Usynlig modus",
+                "auto_reply": "📨 Automatisk svar",
+                "auto_delete_sent_messages": "🗑️ Slett sendte meldinger automatisk",
+                "mark_snaps_as_seen": "👀 Marker snaps som sett",
+                "mark_stories_as_seen_locally": "👀 Marker stories som sett lokalt",
+                "conversation_info": "👤 Samtaleinfo",
+                "e2e_encryption": "🔒 Bruk E2E-kryptering",
+                "message_logger": "📝 Meldingslogger",
+                "auto_read": "✅ Automatisk lest",
+                "hide_typing_indicator": "🙈 Skjul skriveindikator"
             },
             "schedule_scheduled_for": "Planlagt for {name} om {time}",
             "schedule_sending_in": "Sender om {time}",
@@ -2340,16 +2348,16 @@
             "custom_android_id": {
                 "null": "Bruk ekte Android-ID"
             },
-	            "add_friend_source_spoof": {
-	                "added_by_username": "Via brukernavn",
-	                "added_by_mention": "Via omtale",
-	                "added_by_group_chat": "Via gruppechat",
-	                "added_by_qr_code": "Via QR-kode",
-	                "added_by_community": "Via fellesskap",
-	                "added_by_quick_add": "Via raskt tillegg (høy risiko for utestengelse)",
-	                "added_by_spotlight": "Via Spotlight",
-	                "null": "Ikke forfalsk kilde"
-	            },
+            "add_friend_source_spoof": {
+                "added_by_username": "Via brukernavn",
+                "added_by_mention": "Via omtale",
+                "added_by_group_chat": "Via gruppechat",
+                "added_by_qr_code": "Via QR-kode",
+                "added_by_community": "Via fellesskap",
+                "added_by_quick_add": "Via raskt tillegg (høy risiko for utestengelse)",
+                "added_by_spotlight": "Via Spotlight",
+                "null": "Ikke forfalsk kilde"
+            },
             "custom_streaks_expiration_format": {
                 "null": "Systemstandard"
             },
@@ -2456,8 +2464,8 @@
             },
             "spotlight_comments_username_icon": {
                 "user": "Brukernavn-ikon",
-                "\ud83d\udc64": "Brukernavn-ikon",
-                "[\ud83d\udc64]": "Brukernavn-ikon",
+                "👤": "Brukernavn-ikon",
+                "[👤]": "Brukernavn-ikon",
                 "default": "Brukernavn-ikon",
                 "no_icon": "Ingen ikon"
             },
@@ -2540,11 +2548,11 @@
                 "phone_calls": "Telefonsamtaler"
             },
             "message_indicators": {
-                "encryption_indicator": "Legger til et \ud83d\udd12 ikon ved siden av meldinger som bare er sendt til deg",
+                "encryption_indicator": "Legger til et 🔒 ikon ved siden av meldinger som bare er sendt til deg",
                 "platform_indicator": "Legger til plattformikonet som et medium ble sendt fra (f.eks. Android, iOS, Web)",
-                "location_indicator": "Legger til et \ud83d\udccd ikon på snaps når de er sendt med posisjon aktivert",
+                "location_indicator": "Legger til et 📍 ikon på snaps når de er sendt med posisjon aktivert",
                 "ovf_editor_indicator": "Indikerer om en snap har blitt sendt ved hjelp av OVF Editor",
-                "director_mode_indicator": "Legger til et \u270f\ufe0f ikon på snaps når de er sendt ved hjelp av Director Mode, som kan brukes til å sende galleribilder som snaps"
+                "director_mode_indicator": "Legger til et ✏️ ikon på snaps når de er sendt ved hjelp av Director Mode, som kan brukes til å sende galleribilder som snaps"
             },
             "auto_mark_as_read": {
                 "conversation_read": "Marker samtale som lest når du sender en melding",
@@ -2768,7 +2776,6 @@
         "show_chat_edit_history": "Vis redigeringshistorikk for chat",
         "convert_message": "Konverter melding"
     },
-
     "chat_wallpaper_downloader": {
         "download_button": "Last ned chat-bakgrunn"
     },
@@ -3109,7 +3116,7 @@
         "queue_cleared": "Kø tømt og statistikk tilbakestilt",
         "queue_cleared_title": "Kø tømt",
         "queue_cleared_reset": "Kø tømt & Tilbakestilt",
-        "queue_cleared_feedback": "Tømte {count} snaps i kø \u2022 Tilbakestilte {processed} behandlet-antall",
+        "queue_cleared_feedback": "Tømte {count} snaps i kø • Tilbakestilte {processed} behandlet-antall",
         "queue_cleared_feedback_simple": "Tilbakestilte {processed} behandlet-antall",
         "unknown_sender": "Ukjent",
         "unknown_user": "Ukjent bruker",
@@ -3580,9 +3587,9 @@
     "toast_init_script_runtime_failed": "Kunne ikke initialisere skriptkjøretid!",
     "toast_database_corrupted": "Database {path} er korrupt! Starter på nytt...",
     "toast_feature_init_failed": "Kunne ikke initialisere funksjon {feature}! Sjekk logcat for flere detaljer.",
-    "toast_updating_purrfect": "Oppdaterer Purrfect. Vennligst vent...",
-    "toast_update_purrfect_failed": "Kunne ikke oppdatere Purrfect. Vennligst sjekk logcat for flere detaljer.",
-    "toast_purrfect_updated": "Purrfect oppdatert!",
+    "toast_updating_purrfect": "Oppdaterer Hollowify. Vennligst vent...",
+    "toast_update_purrfect_failed": "Kunne ikke oppdatere Hollowify. Vennligst sjekk logcat for flere detaljer.",
+    "toast_purrfect_updated": "Hollowify oppdatert!",
     "toast_export_memories_failed": "Kunne ikke eksportere minner",
     "toast_exported_to_path": "Eksportert til {path}",
     "toast_open_memories_db_failed": "Kunne ikke åpne minne-database",

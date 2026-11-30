@@ -7,10 +7,10 @@
             "important_confirm_timeout": "Razumem ({seconds}s)",
             "important_confirm": "Razumem",
             "important_title": "Pomembno!",
-            "important_message": "Če si uporabljal SnapEnhance ali kateri koli drug mod razen Purrfect, priporočamo, da vse odstraniš in en teden uporabljaš originalni Snapchat. Po naslednjem petku preklopi na Purrfect.",
-            "language_subtitle": "Nastavi Purrfect v svoj jezik pred vsem ostalim.",
+            "important_message": "Če si uporabljal SnapEnhance ali kateri koli drug mod razen Hollowify, priporočamo, da vse odstraniš in en teden uporabljaš originalni Snapchat. Po naslednjem petku preklopi na Hollowify.",
+            "language_subtitle": "Nastavi Hollowify v svoj jezik pred vsem ostalim.",
             "install_mode_title": "Izberi svojo napravo",
-            "install_mode_subtitle": "Izberi pot, ki ustreza tvojemu načinu namestitve Purrfect.",
+            "install_mode_subtitle": "Izberi pot, ki ustreza tvojemu načinu namestitve Hollowify.",
             "permissions_subtitle": "Dovoli nujna dovoljenja, da bodo prekrivni elementi, prenosi in opozorila zanesljivi.",
             "patch_title": "Samodejni popravljalnik",
             "patch_subtitle": "Poenostavljen prenos, popravek in namestitev v enem toku.",
@@ -37,12 +37,12 @@
             "notice_title": "Prosimo, upoštevaj!",
             "notice_intro": "Izberi vrsto naprave, ki jo imaš: rootano ali nerootano. Če nisi prepričan, izberi Nerootano in nadaljuj.",
             "notice_non_root_title": "Nerootane naprave",
-            "notice_non_root_body": "Izberi Nerootano in aplikacija bo uredila vse. Tapni Namesti popravljen Snapchat, ko se pojavi. Po namestitvi še ne odpiraj Snapchata. Nadaljuj z nastavitvijo Purrfect; ko se konča, lahko odpreš Snapchat in uživaš.",
+            "notice_non_root_body": "Izberi Nerootano in aplikacija bo uredila vse. Tapni Namesti popravljen Snapchat, ko se pojavi. Po namestitvi še ne odpiraj Snapchata. Nadaljuj z nastavitvijo Hollowify; ko se konča, lahko odpreš Snapchat in uživaš.",
             "notice_root_title": "Rootane naprave",
-            "notice_root_body": "Najprej se prepričaj, da imaš nameščen LSPosed. Priporočamo JingMatrix LSPosed ali LSPosed Irena. Ko izbereš Root, bo aplikacija namestila priporočeno različico Snapchata. Še je ne odpiraj; nadaljuj z nastavitvijo Purrfect. Ko se nastavitev konča, omogoči Purrfect v LSPosed in znova zaženi telefon. Nato začni uporabljati Snapchat. Močno priporočamo ločitev Snapchata od Trgovine Play z modulom Zygisk Detach, da preprečiš samodejne posodobitve.",
+            "notice_root_body": "Najprej se prepričaj, da imaš nameščen LSPosed. Priporočamo JingMatrix LSPosed ali LSPosed Irena. Ko izbereš Root, bo aplikacija namestila priporočeno različico Snapchata. Še je ne odpiraj; nadaljuj z nastavitvijo Hollowify. Ko se nastavitev konča, omogoči Hollowify v LSPosed in znova zaženi telefon. Nato začni uporabljati Snapchat. Močno priporočamo ločitev Snapchata od Trgovine Play z modulom Zygisk Detach, da preprečiš samodejne posodobitve.",
             "notice_issues_hint": "Če naletiš na težave pri namestitvi, se bo rešitev pojavila tukaj. Prosim, preberi jo previdno.",
             "notice_note_prefix": "Opomba: ",
-            "notice_note_body": "Novi računi se hitro zaklenejo! Priporočamo uporabo starejšega računa s Purrfect.",
+            "notice_note_body": "Novi računi se hitro zaklenejo! Priporočamo uporabo starejšega računa s Hollowify.",
             "step_title": "Izberi svojo napravo",
             "step_subtitle": "Če ne veš, izberi Nerootano napravo in nadaljuj.",
             "root_option_title": "Rootana naprava",
@@ -53,7 +53,7 @@
         },
         "mappings": {
             "dialog": "Generiranje preslikav...",
-            "generate_failure_no_snapchat": "Purrfect ni mogel zaznati Snapchata, prosim poskusi znova namestiti Snapchat.",
+            "generate_failure_no_snapchat": "Hollowify ni mogel zaznati Snapchata, prosim poskusi znova namestiti Snapchat.",
             "generate_failure": "Prišlo je do napake pri generiranju preslikav, prosim poskusi znova.",
             "confirm_understand_timeout": "Razumem ({seconds}s)",
             "confirm_understand": "Razumem",
@@ -63,7 +63,7 @@
             "notice_step_2": "2. Če še vedno ne uspe, večkrat tapni gumb za prijavo. To ponavadi pokrije naslednji del.",
             "notice_step_3": "3. Če še vedno ne uspe, počisti podatke Snapchata, onemogoči morebiten VPN in se znova prijavi.",
             "notice_rooted_title": "Za uporabnike z rootom:",
-            "notice_rooted_body": "Ponovno odpri Snapchat in se prijavi. Če še vedno ne uspe, onemogoči Purrfect v LSPosed, se prijavi, nato znova omogoči Purrfect.",
+            "notice_rooted_body": "Ponovno odpri Snapchat in se prijavi. Če še vedno ne uspe, onemogoči Hollowify v LSPosed, se prijavi, nato znova omogoči Hollowify.",
             "warnings_info": "{count} opozoril(-a) med generiranjem preslikav:\n\n{warnings}",
             "progress_hint": "To traja le trenutek. Pusti aplikacijo odprto, medtem ko se dogaja čarovnija!"
         },
@@ -91,7 +91,7 @@
             "issues_conflict_fix": "Popravek: Prenesi Snapchat iz Trgovine Play in ga odstrani brez ohranjanja podatkov. Znova zaženi samodejni popravljalnik. Če še vedno ne deluje, zaženi:",
             "issues_adb_command": "adb uninstall com.snapchat.android",
             "issues_invalid_issue": "Težava: Aplikacija ni nameščena, ker se zdi paket neveljaven.",
-            "issues_invalid_fix": "Popravek: Prenesi in namesti JingMatrix LSPatch, nato popravi različico Snapchata (katerokoli) iz tega razpona, npr. med 13.65.1.0 in 13.71.0.51, v načinu Integrated. Izberi Embed Modules in vdelaj Purrfect APK. Nato izberi Preskoči samodejno namestitev med nastavitvijo Purrfect.",
+            "issues_invalid_fix": "Popravek: Prenesi in namesti JingMatrix LSPatch, nato popravi različico Snapchata (katerokoli) iz tega razpona, npr. med 13.65.1.0 in 13.71.0.51, v načinu Integrated. Izberi Embed Modules in vdelaj Hollowify APK. Nato izberi Preskoči samodejno namestitev med nastavitvijo Hollowify.",
             "status_downloading": "Prenašanje Snapchata {percent}%",
             "status_patching": "Popravljanje...",
             "status_initializing": "Inicializacija...",
@@ -119,7 +119,7 @@
         "pick_language": {
             "current_selection": "Trenutna izbira",
             "browse_languages": "Prebrskaj jezike",
-            "change_anytime_hint": "To lahko kadarkoli spremeniš v nastavitvah Purrfect.",
+            "change_anytime_hint": "To lahko kadarkoli spremeniš v nastavitvah Hollowify.",
             "available_languages": "Razpoložljivi jeziki"
         },
         "root_install": {
@@ -155,7 +155,7 @@
             "no_picker_title": "Izbirnik map ni na voljo",
             "no_picker_message": "Nekatera okolja kloniranih/dvojnih aplikacij blokirajo sistemski izbirnik map. Lahko nadaljuješ z uporabo sistemsko privzete lokacije shranjevanja ali odpreš aplikacijo zunaj načina kloniranja za izbiro mape po meri.",
             "use_default_button": "Uporabi privzeto",
-            "permission_hint": "Purrfect potrebuje dovoljenja za shranjevanje za prenos in shranjevanje medijev iz Snapchata."
+            "permission_hint": "Hollowify potrebuje dovoljenja za shranjevanje za prenos in shranjevanje medijev iz Snapchata."
         }
     },
     "scopes": {
@@ -198,7 +198,7 @@
         "sections": {
             "home": {
                 "version_title": "v{versionName}",
-                "update_title": "Posodobitev Purrfect",
+                "update_title": "Posodobitev Hollowify",
                 "update_content": "Različica {version} je na voljo!",
                 "update_button": "Prenesi",
                 "hero_tagline": "Modul Xposed namenjen izboljšanju tvoje Snapchat izkušnje",
@@ -209,7 +209,7 @@
                 "purr_aura_inactive_label": "PurrAura neaktivna",
                 "open_settings_button": "Odpri nastavitve",
                 "wiki_button": "Wiki",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram",
                 "channel_label_stable": "Stabilno",
                 "channel_label_prerelease": "Predizdaja",
@@ -219,7 +219,7 @@
                 "update_download_completed_toast": "Prenos zaključen",
                 "update_install_failed_toast": "Namestitev posodobitve ni uspela. Preveri dnevnike za več podrobnosti.",
                 "update_download_failed_toast": "Prenos ni uspel: {error}",
-                "debug_build_summary_title": "Uporabljaš debug različico Purrfect",
+                "debug_build_summary_title": "Uporabljaš debug različico Hollowify",
                 "debug_build_summary_content": "Različica {versionName} ({versionCode})",
                 "debug_build_summary_date": "Datum gradnje: {date} ({days} dni nazaj)",
                 "quick_actions_title": "Hitra dejanja",
@@ -243,14 +243,14 @@
                 "announcements_dialog_empty": "Obvestila niso na voljo"
             },
             "home_about": {
-                "about_title": "Purrfect",
+                "about_title": "Hollowify",
                 "about_tagline": "Modul Xposed namenjen izboljšanju tvoje Snapchat izkušnje!",
                 "about_lead_developers_title": "Glavni razvijalci",
                 "about_story_title": "Naša zgodba",
-                "about_story": "Purrfect je bil ustanovljen 2. oktobra 2025 kot odcep (fork) SnapEnhance z vizijo ponuditi uporabnikom kakovostno Snapchat izkušnjo, ki si jo zaslužijo. Ta aplikacija naj bi bila le manjša posodobitev v repozitoriju SnapEnhance, vendar je kmalu postala ločena aplikacija, v katero so sodelavci nenehno dodajali funkcije. Nato se je ekipi pridružil razvijalec <RSR/>, in aplikacija je kmalu postala velik uspeh. Prejeli smo veliko ljubezni in podpore ter dosegli 1K+ prenosov v samo dveh dneh! Zahvaljujemo se vsem uporabnikom in sodelavcem; brez vaše podpore ne bi dosegli tega mesta. Prav tako bi se radi močno zahvalili rhunku, glavnemu razvijalcu SnapEnhance, saj brez njega ta aplikacija sploh ne bi obstajala. Neizmerno smo mu hvaležni. Nazadnje bi se radi zahvalili vsem našim administratorjem, predvsem: CLASSIC GENIUS, Harry, Sujal, Zain & schrodingerspet, ki so bili z nami od samega začetka. Prav tako hvala vsem preizkuševalcem, predvsem Leu & Toxicu, ki sta nenehno testirala in poročala o napakah. Neizmerno smo hvaležni za vaš prispevek.",
-                "about_thanks_title": "Z ljubeznijo, ekipa Purrfect",
+                "about_story": "Hollowify je bil ustanovljen 2. oktobra 2025 kot odcep (fork) SnapEnhance z vizijo ponuditi uporabnikom kakovostno Snapchat izkušnjo, ki si jo zaslužijo. Ta aplikacija naj bi bila le manjša posodobitev v repozitoriju SnapEnhance, vendar je kmalu postala ločena aplikacija, v katero so sodelavci nenehno dodajali funkcije. Nato se je ekipi pridružil razvijalec <RSR/>, in aplikacija je kmalu postala velik uspeh. Prejeli smo veliko ljubezni in podpore ter dosegli 1K+ prenosov v samo dveh dneh! Zahvaljujemo se vsem uporabnikom in sodelavcem; brez vaše podpore ne bi dosegli tega mesta. Prav tako bi se radi močno zahvalili rhunku, glavnemu razvijalcu SnapEnhance, saj brez njega ta aplikacija sploh ne bi obstajala. Neizmerno smo mu hvaležni. Nazadnje bi se radi zahvalili vsem našim administratorjem, predvsem: CLASSIC GENIUS, Harry, Sujal, Zain & schrodingerspet, ki so bili z nami od samega začetka. Prav tako hvala vsem preizkuševalcem, predvsem Leu & Toxicu, ki sta nenehno testirala in poročala o napakah. Neizmerno smo hvaležni za vaš prispevek.",
+                "about_thanks_title": "Z ljubeznijo, ekipa Hollowify",
                 "about_magic_toast": "Tapni 5-krat na tem zaslonu, da vidiš nekaj čarovnije 😉!",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram"
             },
             "home_logs": {
@@ -288,7 +288,7 @@
                 "update_notification_channel_name": "Posodobitve",
                 "update_notification_channel_description": "Prejmi obvestilo, ko so na voljo nove izdaje",
                 "update_notification_title": "Nova posodobitev na voljo",
-                "update_notification_text": "Tapni za odprtje Purrfect in prenos najnovejše različice.",
+                "update_notification_text": "Tapni za odprtje Hollowify in prenos najnovejše različice.",
                 "app_theme_title": "Tema aplikacije",
                 "theme_icon_description": "Odpri izbirnik teme",
                 "theme_mode_system": "Sistemska",
@@ -305,10 +305,10 @@
                 "customize_bottom_bar_title": "Prilagodi spodnjo vrstico",
                 "customize_bottom_bar_subtitle": "Izberi zavihke, ki se prikažejo na domačem zaslonu",
                 "available_tabs_title": "Razpoložljivi zavihki",
-                "reset_setup_title": "Ponastavi Purrfect",
+                "reset_setup_title": "Ponastavi Hollowify",
                 "reset_setup_action": "Ponastavi in ponovno zaženi namestitev",
                 "reset_setup_dialog_title": "Si prepričan?",
-                "reset_setup_dialog_text": "To bo ponastavilo Purrfect in ponovno zagnalo namestitev.",
+                "reset_setup_dialog_text": "To bo ponastavilo Hollowify in ponovno zagnalo namestitev.",
                 "reset_button": "Ponastavi",
                 "done_button": "Končano",
                 "clear_friend_feed": "Počisti vir prijateljev",
@@ -331,8 +331,8 @@
             "tasks": {
                 "no_tasks": "Ni opravil",
                 "merge_button": "Združi",
-                "summary_active": "{active} aktivnih \u00b7 {recent} nedavnih",
-                "summary_idle": "V mirovanju \u00b7 {recent} nedavnih",
+                "summary_active": "{active} aktivnih · {recent} nedavnih",
+                "summary_idle": "V mirovanju · {recent} nedavnih",
                 "running_count": "{count} v teku",
                 "clear_button_description": "Počisti opravila",
                 "failed_to_open_file": "Odpiranje datoteke ni uspelo",
@@ -345,17 +345,17 @@
                 "remove_all_tasks_confirm": "Odstrani vsa opravila?"
             },
             "features": {
-            "disabled": "Onemogočeno",
-            "export_option": "Izvozi",
-            "import_option": "Uvozi",
-            "reset_option": "Ponastavi",
-            "config_export_success_toast": "Konfiguracija uspešno izvožena",
-            "config_import_success_toast": "Konfiguracija uspešno uvožena",
-            "config_import_failure_toast": "Uvoz konfiguracije ni uspel {error}",
-            "config_export_failure_toast": "Izvoz konfiguracije ni uspel {error}",
-            "saved_config_snackbar": "Konfiguracija shranjena",
-            "older_required": "Ta funkcija zahteva Snapchat v{version} ali starejši za pravilno delovanje",
-            "newer_required": "Ta funkcija zahteva Snapchat v{version} ali novejši za pravilno delovanje",
+                "disabled": "Onemogočeno",
+                "export_option": "Izvozi",
+                "import_option": "Uvozi",
+                "reset_option": "Ponastavi",
+                "config_export_success_toast": "Konfiguracija uspešno izvožena",
+                "config_import_success_toast": "Konfiguracija uspešno uvožena",
+                "config_import_failure_toast": "Uvoz konfiguracije ni uspel {error}",
+                "config_export_failure_toast": "Izvoz konfiguracije ni uspel {error}",
+                "saved_config_snackbar": "Konfiguracija shranjena",
+                "older_required": "Ta funkcija zahteva Snapchat v{version} ali starejši za pravilno delovanje",
+                "newer_required": "Ta funkcija zahteva Snapchat v{version} ali novejši za pravilno delovanje",
                 "search_button": "Išči",
                 "search_results_count": "{count} sporočil",
                 "clear_history": "Počisti zgodovino iskanja",
@@ -517,7 +517,7 @@
             },
             "scripting_warning": {
                 "title": "Opozorilo",
-                "content": "Purrfect vključuje orodje za skriptanje, ki omogoča izvajanje uporabniško določene kode na tvoji napravi. Bodi izjemno previden in nameščaj le module iz znanih, zanesljivih virov. Nepooblaščeni ali nepreverjeni moduli lahko predstavljajo varnostno tveganje za tvoj sistem."
+                "content": "Hollowify vključuje orodje za skriptanje, ki omogoča izvajanje uporabniško določene kode na tvoji napravi. Bodi izjemno previden in nameščaj le module iz znanih, zanesljivih virov. Nepooblaščeni ali nepreverjeni moduli lahko predstavljajo varnostno tveganje za tvoj sistem."
             },
             "reset_config": {
                 "title": "Ponastavi konfiguracijo",
@@ -879,7 +879,7 @@
         },
         "change_language": {
             "name": "Spremeni jezik",
-            "description": "Spremeni jezik Purrfect"
+            "description": "Spremeni jezik Hollowify"
         },
         "file_imports": {
             "name": "Uvoz datotek",
@@ -896,9 +896,9 @@
     },
     "features": {
         "notices": {
-            "unstable": "\u26a0 Nestabilno",
-            "ban_risk": "\u26a0 Ta funkcija lahko povzroči blokado računa",
-            "internal_behavior": "\u26a0 To lahko pokvari notranje delovanje Snapchata"
+            "unstable": "⚠ Nestabilno",
+            "ban_risk": "⚠ Ta funkcija lahko povzroči blokado računa",
+            "internal_behavior": "⚠ To lahko pokvari notranje delovanje Snapchata"
         },
         "properties": {
             "downloader": {
@@ -1130,7 +1130,7 @@
                     },
                     "stealth_mode_indicator": {
                         "name": "Indikator nevidnega načina",
-                        "description": "Doda \ud83d\udc7b emoji poleg pogovorov v nevidnem načinu"
+                        "description": "Doda 👻 emoji poleg pogovorov v nevidnem načinu"
                     },
                     "edit_text_override": {
                         "name": "Preglasitev urejanja besedila",
@@ -1147,6 +1147,14 @@
                     "settings_menu": {
                         "name": "Meni nastavitev",
                         "description": "Izbiraj med novo in staro postavitvijo menija nastavitev"
+                    },
+                    "old_style_friend_shortcuts": {
+                        "name": "Old-Style Friend Shortcuts (Static Order)",
+                        "description": "Restores classic compact emoji pill shortcuts on the Friends Feed and locks shortcut order so custom shortcuts never reorder dynamically"
+                    },
+                    "send_to_select_all_shortcut": {
+                        "name": "Send To 'Select All' Shortcut",
+                        "description": "Adds a '⚡ All' shortcut pill to the Send To screen shortcuts bar to fetch and select all friends in one tap"
                     }
                 }
             },
@@ -1967,7 +1975,7 @@
                                     },
                                     "composer_logs": {
                                         "name": "Dnevniki Composer",
-                                        "description": "Preusmeri konzolne dnevnike Composerja v Purrfect"
+                                        "description": "Preusmeri konzolne dnevnike Composerja v Hollowify"
                                     }
                                 }
                             },
@@ -2117,7 +2125,7 @@
                         "properties": {
                             "encrypted_message_indicator": {
                                 "name": "Indikator šifriranega sporočila",
-                                "description": "Doda \ud83d\udd12 emoji poleg šifriranih sporočil"
+                                "description": "Doda 🔒 emoji poleg šifriranih sporočil"
                             },
                             "force_message_encryption": {
                                 "name": "Vsili šifriranje sporočil",
@@ -2149,7 +2157,7 @@
             },
             "scripting": {
                 "name": "Skriptanje",
-                "description": "Zaženi skripte po meri za razširitev Purrfect",
+                "description": "Zaženi skripte po meri za razširitev Hollowify",
                 "properties": {
                     "developer_mode": {
                         "name": "Razvijalski način",
@@ -2214,7 +2222,7 @@
             },
             "auto_reload": {
                 "snapchat_only": "Ponovno naloži samo Snapchat",
-                "all": "Ponovno naloži Snapchat + Purrfect",
+                "all": "Ponovno naloži Snapchat + Hollowify",
                 "null": "Privzeto"
             },
             "walk_radius": {
@@ -2224,20 +2232,20 @@
                 "null": "Uporabi pravo raven baterije"
             },
             "friend_feed_menu_buttons": {
-                "auto_download": "\u2b07\ufe0f Samodejni prenos",
-                "auto_save": "\ud83d\udcac Samodejno shranjevanje sporočil",
-                "unsaveable_messages": "\u2b07\ufe0f Nepasljiva sporočila",
-                "auto_open_snaps": "\ud83d\udcf7 Samodejno odpiranje snapov",
-                "stealth": "\ud83d\udc7b Nevidni način",
-                "auto_reply": "\ud83d\udce8 Samodejni odgovor",
-                "auto_delete_sent_messages": "\ud83d\uddd1\ufe0f Samodejno brisanje poslanih sporočil",
-                "mark_snaps_as_seen": "\ud83d\udc40 Označi snape kot videne",
-                "mark_stories_as_seen_locally": "\ud83d\udc40 Označi zgodbe kot videne lokalno",
-                "conversation_info": "\ud83d\udc64 Info o pogovoru",
-                "e2e_encryption": "\ud83d\udd12 Uporabi E2E šifriranje",
-                "message_logger": "\ud83d\udcdd Beleženje sporočil",
-                "auto_read": "\u2705 Samodejno prebrano",
-                "hide_typing_indicator": "\ud83d\ude48 Skrij indikator tipkanja"
+                "auto_download": "⬇️ Samodejni prenos",
+                "auto_save": "💬 Samodejno shranjevanje sporočil",
+                "unsaveable_messages": "⬇️ Nepasljiva sporočila",
+                "auto_open_snaps": "📷 Samodejno odpiranje snapov",
+                "stealth": "👻 Nevidni način",
+                "auto_reply": "📨 Samodejni odgovor",
+                "auto_delete_sent_messages": "🗑️ Samodejno brisanje poslanih sporočil",
+                "mark_snaps_as_seen": "👀 Označi snape kot videne",
+                "mark_stories_as_seen_locally": "👀 Označi zgodbe kot videne lokalno",
+                "conversation_info": "👤 Info o pogovoru",
+                "e2e_encryption": "🔒 Uporabi E2E šifriranje",
+                "message_logger": "📝 Beleženje sporočil",
+                "auto_read": "✅ Samodejno prebrano",
+                "hide_typing_indicator": "🙈 Skrij indikator tipkanja"
             },
             "schedule_scheduled_for": "Načrtovano za {name} v {time}",
             "schedule_sending_in": "Pošiljanje čez {time}",
@@ -2340,16 +2348,16 @@
             "custom_android_id": {
                 "null": "Uporabi pravi Android ID"
             },
-	            "add_friend_source_spoof": {
-	                "added_by_username": "Preko uporabniškega imena",
-	                "added_by_mention": "Preko omembe",
-	                "added_by_group_chat": "Preko skupinskega klepeta",
-	                "added_by_qr_code": "Preko QR kode",
-	                "added_by_community": "Preko skupnosti",
-	                "added_by_quick_add": "Preko hitrega dodajanja (visoko tveganje za blokado)",
-	                "added_by_spotlight": "Preko Spotlighta",
-	                "null": "Ne lažno prikazuj vira"
-	            },
+            "add_friend_source_spoof": {
+                "added_by_username": "Preko uporabniškega imena",
+                "added_by_mention": "Preko omembe",
+                "added_by_group_chat": "Preko skupinskega klepeta",
+                "added_by_qr_code": "Preko QR kode",
+                "added_by_community": "Preko skupnosti",
+                "added_by_quick_add": "Preko hitrega dodajanja (visoko tveganje za blokado)",
+                "added_by_spotlight": "Preko Spotlighta",
+                "null": "Ne lažno prikazuj vira"
+            },
             "custom_streaks_expiration_format": {
                 "null": "Sistemsko privzeto"
             },
@@ -2455,8 +2463,8 @@
             },
             "spotlight_comments_username_icon": {
                 "user": "Ikona uporabniškega imena",
-                "\ud83d\udc64": "Ikona uporabniškega imena",
-                "[\ud83d\udc64]": "Ikona uporabniškega imena",
+                "👤": "Ikona uporabniškega imena",
+                "[👤]": "Ikona uporabniškega imena",
                 "default": "Ikona uporabniškega imena",
                 "no_icon": "Brez ikone"
             },
@@ -2539,11 +2547,11 @@
                 "phone_calls": "Telefonski klici"
             },
             "message_indicators": {
-                "encryption_indicator": "Doda \ud83d\udd12 ikono poleg sporočil, ki so bila poslana samo tebi",
+                "encryption_indicator": "Doda 🔒 ikono poleg sporočil, ki so bila poslana samo tebi",
                 "platform_indicator": "Doda ikono platforme, iz katere je bil medij poslan (npr. Android, iOS, Splet)",
-                "location_indicator": "Doda \ud83d\udccd ikono snapom, ko so bili poslani z omogočeno lokacijo",
+                "location_indicator": "Doda 📍 ikono snapom, ko so bili poslani z omogočeno lokacijo",
                 "ovf_editor_indicator": "Označuje, če je bil snap poslan z uporabo OVF urejevalnika",
-                "director_mode_indicator": "Doda \u270f\ufe0f ikono snapom, ko so bili poslani z uporabo Director Mode, ki se lahko uporabi za pošiljanje slik iz galerije kot snape"
+                "director_mode_indicator": "Doda ✏️ ikono snapom, ko so bili poslani z uporabo Director Mode, ki se lahko uporabi za pošiljanje slik iz galerije kot snape"
             },
             "auto_mark_as_read": {
                 "conversation_read": "Označi pogovor kot prebran pri pošiljanju sporočila",
@@ -2767,7 +2775,6 @@
         "show_chat_edit_history": "Prikaži zgodovino urejanja klepeta",
         "convert_message": "Pretvori sporočilo"
     },
-
     "chat_wallpaper_downloader": {
         "download_button": "Prenesi ozadje klepeta"
     },
@@ -3108,7 +3115,7 @@
         "queue_cleared": "Čakalna vrsta počiščena in statistika ponastavljena",
         "queue_cleared_title": "Čakalna vrsta počiščena",
         "queue_cleared_reset": "Čakalna vrsta počiščena & ponastavljena",
-        "queue_cleared_feedback": "Počiščeno {count} snapov v čakalni vrsti \u2022 Ponastavljen števec {processed} obdelanih",
+        "queue_cleared_feedback": "Počiščeno {count} snapov v čakalni vrsti • Ponastavljen števec {processed} obdelanih",
         "queue_cleared_feedback_simple": "Ponastavljen števec {processed} obdelanih",
         "unknown_sender": "Neznano",
         "unknown_user": "Neznan uporabnik",
@@ -3579,9 +3586,9 @@
     "toast_init_script_runtime_failed": "Inicializacija izvajalnega okolja skript ni uspela!",
     "toast_database_corrupted": "Podatkovna baza {path} je poškodovana! Ponovni zagon ...",
     "toast_feature_init_failed": "Inicializacija funkcije {feature} ni uspela! Preveri logcat za več podrobnosti.",
-    "toast_updating_purrfect": "Posodabljanje Purrfect. Prosim počakaj...",
-    "toast_update_purrfect_failed": "Posodobitev Purrfect ni uspela. Prosim preveri logcat za več podrobnosti.",
-    "toast_purrfect_updated": "Purrfect posodobljen!",
+    "toast_updating_purrfect": "Posodabljanje Hollowify. Prosim počakaj...",
+    "toast_update_purrfect_failed": "Posodobitev Hollowify ni uspela. Prosim preveri logcat za več podrobnosti.",
+    "toast_purrfect_updated": "Hollowify posodobljen!",
     "toast_export_memories_failed": "Izvoz spominov ni uspel",
     "toast_exported_to_path": "Izvoženo v {path}",
     "toast_open_memories_db_failed": "Odpiranje baze spominov ni uspelo",

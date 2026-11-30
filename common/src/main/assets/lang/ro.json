@@ -7,10 +7,10 @@
             "important_confirm_timeout": "Am înțeles ({seconds}s)",
             "important_confirm": "Am înțeles",
             "important_title": "Important!",
-            "important_message": "Dacă ai folosit SnapEnhance sau orice alt mod în afară de Purrfect, recomandăm dezinstalarea completă și utilizarea Snapchat stock timp de o săptămână. Apoi treci la Purrfect după vinerea viitoare.",
-            "language_subtitle": "Configurează Purrfect să vorbească pe limba ta înainte de orice altceva.",
+            "important_message": "Dacă ai folosit SnapEnhance sau orice alt mod în afară de Hollowify, recomandăm dezinstalarea completă și utilizarea Snapchat stock timp de o săptămână. Apoi treci la Hollowify după vinerea viitoare.",
+            "language_subtitle": "Configurează Hollowify să vorbească pe limba ta înainte de orice altceva.",
             "install_mode_title": "Alege dispozitivul tău",
-            "install_mode_subtitle": "Alege calea care se potrivește cu modul în care vei instala Purrfect.",
+            "install_mode_subtitle": "Alege calea care se potrivește cu modul în care vei instala Hollowify.",
             "permissions_subtitle": "Acordă permisiunile esențiale pentru ca suprapunerile, descărcările și alertele să rămână fiabile.",
             "patch_title": "Auto Patcher",
             "patch_subtitle": "Descărcare, patch-uire și instalare simplificate într-un singur flux.",
@@ -37,12 +37,12 @@
             "notice_title": "Te rugăm să reții!",
             "notice_intro": "Selectează tipul de dispozitiv pe care îl ai: cu root sau fără root. Dacă nu ești sigur, alege Fără root și continuă.",
             "notice_non_root_title": "Dispozitive fără root",
-            "notice_non_root_body": "Selectează Fără root și aplicația se va ocupa de tot. Atinge Instalează Snapchat cu Patch când apare. După instalare, nu deschide Snapchat încă. Continuă configurarea Purrfect; după ce se termină, poți deschide Snapchat și te poți bucura.",
+            "notice_non_root_body": "Selectează Fără root și aplicația se va ocupa de tot. Atinge Instalează Snapchat cu Patch când apare. După instalare, nu deschide Snapchat încă. Continuă configurarea Hollowify; după ce se termină, poți deschide Snapchat și te poți bucura.",
             "notice_root_title": "Dispozitive cu root",
-            "notice_root_body": "Asigură-te că ai instalat LSPosed mai întâi. Recomandăm JingMatrix LSPosed sau LSPosed Irena. După ce selectezi Root, aplicația va instala versiunea recomandată de Snapchat. Nu o deschide încă; continuă configurarea Purrfect. Când configurarea se termină, activează Purrfect în LSPosed și repornește telefonul. Apoi începe să folosești Snapchat. Recomandăm insistent detașarea Snapchat de la Play Store cu modulul Zygisk Detach pentru a preveni actualizările automate.",
+            "notice_root_body": "Asigură-te că ai instalat LSPosed mai întâi. Recomandăm JingMatrix LSPosed sau LSPosed Irena. După ce selectezi Root, aplicația va instala versiunea recomandată de Snapchat. Nu o deschide încă; continuă configurarea Hollowify. Când configurarea se termină, activează Hollowify în LSPosed și repornește telefonul. Apoi începe să folosești Snapchat. Recomandăm insistent detașarea Snapchat de la Play Store cu modulul Zygisk Detach pentru a preveni actualizările automate.",
             "notice_issues_hint": "Dacă întâmpini probleme de instalare, soluția va apărea aici. Te rugăm să o citești cu atenție.",
             "notice_note_prefix": "Notă: ",
-            "notice_note_body": "Conturile noi sunt blocate ușor! Se recomandă utilizarea unui cont mai vechi cu Purrfect.",
+            "notice_note_body": "Conturile noi sunt blocate ușor! Se recomandă utilizarea unui cont mai vechi cu Hollowify.",
             "step_title": "Alege dispozitivul tău",
             "step_subtitle": "Dacă nu știi, selectează Dispozitiv fără root și continuă.",
             "root_option_title": "Dispozitiv cu root",
@@ -53,7 +53,7 @@
         },
         "mappings": {
             "dialog": "Se generează mapările...",
-            "generate_failure_no_snapchat": "Purrfect nu a putut detecta Snapchat, te rugăm să încerci să reinstalezi Snapchat.",
+            "generate_failure_no_snapchat": "Hollowify nu a putut detecta Snapchat, te rugăm să încerci să reinstalezi Snapchat.",
             "generate_failure": "A apărut o eroare la generarea mapărilor, te rugăm să încerci din nou.",
             "confirm_understand_timeout": "Am înțeles ({seconds}s)",
             "confirm_understand": "Am înțeles",
@@ -63,7 +63,7 @@
             "notice_step_2": "2. Dacă tot nu merge, atinge butonul de autentificare în mod repetat. Asta de obicei acoperă următoarea parte.",
             "notice_step_3": "3. Dacă tot nu merge, șterge datele Snapchat, dezactivează orice VPN și autentifică-te din nou.",
             "notice_rooted_title": "Pentru utilizatorii cu root:",
-            "notice_rooted_body": "Redeschide Snapchat și autentifică-te. Dacă tot nu merge, dezactivează Purrfect în LSPosed, autentifică-te, apoi reactivează Purrfect.",
+            "notice_rooted_body": "Redeschide Snapchat și autentifică-te. Dacă tot nu merge, dezactivează Hollowify în LSPosed, autentifică-te, apoi reactivează Hollowify.",
             "warnings_info": "{count} avertismente au apărut la generarea mapărilor:\n\n{warnings}",
             "progress_hint": "Durează doar un moment. Ține aplicația deschisă în timp ce se întâmplă magia!"
         },
@@ -91,7 +91,7 @@
             "issues_conflict_fix": "Soluție: Descarcă Snapchat din Play Store și dezinstalează-l fără a păstra datele. Rulează Auto Patcher din nou. Dacă tot nu funcționează, rulează:",
             "issues_adb_command": "adb uninstall com.snapchat.android",
             "issues_invalid_issue": "Problemă: Aplicația nu este instalată deoarece pachetul pare a fi invalid.",
-            "issues_invalid_fix": "Soluție: Descarcă și instalează JingMatrix LSPatch, apoi aplică patch-ul pe o versiune Snapchat (oricare) din acest interval, adică între 13.65.1.0 și 13.71.0.51, în modul Integrat. Selectează Embed Modules și încorporează APK-ul Purrfect. Apoi alege 'Sari peste configurarea automată' în timpul configurării Purrfect pentru a sări peste Auto Patcher.",
+            "issues_invalid_fix": "Soluție: Descarcă și instalează JingMatrix LSPatch, apoi aplică patch-ul pe o versiune Snapchat (oricare) din acest interval, adică între 13.65.1.0 și 13.71.0.51, în modul Integrat. Selectează Embed Modules și încorporează APK-ul Hollowify. Apoi alege 'Sari peste configurarea automată' în timpul configurării Hollowify pentru a sări peste Auto Patcher.",
             "status_downloading": "Se descarcă Snapchat {percent}%",
             "status_patching": "Se aplică patch-ul...",
             "status_initializing": "Se inițializează...",
@@ -119,7 +119,7 @@
         "pick_language": {
             "current_selection": "Selecția curentă",
             "browse_languages": "Răsfoiește limbile",
-            "change_anytime_hint": "Poți schimba asta oricând din setările Purrfect.",
+            "change_anytime_hint": "Poți schimba asta oricând din setările Hollowify.",
             "available_languages": "Limbi disponibile"
         },
         "root_install": {
@@ -155,7 +155,7 @@
             "no_picker_title": "Selector de foldere indisponibil",
             "no_picker_message": "Unele medii clonate/dual-app blochează selectorul de foldere de sistem. Poți continua folosind locația de salvare implicită a sistemului sau poți deschide aplicația în afara modului clonare pentru a selecta un folder personalizat.",
             "use_default_button": "Folosește implicit",
-            "permission_hint": "Purrfect necesită permisiuni de Stocare pentru a descărca și salva media din Snapchat."
+            "permission_hint": "Hollowify necesită permisiuni de Stocare pentru a descărca și salva media din Snapchat."
         }
     },
     "scopes": {
@@ -198,7 +198,7 @@
         "sections": {
             "home": {
                 "version_title": "v{versionName}",
-                "update_title": "Actualizare Purrfect",
+                "update_title": "Actualizare Hollowify",
                 "update_content": "Versiunea {version} este disponibilă!",
                 "update_button": "Descarcă",
                 "hero_tagline": "Un modul Xposed menit să îmbunătățească experiența ta Snapchat",
@@ -209,7 +209,7 @@
                 "purr_aura_inactive_label": "PurrAura Inactiv",
                 "open_settings_button": "Deschide setări",
                 "wiki_button": "Wiki",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram",
                 "channel_label_stable": "Stabil",
                 "channel_label_prerelease": "Pre-lansare",
@@ -219,7 +219,7 @@
                 "update_download_completed_toast": "Descărcare finalizată",
                 "update_install_failed_toast": "Nu s-a putut instala actualizarea. Verifică jurnalele pentru mai multe detalii.",
                 "update_download_failed_toast": "Descărcare eșuată: {error}",
-                "debug_build_summary_title": "Rulezi un build de depanare (debug) al Purrfect",
+                "debug_build_summary_title": "Rulezi un build de depanare (debug) al Hollowify",
                 "debug_build_summary_content": "Versiune {versionName} ({versionCode})",
                 "debug_build_summary_date": "Data build: {date} (acum {days} zile)",
                 "quick_actions_title": "Acțiuni rapide",
@@ -243,14 +243,14 @@
                 "announcements_dialog_empty": "Anunțurile nu sunt disponibile"
             },
             "home_about": {
-                "about_title": "Purrfect",
+                "about_title": "Hollowify",
                 "about_tagline": "Un modul Xposed menit să îmbunătățească experiența ta Snapchat!",
                 "about_lead_developers_title": "Dezvoltatori principali",
                 "about_story_title": "Povestea noastră",
-                "about_story": "Purrfect a fost fondat pe 2 octombrie 2025, ca un fork al SnapEnhance cu viziunea de a oferi utilizatorilor experiența de calitate Snapchat pe care o merită. Această aplicație trebuia să fie doar o actualizare minoră în depozitul SnapEnhance, dar a devenit curând o aplicație separată în care contribuitorii au continuat să adauge funcții. Apoi dezvoltatorul <RSR/> s-a alăturat echipei, iar această aplicație a devenit curând un succes uriaș. Am primit multă dragoste și sprijin și am câștigat peste 1000 de descărcări în doar două zile! Mulțumim tuturor utilizatorilor și contribuitorilor; fără sprijinul vostru, nu am fi ajuns aici. De asemenea, dorim să transmitem mulțumirile noastre uriașe lui rhunk, dezvoltatorul principal al SnapEnhance, deoarece fără el, această aplicație nici nu ar exista. Îi suntem extrem de recunoscători. În cele din urmă, dorim să mulțumim tuturor administratorilor noștri, în special: CLASSIC GENIUS, Harry, Sujal, Zain și schrodingerspet, care au fost alături de noi încă de la început. De asemenea, dorim să mulțumim tuturor testerilor, în special lui Leo și Toxic, care au testat și raportat bug-uri continuu. Suntem extrem de recunoscători pentru contribuția voastră.",
-                "about_thanks_title": "Cu drag, Echipa Purrfect",
+                "about_story": "Hollowify a fost fondat pe 2 octombrie 2025, ca un fork al SnapEnhance cu viziunea de a oferi utilizatorilor experiența de calitate Snapchat pe care o merită. Această aplicație trebuia să fie doar o actualizare minoră în depozitul SnapEnhance, dar a devenit curând o aplicație separată în care contribuitorii au continuat să adauge funcții. Apoi dezvoltatorul <RSR/> s-a alăturat echipei, iar această aplicație a devenit curând un succes uriaș. Am primit multă dragoste și sprijin și am câștigat peste 1000 de descărcări în doar două zile! Mulțumim tuturor utilizatorilor și contribuitorilor; fără sprijinul vostru, nu am fi ajuns aici. De asemenea, dorim să transmitem mulțumirile noastre uriașe lui rhunk, dezvoltatorul principal al SnapEnhance, deoarece fără el, această aplicație nici nu ar exista. Îi suntem extrem de recunoscători. În cele din urmă, dorim să mulțumim tuturor administratorilor noștri, în special: CLASSIC GENIUS, Harry, Sujal, Zain și schrodingerspet, care au fost alături de noi încă de la început. De asemenea, dorim să mulțumim tuturor testerilor, în special lui Leo și Toxic, care au testat și raportat bug-uri continuu. Suntem extrem de recunoscători pentru contribuția voastră.",
+                "about_thanks_title": "Cu drag, Echipa Hollowify",
                 "about_magic_toast": "Atinge de 5 ori pe acest ecran pentru a vedea magie 😉!",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram"
             },
             "home_logs": {
@@ -288,7 +288,7 @@
                 "update_notification_channel_name": "Actualizări",
                 "update_notification_channel_description": "Primește notificări când sunt disponibile versiuni noi",
                 "update_notification_title": "Actualizare nouă disponibilă",
-                "update_notification_text": "Atinge pentru a deschide Purrfect și a descărca ultimul build.",
+                "update_notification_text": "Atinge pentru a deschide Hollowify și a descărca ultimul build.",
                 "app_theme_title": "Temă Aplicație",
                 "theme_icon_description": "Deschide selector temă",
                 "theme_mode_system": "Sistem",
@@ -305,10 +305,10 @@
                 "customize_bottom_bar_title": "Personalizează bara de jos",
                 "customize_bottom_bar_subtitle": "Alege ce file să apară pe ecranul principal",
                 "available_tabs_title": "File disponibile",
-                "reset_setup_title": "Resetează Purrfect",
+                "reset_setup_title": "Resetează Hollowify",
                 "reset_setup_action": "Resetează și repornește configurarea",
                 "reset_setup_dialog_title": "Ești sigur?",
-                "reset_setup_dialog_text": "Acest lucru va reseta Purrfect și va reporni configurarea.",
+                "reset_setup_dialog_text": "Acest lucru va reseta Hollowify și va reporni configurarea.",
                 "reset_button": "Resetare",
                 "done_button": "Gata",
                 "clear_friend_feed": "Șterge flux prieteni",
@@ -331,8 +331,8 @@
             "tasks": {
                 "no_tasks": "Nicio sarcină",
                 "merge_button": "Îmbină",
-                "summary_active": "{active} active \u00b7 {recent} recente",
-                "summary_idle": "Inactiv \u00b7 {recent} recente",
+                "summary_active": "{active} active · {recent} recente",
+                "summary_idle": "Inactiv · {recent} recente",
                 "running_count": "{count} rulează",
                 "clear_button_description": "Șterge sarcini",
                 "failed_to_open_file": "Nu s-a putut deschide fișierul",
@@ -345,17 +345,17 @@
                 "remove_all_tasks_confirm": "Elimină toate sarcinile?"
             },
             "features": {
-            "disabled": "Dezactivat",
-            "export_option": "Exportă",
-            "import_option": "Importă",
-            "reset_option": "Resetează",
-            "config_export_success_toast": "Configurație exportată cu succes",
-            "config_import_success_toast": "Configurație importată cu succes",
-            "config_import_failure_toast": "Nu s-a putut importa configurația {error}",
-            "config_export_failure_toast": "Nu s-a putut exporta configurația {error}",
-            "saved_config_snackbar": "Configurație salvată",
-            "older_required": "Această funcție necesită Snapchat v{version} sau mai vechi pentru a funcționa corect",
-            "newer_required": "Această funcție necesită Snapchat v{version} sau mai nou pentru a funcționa corect",
+                "disabled": "Dezactivat",
+                "export_option": "Exportă",
+                "import_option": "Importă",
+                "reset_option": "Resetează",
+                "config_export_success_toast": "Configurație exportată cu succes",
+                "config_import_success_toast": "Configurație importată cu succes",
+                "config_import_failure_toast": "Nu s-a putut importa configurația {error}",
+                "config_export_failure_toast": "Nu s-a putut exporta configurația {error}",
+                "saved_config_snackbar": "Configurație salvată",
+                "older_required": "Această funcție necesită Snapchat v{version} sau mai vechi pentru a funcționa corect",
+                "newer_required": "Această funcție necesită Snapchat v{version} sau mai nou pentru a funcționa corect",
                 "search_button": "Caută",
                 "search_results_count": "{count} mesaje",
                 "clear_history": "Șterge istoric căutare",
@@ -517,7 +517,7 @@
             },
             "scripting_warning": {
                 "title": "Avertisment",
-                "content": "Purrfect include un instrument de scripting, permițând execuția codului definit de utilizator pe dispozitivul tău. Folosește prudență extremă și instalează module doar din surse cunoscute și de încredere. Modulele neautorizate sau neverificate pot prezenta riscuri de securitate pentru sistemul tău."
+                "content": "Hollowify include un instrument de scripting, permițând execuția codului definit de utilizator pe dispozitivul tău. Folosește prudență extremă și instalează module doar din surse cunoscute și de încredere. Modulele neautorizate sau neverificate pot prezenta riscuri de securitate pentru sistemul tău."
             },
             "reset_config": {
                 "title": "Resetare configurare",
@@ -879,7 +879,7 @@
         },
         "change_language": {
             "name": "Schimbă limba",
-            "description": "Schimbă limba Purrfect"
+            "description": "Schimbă limba Hollowify"
         },
         "file_imports": {
             "name": "Importuri fișiere",
@@ -896,9 +896,9 @@
     },
     "features": {
         "notices": {
-            "unstable": "\u26a0 Instabil",
-            "ban_risk": "\u26a0 Această funcție poate cauza ban-uri",
-            "internal_behavior": "\u26a0 Acest lucru poate strica comportamentul intern Snapchat"
+            "unstable": "⚠ Instabil",
+            "ban_risk": "⚠ Această funcție poate cauza ban-uri",
+            "internal_behavior": "⚠ Acest lucru poate strica comportamentul intern Snapchat"
         },
         "properties": {
             "downloader": {
@@ -1130,7 +1130,7 @@
                     },
                     "stealth_mode_indicator": {
                         "name": "Indicator mod invizibil",
-                        "description": "Adaugă un emoji \ud83d\udc7b lângă conversațiile în mod invizibil"
+                        "description": "Adaugă un emoji 👻 lângă conversațiile în mod invizibil"
                     },
                     "edit_text_override": {
                         "name": "Suprascriere editare text",
@@ -1147,6 +1147,14 @@
                     "settings_menu": {
                         "name": "Meniu setări",
                         "description": "Alege între aspectul nou și cel vechi al meniului de setări"
+                    },
+                    "old_style_friend_shortcuts": {
+                        "name": "Old-Style Friend Shortcuts (Static Order)",
+                        "description": "Restores classic compact emoji pill shortcuts on the Friends Feed and locks shortcut order so custom shortcuts never reorder dynamically"
+                    },
+                    "send_to_select_all_shortcut": {
+                        "name": "Send To 'Select All' Shortcut",
+                        "description": "Adds a '⚡ All' shortcut pill to the Send To screen shortcuts bar to fetch and select all friends in one tap"
                     }
                 }
             },
@@ -1967,7 +1975,7 @@
                                     },
                                     "composer_logs": {
                                         "name": "Jurnale Composer",
-                                        "description": "Redirecționează jurnalele consolei Composer către Purrfect"
+                                        "description": "Redirecționează jurnalele consolei Composer către Hollowify"
                                     }
                                 }
                             },
@@ -2117,7 +2125,7 @@
                         "properties": {
                             "encrypted_message_indicator": {
                                 "name": "Indicator mesaj criptat",
-                                "description": "Adaugă un emoji \ud83d\udd12 lângă mesajele criptate"
+                                "description": "Adaugă un emoji 🔒 lângă mesajele criptate"
                             },
                             "force_message_encryption": {
                                 "name": "Forțează criptarea mesajelor",
@@ -2149,7 +2157,7 @@
             },
             "scripting": {
                 "name": "Scripting",
-                "description": "Rulează scripturi personalizate pentru a extinde Purrfect",
+                "description": "Rulează scripturi personalizate pentru a extinde Hollowify",
                 "properties": {
                     "developer_mode": {
                         "name": "Mod dezvoltator",
@@ -2214,7 +2222,7 @@
             },
             "auto_reload": {
                 "snapchat_only": "Reîncarcă doar Snapchat",
-                "all": "Reîncarcă Snapchat + Purrfect",
+                "all": "Reîncarcă Snapchat + Hollowify",
                 "null": "Implicit"
             },
             "walk_radius": {
@@ -2224,20 +2232,20 @@
                 "null": "Folosește nivel baterie real"
             },
             "friend_feed_menu_buttons": {
-                "auto_download": "\u2b07\ufe0f Descărcare Automată",
-                "auto_save": "\ud83d\udcac Salvare Automată Mesaje",
-                "unsaveable_messages": "\u2b07\ufe0f Mesaje nesalvabile",
-                "auto_open_snaps": "\ud83d\udcf7 Deschidere Automată Snap-uri",
-                "stealth": "\ud83d\udc7b Mod Invizibil",
-                "auto_reply": "\ud83d\udce8 Răspuns Automat",
-                "auto_delete_sent_messages": "\ud83d\uddd1\ufe0f Ștergere Automată Mesaje Trimise",
-                "mark_snaps_as_seen": "\ud83d\udc40 Marchează Snap-urile ca văzute",
-                "mark_stories_as_seen_locally": "\ud83d\udc40 Marchează Poveștile ca văzute local",
-                "conversation_info": "\ud83d\udc64 Info Conversație",
-                "e2e_encryption": "\ud83d\udd12 Folosește Criptare E2E",
-                "message_logger": "\ud83d\udcdd Jurnal Mesaje",
-                "auto_read": "\u2705 Citire Automată",
-                "hide_typing_indicator": "\ud83d\ude48 Ascunde indicator scriere"
+                "auto_download": "⬇️ Descărcare Automată",
+                "auto_save": "💬 Salvare Automată Mesaje",
+                "unsaveable_messages": "⬇️ Mesaje nesalvabile",
+                "auto_open_snaps": "📷 Deschidere Automată Snap-uri",
+                "stealth": "👻 Mod Invizibil",
+                "auto_reply": "📨 Răspuns Automat",
+                "auto_delete_sent_messages": "🗑️ Ștergere Automată Mesaje Trimise",
+                "mark_snaps_as_seen": "👀 Marchează Snap-urile ca văzute",
+                "mark_stories_as_seen_locally": "👀 Marchează Poveștile ca văzute local",
+                "conversation_info": "👤 Info Conversație",
+                "e2e_encryption": "🔒 Folosește Criptare E2E",
+                "message_logger": "📝 Jurnal Mesaje",
+                "auto_read": "✅ Citire Automată",
+                "hide_typing_indicator": "🙈 Ascunde indicator scriere"
             },
             "schedule_scheduled_for": "Programat pentru {name} în {time}",
             "schedule_sending_in": "Se trimite în {time}",
@@ -2340,16 +2348,16 @@
             "custom_android_id": {
                 "null": "Folosește Android ID real"
             },
-	            "add_friend_source_spoof": {
-	                "added_by_username": "Prin Nume Utilizator",
-	                "added_by_mention": "Prin Mențiune",
-	                "added_by_group_chat": "Prin Chat Grup",
-	                "added_by_qr_code": "Prin Cod QR",
-	                "added_by_community": "Prin Comunitate",
-	                "added_by_quick_add": "Prin Adăugare Rapidă (risc mare de ban)",
-	                "added_by_spotlight": "Prin Spotlight",
-	                "null": "Nu falsifica sursa"
-	            },
+            "add_friend_source_spoof": {
+                "added_by_username": "Prin Nume Utilizator",
+                "added_by_mention": "Prin Mențiune",
+                "added_by_group_chat": "Prin Chat Grup",
+                "added_by_qr_code": "Prin Cod QR",
+                "added_by_community": "Prin Comunitate",
+                "added_by_quick_add": "Prin Adăugare Rapidă (risc mare de ban)",
+                "added_by_spotlight": "Prin Spotlight",
+                "null": "Nu falsifica sursa"
+            },
             "custom_streaks_expiration_format": {
                 "null": "Implicit Sistem"
             },
@@ -2456,8 +2464,8 @@
             },
             "spotlight_comments_username_icon": {
                 "user": "Iconiță Nume Utilizator",
-                "\ud83d\udc64": "Iconiță Nume Utilizator",
-                "[\ud83d\udc64]": "Iconiță Nume Utilizator",
+                "👤": "Iconiță Nume Utilizator",
+                "[👤]": "Iconiță Nume Utilizator",
                 "default": "Iconiță Nume Utilizator",
                 "no_icon": "Fără iconiță"
             },
@@ -2540,11 +2548,11 @@
                 "phone_calls": "Apeluri Telefonice"
             },
             "message_indicators": {
-                "encryption_indicator": "Adaugă o iconiță \ud83d\udd12 lângă mesajele care au fost trimise doar către tine",
+                "encryption_indicator": "Adaugă o iconiță 🔒 lângă mesajele care au fost trimise doar către tine",
                 "platform_indicator": "Adaugă iconița platformei de pe care a fost trimis un fișier media (ex. Android, iOS, Web)",
-                "location_indicator": "Adaugă o iconiță \ud83d\udccd la snap-uri când au fost trimise cu locația activată",
+                "location_indicator": "Adaugă o iconiță 📍 la snap-uri când au fost trimise cu locația activată",
                 "ovf_editor_indicator": "Indică dacă un snap a fost trimis folosind Editorul OVF",
-                "director_mode_indicator": "Adaugă o iconiță \u270f\ufe0f la snap-uri când au fost trimise folosind Modul Director, care poate fi folosit pentru a trimite imagini din galerie ca snap-uri"
+                "director_mode_indicator": "Adaugă o iconiță ✏️ la snap-uri când au fost trimise folosind Modul Director, care poate fi folosit pentru a trimite imagini din galerie ca snap-uri"
             },
             "auto_mark_as_read": {
                 "conversation_read": "Marchează conversația ca citită la trimiterea unui mesaj",
@@ -2768,7 +2776,6 @@
         "show_chat_edit_history": "Arată Istoric Editare Chat",
         "convert_message": "Convertește Mesaj"
     },
-
     "chat_wallpaper_downloader": {
         "download_button": "Descarcă Fundal Chat"
     },
@@ -3109,7 +3116,7 @@
         "queue_cleared": "Coadă ștearsă și statistici resetate",
         "queue_cleared_title": "Coadă ștearsă",
         "queue_cleared_reset": "Coadă Ștearsă & Resetare",
-        "queue_cleared_feedback": "S-au șters {count} snap-uri din coadă \u2022 S-a resetat contorul procesat {processed}",
+        "queue_cleared_feedback": "S-au șters {count} snap-uri din coadă • S-a resetat contorul procesat {processed}",
         "queue_cleared_feedback_simple": "S-a resetat contorul procesat {processed}",
         "unknown_sender": "Necunoscut",
         "unknown_user": "Utilizator Necunoscut",
@@ -3580,9 +3587,9 @@
     "toast_init_script_runtime_failed": "Nu s-a putut inițializa mediul de execuție script!",
     "toast_database_corrupted": "Baza de date {path} este coruptă! Se repornește ...",
     "toast_feature_init_failed": "Nu s-a putut inițializa funcția {feature}! Verifică logcat pentru mai multe detalii.",
-    "toast_updating_purrfect": "Se actualizează Purrfect. Te rugăm să aștepți...",
-    "toast_update_purrfect_failed": "Nu s-a putut actualiza Purrfect. Te rugăm să verifici logcat pentru mai multe detalii.",
-    "toast_purrfect_updated": "Purrfect actualizat!",
+    "toast_updating_purrfect": "Se actualizează Hollowify. Te rugăm să aștepți...",
+    "toast_update_purrfect_failed": "Nu s-a putut actualiza Hollowify. Te rugăm să verifici logcat pentru mai multe detalii.",
+    "toast_purrfect_updated": "Hollowify actualizat!",
     "toast_export_memories_failed": "Nu s-au putut exporta amintirile",
     "toast_exported_to_path": "Exportat în {path}",
     "toast_open_memories_db_failed": "Nu s-a putut deschide baza de date amintiri",

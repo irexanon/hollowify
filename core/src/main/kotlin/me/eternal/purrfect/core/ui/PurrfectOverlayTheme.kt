@@ -32,13 +32,57 @@ val LocalModContext = compositionLocalOf<ModContext?> { null }
 @Composable
 fun resolveActiveSkin(modContext: ModContext?): PurrfectColorSet {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val isDark = remember { context.isDarkTheme() }
+    val isDark = remember { runCatching { context.isDarkTheme() }.getOrDefault(true) }
 
-    return remember {
+    return remember(isDark) {
         if (isDark) {
-            PurrfectSkins.nox
+            PurrfectColorSet(
+                id = "HOLLOWIFY_DARK",
+                isDark = true,
+                backgroundGradient = SolidColor(Color(0xFF121212)),
+                panelGradient = SolidColor(Color(0xFF1A1A1A)),
+                cardOverlay = SolidColor(Color(0xFF1A1A1A).copy(alpha = 0.96f)),
+                cardOverlayColor = Color(0xFF1A1A1A).copy(alpha = 0.96f),
+                glassSurface = Color(0xFF222222),
+                glassBorder = Color(0xFF3A3A3A),
+                glassSpecular = Color.White.copy(alpha = 0.08f),
+                blurTint = Color(0xFF1A1A1A),
+                refractiveColor = Color(0xFF141414),
+                vibrancyFactor = 1.0f,
+                refractionIntensity = 0.0f,
+                laserBorder = Color(0xFF3A3A3A),
+                specularAlpha = 0.0f,
+                glowPrimary = Color(0xFFFFFFFF),
+                glowSecondary = Color(0xFFC6C6C6),
+                textPrimary = Color(0xFFE2E2E2),
+                textSecondary = Color(0xFFABABAB),
+                primaryButtonText = Color(0xFF1A1A1A),
+                iconTint = Color(0xFFE2E2E2)
+            )
         } else {
-            PurrfectSkins.lux
+            PurrfectColorSet(
+                id = "HOLLOWIFY_LIGHT",
+                isDark = false,
+                backgroundGradient = SolidColor(Color(0xFFF9F9F9)),
+                panelGradient = SolidColor(Color(0xFFF3F3F3)),
+                cardOverlay = SolidColor(Color(0xFFF9F9F9).copy(alpha = 0.97f)),
+                cardOverlayColor = Color(0xFFF9F9F9).copy(alpha = 0.97f),
+                glassSurface = Color(0xFFEEEEEE),
+                glassBorder = Color(0xFFDADADA),
+                glassSpecular = Color.Black.copy(alpha = 0.05f),
+                blurTint = Color(0xFFF3F3F3),
+                refractiveColor = Color(0xFFF3F3F3),
+                vibrancyFactor = 1.0f,
+                refractionIntensity = 0.0f,
+                laserBorder = Color(0xFFDADADA),
+                specularAlpha = 0.0f,
+                glowPrimary = Color(0xFF1B1B1B),
+                glowSecondary = Color(0xFF474747),
+                textPrimary = Color(0xFF1B1B1B),
+                textSecondary = Color(0xFF5E5E5E),
+                primaryButtonText = Color(0xFFFFFFFF),
+                iconTint = Color(0xFF1B1B1B)
+            )
         }
     }
 }
@@ -134,13 +178,7 @@ fun PurrfectGlassCard(
             .border(
                 BorderStroke(
                     1.dp,
-                    if (isAether) SolidColor(skin.laserBorder.copy(alpha = 0.45f))
-                    else Brush.linearGradient(
-                        listOf(
-                            skin.glowPrimary.copy(alpha = 0.55f),
-                            skin.glowSecondary.copy(alpha = 0.35f),
-                        )
-                    )
+                    SolidColor(skin.glassBorder.copy(alpha = 0.7f))
                 ),
                 shape
             ),

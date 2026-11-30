@@ -5,7 +5,8 @@ import "./modules/operaDownloadButton";
 import "./modules/firstCreatedUsername";
 import "./modules/bypassCameraRollSelectionLimit";
 import "./modules/selfDestructSnapDelay";
-
+import "./modules/oldStyleFriendShortcuts";
+import "./modules/sendToSelectAllShortcut";
 
 try {
     const config = getConfig();

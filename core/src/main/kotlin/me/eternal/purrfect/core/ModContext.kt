@@ -162,8 +162,7 @@ class ModContext(
             NativeConfig(
                 disableBitmoji = config.experimental.nativeHooks.disableBitmoji.get(),
                 disableMetrics = config.global.disableMetrics.get(),
-                valdiHooks = config.experimental.nativeHooks.valdiHooks.globalState == true &&
-                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q,
+                valdiHooks = config.experimental.nativeHooks.valdiHooks.globalState == true && Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q,
                 customEmojiFontPath = getCustomEmojiFontPath(this),
                 debugFontRedirect = config.experimental.nativeHooks.debugFontRedirect.get()
                 )

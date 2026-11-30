@@ -7,10 +7,10 @@
             "important_confirm_timeout": "Értem ({seconds}mp)",
             "important_confirm": "Értem",
             "important_title": "Fontos!",
-            "important_message": "Ha használtad a SnapEnhance-t vagy bármilyen más modot a Purrfect mellett, javasoljuk, hogy távolíts el mindent, és maradj a gyári Snapchat-en egy hétig. Ezután válts a Purrfect-re jövő pénteken.",
-            "language_subtitle": "Állítsd be a Purrfect nyelvét minden más előtt.",
+            "important_message": "Ha használtad a SnapEnhance-t vagy bármilyen más modot a Hollowify mellett, javasoljuk, hogy távolíts el mindent, és maradj a gyári Snapchat-en egy hétig. Ezután válts a Hollowify-re jövő pénteken.",
+            "language_subtitle": "Állítsd be a Hollowify nyelvét minden más előtt.",
             "install_mode_title": "Válaszd ki az eszközöd",
-            "install_mode_subtitle": "Válaszd ki azt az útvonalat, amely megfelel a Purrfect telepítési módjának.",
+            "install_mode_subtitle": "Válaszd ki azt az útvonalat, amely megfelel a Hollowify telepítési módjának.",
             "permissions_subtitle": "Engedélyezd a szükségeseket, hogy az átfedések, letöltések és értesítések megbízhatóak maradjanak.",
             "patch_title": "Auto Patcher",
             "patch_subtitle": "Egyszerűsített letöltés, patchelés és telepítés egyetlen folyamatban.",
@@ -37,12 +37,12 @@
             "notice_title": "Kérlek vedd figyelembe!",
             "notice_intro": "Válaszd ki az eszközöd típusát: rootolt vagy nem rootolt. Ha bizonytalan vagy, válaszd a Nem rootolt lehetőséget és folytasd.",
             "notice_non_root_title": "Nem rootolt eszközök",
-            "notice_non_root_body": "Válaszd a Nem rootolt lehetőséget, és az alkalmazás mindent elintéz. Koppints a Patchelt Snapchat telepítése gombra, amikor megjelenik. A telepítés után még ne nyisd meg a Snapchatet. Folytasd a Purrfect beállítását; amint befejeződött, megnyithatod a Snapchatet és élvezheted.",
+            "notice_non_root_body": "Válaszd a Nem rootolt lehetőséget, és az alkalmazás mindent elintéz. Koppints a Patchelt Snapchat telepítése gombra, amikor megjelenik. A telepítés után még ne nyisd meg a Snapchatet. Folytasd a Hollowify beállítását; amint befejeződött, megnyithatod a Snapchatet és élvezheted.",
             "notice_root_title": "Rootolt eszközök",
-            "notice_root_body": "Győződj meg róla, hogy először flashelted az LSPosed-et. A JingMatrix LSPosed vagy az LSPosed Irena ajánlott. Miután kiválasztottad a Root lehetőséget, az alkalmazás telepíti az ajánlott Snapchat verziót. Még ne nyisd meg; folytasd a Purrfect beállítását. Amikor a beállítás befejeződött, engedélyezd a Purrfect-et az LSPosed-ben, és indítsd újra a telefont. Ezután kezdheted használni a Snapchatet. Erősen ajánljuk a Snapchat leválasztását a Play Áruházról a Zygisk Detach modullal az automatikus frissítések elkerülése érdekében.",
+            "notice_root_body": "Győződj meg róla, hogy először flashelted az LSPosed-et. A JingMatrix LSPosed vagy az LSPosed Irena ajánlott. Miután kiválasztottad a Root lehetőséget, az alkalmazás telepíti az ajánlott Snapchat verziót. Még ne nyisd meg; folytasd a Hollowify beállítását. Amikor a beállítás befejeződött, engedélyezd a Hollowify-et az LSPosed-ben, és indítsd újra a telefont. Ezután kezdheted használni a Snapchatet. Erősen ajánljuk a Snapchat leválasztását a Play Áruházról a Zygisk Detach modullal az automatikus frissítések elkerülése érdekében.",
             "notice_issues_hint": "Ha bármilyen telepítési problémába ütközöl, a megoldás itt fog megjelenni. Kérlek, olvasd el figyelmesen.",
             "notice_note_prefix": "Megjegyzés: ",
-            "notice_note_body": "Az új fiókokat könnyen zárolják! Ajánlott régebbi fiókot használni a Purrfect-hez.",
+            "notice_note_body": "Az új fiókokat könnyen zárolják! Ajánlott régebbi fiókot használni a Hollowify-hez.",
             "step_title": "Válaszd ki az eszközöd",
             "step_subtitle": "Ha nem tudod, válaszd a Nem rootolt eszközt és folytasd.",
             "root_option_title": "Rootolt eszköz",
@@ -53,7 +53,7 @@
         },
         "mappings": {
             "dialog": "Mappingek generálása...",
-            "generate_failure_no_snapchat": "A Purrfect nem észlelte a Snapchatet, kérlek próbáld meg újratelepíteni a Snapchatet.",
+            "generate_failure_no_snapchat": "A Hollowify nem észlelte a Snapchatet, kérlek próbáld meg újratelepíteni a Snapchatet.",
             "generate_failure": "Hiba történt a mappingek generálása közben, kérlek próbáld újra.",
             "confirm_understand_timeout": "Értem ({seconds}mp)",
             "confirm_understand": "Értem",
@@ -63,7 +63,7 @@
             "notice_step_2": "2. Ha még mindig sikertelen, nyomkodd ismételten a bejelentkezés gombot. Ez általában lefedi a következő részt.",
             "notice_step_3": "3. Ha még mindig sikertelen, töröld a Snapchat adatait, kapcsold ki a VPN-t, és jelentkezz be újra.",
             "notice_rooted_title": "Rootolt felhasználóknak:",
-            "notice_rooted_body": "Nyisd meg újra a Snapchatet és jelentkezz be. Ha még mindig sikertelen, tiltsd le a Purrfect-et az LSPosed-ben, jelentkezz be, majd engedélyezd újra a Purrfect-et.",
+            "notice_rooted_body": "Nyisd meg újra a Snapchatet és jelentkezz be. Ha még mindig sikertelen, tiltsd le a Hollowify-et az LSPosed-ben, jelentkezz be, majd engedélyezd újra a Hollowify-et.",
             "warnings_info": "{count} figyelmeztetés történt a mappingek generálása közben:\n\n{warnings}",
             "progress_hint": "Ez csak egy pillanatot vesz igénybe. Tartsd nyitva az alkalmazást, amíg a varázslat megtörténik!"
         },
@@ -91,7 +91,7 @@
             "issues_conflict_fix": "Megoldás: Töltsd le a Snapchatet a Play Áruházból, és távolítsd el adatok megtartása nélkül. Futtasd újra az Auto Patchert. Ha még mindig nem működik, futtasd ezt:",
             "issues_adb_command": "adb uninstall com.snapchat.android",
             "issues_invalid_issue": "Probléma: Az alkalmazás nincs telepítve, mert a csomag érvénytelennek tűnik.",
-            "issues_invalid_fix": "Megoldás: Töltsd le és telepítsd a JingMatrix LSPatch-et, majd patchelj egy Snapchat verziót (bármelyiket) ebből a tartományból, pl. 13.65.1.0 és 13.71.0.51 között, Integrated módban. Válaszd az Embed Modules lehetőséget, és ágyazd be a Purrfect APK-t. Ezután válaszd az Automatikus beállítás kihagyása lehetőséget a Purrfect beállítása során az Auto Patcher kihagyásához.",
+            "issues_invalid_fix": "Megoldás: Töltsd le és telepítsd a JingMatrix LSPatch-et, majd patchelj egy Snapchat verziót (bármelyiket) ebből a tartományból, pl. 13.65.1.0 és 13.71.0.51 között, Integrated módban. Válaszd az Embed Modules lehetőséget, és ágyazd be a Hollowify APK-t. Ezután válaszd az Automatikus beállítás kihagyása lehetőséget a Hollowify beállítása során az Auto Patcher kihagyásához.",
             "status_downloading": "Snapchat letöltése {percent}%",
             "status_patching": "Patchelés...",
             "status_initializing": "Inicializálás...",
@@ -119,7 +119,7 @@
         "pick_language": {
             "current_selection": "Jelenlegi kiválasztás",
             "browse_languages": "Nyelvek böngészése",
-            "change_anytime_hint": "Ezt bármikor megváltoztathatod a Purrfect beállításaiban.",
+            "change_anytime_hint": "Ezt bármikor megváltoztathatod a Hollowify beállításaiban.",
             "available_languages": "Elérhető nyelvek"
         },
         "root_install": {
@@ -155,7 +155,7 @@
             "no_picker_title": "Mappaválasztó nem elérhető",
             "no_picker_message": "Néhány klónozott/kettős alkalmazás környezet blokkolja a rendszer mappaválasztóját. Folytathatod a rendszer alapértelmezett mentési helyével, vagy megnyithatod az alkalmazást klón mód nélkül egy egyéni mappa kiválasztásához.",
             "use_default_button": "Alapértelmezett használata",
-            "permission_hint": "A Purrfect Tárolási engedélyeket igényel a médiafájlok letöltéséhez és mentéséhez a Snapchatről."
+            "permission_hint": "A Hollowify Tárolási engedélyeket igényel a médiafájlok letöltéséhez és mentéséhez a Snapchatről."
         }
     },
     "scopes": {
@@ -198,7 +198,7 @@
         "sections": {
             "home": {
                 "version_title": "v{versionName}",
-                "update_title": "Purrfect Frissítés",
+                "update_title": "Hollowify Frissítés",
                 "update_content": "A(z) {version} verzió elérhető!",
                 "update_button": "Letöltés",
                 "hero_tagline": "Egy Xposed modul a Snapchat élményed fokozására",
@@ -209,7 +209,7 @@
                 "purr_aura_inactive_label": "PurrAura Inaktív",
                 "open_settings_button": "Beállítások megnyitása",
                 "wiki_button": "Wiki",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram",
                 "channel_label_stable": "Stabil",
                 "channel_label_prerelease": "Előzetes",
@@ -219,7 +219,7 @@
                 "update_download_completed_toast": "Letöltés befejezve",
                 "update_install_failed_toast": "A frissítés telepítése sikertelen. Részletekért ellenőrizd a naplókat.",
                 "update_download_failed_toast": "Letöltés sikertelen: {error}",
-                "debug_build_summary_title": "A Purrfect debug verzióját futtatod",
+                "debug_build_summary_title": "A Hollowify debug verzióját futtatod",
                 "debug_build_summary_content": "Verzió {versionName} ({versionCode})",
                 "debug_build_summary_date": "Build dátuma: {date} ({days} napja)",
                 "quick_actions_title": "Gyorsműveletek",
@@ -243,14 +243,14 @@
                 "announcements_dialog_empty": "Közlemények nem elérhetők"
             },
             "home_about": {
-                "about_title": "Purrfect",
+                "about_title": "Hollowify",
                 "about_tagline": "Egy Xposed modul a Snapchat élményed fokozására!",
                 "about_lead_developers_title": "Vezető fejlesztők",
                 "about_story_title": "Történetünk",
-                "about_story": "A Purrfect 2025. október 2-án alakult a SnapEnhance elágazásaként, azzal a vízióval, hogy a felhasználóknak azt a minőségi Snapchat élményt nyújtsa, amit megérdemelnek. Ez az alkalmazás csak egy kisebb frissítésnek indult a SnapEnhance repository-ban, de hamarosan önálló alkalmazássá vált, ahol a közreműködők folyamatosan új funkciókat adtak hozzá. Aztán csatlakozott a csapathoz <RSR/> fejlesztő, és az alkalmazás hamarosan hatalmas siker lett. Sok szeretetet és támogatást kaptunk, és mindössze két nap alatt elértük az 1000+ letöltést! Köszönjük minden felhasználónak és közreműködőnek; a támogatásotok nélkül nem jutottunk volna el idáig. Szeretnénk továbbá hatalmas köszönetet mondani rhunknak, a SnapEnhance vezető fejlesztőjének, mivel nélküle ez az alkalmazás nem is létezne. Végtelenül hálásak vagyunk neki. Végül szeretnénk köszönetet mondani minden adminunknak, különösen: CLASSIC GENIUS, Harry, Sujal, Zain & schrodingerspet, akik a kezdetektől fogva velünk voltak. Szeretnénk köszönetet mondani minden tesztelőnek is, különösen Leonak és Toxicnak, akik folyamatosan teszteltek és jelentették a hibákat. Végtelenül hálásak vagyunk a hozzájárulásotokért.",
-                "about_thanks_title": "Szeretettel, Purrfect Csapat",
+                "about_story": "A Hollowify 2025. október 2-án alakult a SnapEnhance elágazásaként, azzal a vízióval, hogy a felhasználóknak azt a minőségi Snapchat élményt nyújtsa, amit megérdemelnek. Ez az alkalmazás csak egy kisebb frissítésnek indult a SnapEnhance repository-ban, de hamarosan önálló alkalmazássá vált, ahol a közreműködők folyamatosan új funkciókat adtak hozzá. Aztán csatlakozott a csapathoz <RSR/> fejlesztő, és az alkalmazás hamarosan hatalmas siker lett. Sok szeretetet és támogatást kaptunk, és mindössze két nap alatt elértük az 1000+ letöltést! Köszönjük minden felhasználónak és közreműködőnek; a támogatásotok nélkül nem jutottunk volna el idáig. Szeretnénk továbbá hatalmas köszönetet mondani rhunknak, a SnapEnhance vezető fejlesztőjének, mivel nélküle ez az alkalmazás nem is létezne. Végtelenül hálásak vagyunk neki. Végül szeretnénk köszönetet mondani minden adminunknak, különösen: CLASSIC GENIUS, Harry, Sujal, Zain & schrodingerspet, akik a kezdetektől fogva velünk voltak. Szeretnénk köszönetet mondani minden tesztelőnek is, különösen Leonak és Toxicnak, akik folyamatosan teszteltek és jelentették a hibákat. Végtelenül hálásak vagyunk a hozzájárulásotokért.",
+                "about_thanks_title": "Szeretettel, Hollowify Csapat",
                 "about_magic_toast": "Koppints 5-ször ezen a képernyőn, hogy láss egy kis varázslatot 😉!",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram"
             },
             "home_logs": {
@@ -288,7 +288,7 @@
                 "update_notification_channel_name": "Frissítések",
                 "update_notification_channel_description": "Értesítést kapsz, ha új kiadások érhetők el",
                 "update_notification_title": "Új frissítés elérhető",
-                "update_notification_text": "Koppints a Purrfect megnyitásához és a legújabb build letöltéséhez.",
+                "update_notification_text": "Koppints a Hollowify megnyitásához és a legújabb build letöltéséhez.",
                 "app_theme_title": "Alkalmazás téma",
                 "theme_icon_description": "Témaválasztó megnyitása",
                 "theme_mode_system": "Rendszer",
@@ -305,10 +305,10 @@
                 "customize_bottom_bar_title": "Alsó sáv testreszabása",
                 "customize_bottom_bar_subtitle": "Válaszd ki, mely lapok jelenjenek meg a kezdőképernyőn",
                 "available_tabs_title": "Elérhető lapok",
-                "reset_setup_title": "Purrfect visszaállítása",
+                "reset_setup_title": "Hollowify visszaállítása",
                 "reset_setup_action": "Visszaállítás és beállítás újraindítása",
                 "reset_setup_dialog_title": "Biztos vagy benne?",
-                "reset_setup_dialog_text": "Ez visszaállítja a Purrfect-et és újraindítja a beállítást.",
+                "reset_setup_dialog_text": "Ez visszaállítja a Hollowify-et és újraindítja a beállítást.",
                 "reset_button": "Visszaállítás",
                 "done_button": "Kész",
                 "clear_friend_feed": "Barátlista törlése",
@@ -331,8 +331,8 @@
             "tasks": {
                 "no_tasks": "Nincsenek feladatok",
                 "merge_button": "Összevonás",
-                "summary_active": "{active} aktív \u00b7 {recent} legutóbbi",
-                "summary_idle": "Tétlen \u00b7 {recent} legutóbbi",
+                "summary_active": "{active} aktív · {recent} legutóbbi",
+                "summary_idle": "Tétlen · {recent} legutóbbi",
                 "running_count": "{count} fut",
                 "clear_button_description": "Feladatok törlése",
                 "failed_to_open_file": "Fájl megnyitása sikertelen",
@@ -345,17 +345,17 @@
                 "remove_all_tasks_confirm": "Összes feladat törlése?"
             },
             "features": {
-            "disabled": "Letiltva",
-            "export_option": "Exportálás",
-            "import_option": "Importálás",
-            "reset_option": "Visszaállítás",
-            "config_export_success_toast": "Konfiguráció sikeresen exportálva",
-            "config_import_success_toast": "Konfiguráció sikeresen importálva",
-            "config_import_failure_toast": "Nem sikerült importálni a konfigurációt: {error}",
-            "config_export_failure_toast": "Nem sikerült exportálni a konfigurációt: {error}",
-            "saved_config_snackbar": "Konfiguráció mentve",
-            "older_required": "Ehhez a funkcióhoz Snapchat v{version} vagy régebbi szükséges a megfelelő működéshez",
-            "newer_required": "Ehhez a funkcióhoz Snapchat v{version} vagy újabb szükséges a megfelelő működéshez",
+                "disabled": "Letiltva",
+                "export_option": "Exportálás",
+                "import_option": "Importálás",
+                "reset_option": "Visszaállítás",
+                "config_export_success_toast": "Konfiguráció sikeresen exportálva",
+                "config_import_success_toast": "Konfiguráció sikeresen importálva",
+                "config_import_failure_toast": "Nem sikerült importálni a konfigurációt: {error}",
+                "config_export_failure_toast": "Nem sikerült exportálni a konfigurációt: {error}",
+                "saved_config_snackbar": "Konfiguráció mentve",
+                "older_required": "Ehhez a funkcióhoz Snapchat v{version} vagy régebbi szükséges a megfelelő működéshez",
+                "newer_required": "Ehhez a funkcióhoz Snapchat v{version} vagy újabb szükséges a megfelelő működéshez",
                 "search_button": "Keresés",
                 "search_results_count": "{count} üzenet",
                 "clear_history": "Keresési előzmények törlése",
@@ -517,7 +517,7 @@
             },
             "scripting_warning": {
                 "title": "Figyelmeztetés",
-                "content": "A Purrfect tartalmaz egy szkriptelő eszközt, amely lehetővé teszi felhasználó által definiált kód futtatását az eszközödön. Használd fokozott óvatossággal, és csak ismert, megbízható forrásból telepíts modulokat. A nem engedélyezett vagy nem ellenőrzött modulok biztonsági kockázatot jelenthetnek a rendszeredre."
+                "content": "A Hollowify tartalmaz egy szkriptelő eszközt, amely lehetővé teszi felhasználó által definiált kód futtatását az eszközödön. Használd fokozott óvatossággal, és csak ismert, megbízható forrásból telepíts modulokat. A nem engedélyezett vagy nem ellenőrzött modulok biztonsági kockázatot jelenthetnek a rendszeredre."
             },
             "reset_config": {
                 "title": "Konfiguráció visszaállítása",
@@ -879,7 +879,7 @@
         },
         "change_language": {
             "name": "Nyelv megváltoztatása",
-            "description": "A Purrfect nyelvének megváltoztatása"
+            "description": "A Hollowify nyelvének megváltoztatása"
         },
         "file_imports": {
             "name": "Fájl importálások",
@@ -896,9 +896,9 @@
     },
     "features": {
         "notices": {
-            "unstable": "\u26a0 Instabil",
-            "ban_risk": "\u26a0 Ez a funkció kitiltást okozhat",
-            "internal_behavior": "\u26a0 Ez megtörheti a Snapchat belső működését"
+            "unstable": "⚠ Instabil",
+            "ban_risk": "⚠ Ez a funkció kitiltást okozhat",
+            "internal_behavior": "⚠ Ez megtörheti a Snapchat belső működését"
         },
         "properties": {
             "downloader": {
@@ -1130,7 +1130,7 @@
                     },
                     "stealth_mode_indicator": {
                         "name": "Lopakodó mód jelző",
-                        "description": "Hozzáad egy \ud83d\udc7b emojit a lopakodó módban lévő beszélgetésekhez"
+                        "description": "Hozzáad egy 👻 emojit a lopakodó módban lévő beszélgetésekhez"
                     },
                     "edit_text_override": {
                         "name": "Szövegszerkesztés felülbírálás",
@@ -1147,6 +1147,14 @@
                     "settings_menu": {
                         "name": "Beállítások menü",
                         "description": "Válassz az új és a régi beállítások menü elrendezése között"
+                    },
+                    "old_style_friend_shortcuts": {
+                        "name": "Old-Style Friend Shortcuts (Static Order)",
+                        "description": "Restores classic compact emoji pill shortcuts on the Friends Feed and locks shortcut order so custom shortcuts never reorder dynamically"
+                    },
+                    "send_to_select_all_shortcut": {
+                        "name": "Send To 'Select All' Shortcut",
+                        "description": "Adds a '⚡ All' shortcut pill to the Send To screen shortcuts bar to fetch and select all friends in one tap"
                     }
                 }
             },
@@ -1967,7 +1975,7 @@
                                     },
                                     "composer_logs": {
                                         "name": "Composer Naplók",
-                                        "description": "Átirányítja a Composer konzolnaplóit a Purrfect-be"
+                                        "description": "Átirányítja a Composer konzolnaplóit a Hollowify-be"
                                     }
                                 }
                             },
@@ -2117,7 +2125,7 @@
                         "properties": {
                             "encrypted_message_indicator": {
                                 "name": "Titkosított üzenet jelző",
-                                "description": "Hozzáad egy \ud83d\udd12 emojit a titkosított üzenetek mellé"
+                                "description": "Hozzáad egy 🔒 emojit a titkosított üzenetek mellé"
                             },
                             "force_message_encryption": {
                                 "name": "Üzenettitkosítás kényszerítése",
@@ -2149,7 +2157,7 @@
             },
             "scripting": {
                 "name": "Szkriptelés",
-                "description": "Egyéni szkriptek futtatása a Purrfect kiterjesztéséhez",
+                "description": "Egyéni szkriptek futtatása a Hollowify kiterjesztéséhez",
                 "properties": {
                     "developer_mode": {
                         "name": "Fejlesztői mód",
@@ -2214,7 +2222,7 @@
             },
             "auto_reload": {
                 "snapchat_only": "Csak Snapchat újratöltése",
-                "all": "Snapchat + Purrfect újratöltése",
+                "all": "Snapchat + Hollowify újratöltése",
                 "null": "Alapértelmezett"
             },
             "walk_radius": {
@@ -2224,20 +2232,20 @@
                 "null": "Valós akkumulátorszint használata"
             },
             "friend_feed_menu_buttons": {
-                "auto_download": "\u2b07\ufe0f Automatikus letöltés",
-                "auto_save": "\ud83d\udcac Üzenetek automatikus mentése",
-                "unsaveable_messages": "\u2b07\ufe0f Menthetetlen üzenetek",
-                "auto_open_snaps": "\ud83d\udcf7 Snapek automatikus megnyitása",
-                "stealth": "\ud83d\udc7b Lopakodó mód",
-                "auto_reply": "\ud83d\udce8 Automatikus válasz",
-                "auto_delete_sent_messages": "\ud83d\uddd1\ufe0f Elküldött üzenetek automatikus törlése",
-                "mark_snaps_as_seen": "\ud83d\udc40 Snapek megtekintettnek jelölése",
-                "mark_stories_as_seen_locally": "\ud83d\udc40 Sztorik helyi megtekintettnek jelölése",
-                "conversation_info": "\ud83d\udc64 Beszélgetés infó",
-                "e2e_encryption": "\ud83d\udd12 Végpontok közötti titkosítás használata",
-                "message_logger": "\ud83d\udcdd Üzenetnaplózó",
-                "auto_read": "\u2705 Automatikus olvasás",
-                "hide_typing_indicator": "\ud83d\ude48 Gépelésjelző elrejtése"
+                "auto_download": "⬇️ Automatikus letöltés",
+                "auto_save": "💬 Üzenetek automatikus mentése",
+                "unsaveable_messages": "⬇️ Menthetetlen üzenetek",
+                "auto_open_snaps": "📷 Snapek automatikus megnyitása",
+                "stealth": "👻 Lopakodó mód",
+                "auto_reply": "📨 Automatikus válasz",
+                "auto_delete_sent_messages": "🗑️ Elküldött üzenetek automatikus törlése",
+                "mark_snaps_as_seen": "👀 Snapek megtekintettnek jelölése",
+                "mark_stories_as_seen_locally": "👀 Sztorik helyi megtekintettnek jelölése",
+                "conversation_info": "👤 Beszélgetés infó",
+                "e2e_encryption": "🔒 Végpontok közötti titkosítás használata",
+                "message_logger": "📝 Üzenetnaplózó",
+                "auto_read": "✅ Automatikus olvasás",
+                "hide_typing_indicator": "🙈 Gépelésjelző elrejtése"
             },
             "schedule_scheduled_for": "{name} számára időzítve {time}-kor",
             "schedule_sending_in": "Küldés: {time}",
@@ -2340,16 +2348,16 @@
             "custom_android_id": {
                 "null": "Valós Android ID használata"
             },
-	            "add_friend_source_spoof": {
-	                "added_by_username": "Felhasználónév alapján",
-	                "added_by_mention": "Említés alapján",
-	                "added_by_group_chat": "Csoportos chat alapján",
-	                "added_by_qr_code": "QR kód alapján",
-	                "added_by_community": "Közösség alapján",
-	                "added_by_quick_add": "Gyors hozzáadással (nagy a kitiltás kockázata)",
-	                "added_by_spotlight": "Spotlight alapján",
-	                "null": "Forrás hamisításának mellőzése"
-	            },
+            "add_friend_source_spoof": {
+                "added_by_username": "Felhasználónév alapján",
+                "added_by_mention": "Említés alapján",
+                "added_by_group_chat": "Csoportos chat alapján",
+                "added_by_qr_code": "QR kód alapján",
+                "added_by_community": "Közösség alapján",
+                "added_by_quick_add": "Gyors hozzáadással (nagy a kitiltás kockázata)",
+                "added_by_spotlight": "Spotlight alapján",
+                "null": "Forrás hamisításának mellőzése"
+            },
             "custom_streaks_expiration_format": {
                 "null": "Rendszer alapértelmezett"
             },
@@ -2455,8 +2463,8 @@
             },
             "spotlight_comments_username_icon": {
                 "user": "Felhasználónév ikon",
-                "\ud83d\udc64": "Felhasználónév ikon",
-                "[\ud83d\udc64]": "Felhasználónév ikon",
+                "👤": "Felhasználónév ikon",
+                "[👤]": "Felhasználónév ikon",
                 "default": "Felhasználónév ikon",
                 "no_icon": "Nincs ikon"
             },
@@ -2539,11 +2547,11 @@
                 "phone_calls": "Telefonhívások"
             },
             "message_indicators": {
-                "encryption_indicator": "Hozzáad egy \ud83d\udd12 ikont azokhoz az üzenetekhez, amelyeket csak neked küldtek",
+                "encryption_indicator": "Hozzáad egy 🔒 ikont azokhoz az üzenetekhez, amelyeket csak neked küldtek",
                 "platform_indicator": "Hozzáadja a platform ikonját, ahonnan a média érkezett (pl. Android, iOS, Web)",
-                "location_indicator": "Hozzáad egy \ud83d\udccd ikont a snapekhez, ha helymegosztással küldték őket",
+                "location_indicator": "Hozzáad egy 📍 ikont a snapekhez, ha helymegosztással küldték őket",
                 "ovf_editor_indicator": "Jelzi, ha egy snapet OVF szerkesztővel küldtek",
-                "director_mode_indicator": "Hozzáad egy \u270f\ufe0f ikont a snapekhez, ha Director módban küldték őket, ami használható galéria képek snapként való küldésére"
+                "director_mode_indicator": "Hozzáad egy ✏️ ikont a snapekhez, ha Director módban küldték őket, ami használható galéria képek snapként való küldésére"
             },
             "auto_mark_as_read": {
                 "conversation_read": "Beszélgetés olvasottnak jelölése üzenetküldéskor",
@@ -2767,7 +2775,6 @@
         "show_chat_edit_history": "Chat szerkesztési előzmények mutatása",
         "convert_message": "Üzenet konvertálása"
     },
-
     "chat_wallpaper_downloader": {
         "download_button": "Chat háttérkép letöltése"
     },
@@ -3108,7 +3115,7 @@
         "queue_cleared": "Sor törölve és statisztikák visszaállítva",
         "queue_cleared_title": "Sor törölve",
         "queue_cleared_reset": "Sor törölve és visszaállítva",
-        "queue_cleared_feedback": "{count} sorban álló snap törölve \u2022 {processed} feldolgozott szám visszaállítva",
+        "queue_cleared_feedback": "{count} sorban álló snap törölve • {processed} feldolgozott szám visszaállítva",
         "queue_cleared_feedback_simple": "{processed} feldolgozott szám visszaállítva",
         "unknown_sender": "Ismeretlen",
         "unknown_user": "Ismeretlen felhasználó",
@@ -3579,9 +3586,9 @@
     "toast_init_script_runtime_failed": "Szkript futtatókörnyezet inicializálása sikertelen!",
     "toast_database_corrupted": "A(z) {path} adatbázis sérült! Újraindítás...",
     "toast_feature_init_failed": "A(z) {feature} funkció inicializálása sikertelen! Ellenőrizd a logcat-et a részletekért.",
-    "toast_updating_purrfect": "A Purrfect frissítése. Kérlek várj...",
-    "toast_update_purrfect_failed": "A Purrfect frissítése sikertelen. Kérlek, ellenőrizd a logcat-et a részletekért.",
-    "toast_purrfect_updated": "Purrfect frissítve!",
+    "toast_updating_purrfect": "A Hollowify frissítése. Kérlek várj...",
+    "toast_update_purrfect_failed": "A Hollowify frissítése sikertelen. Kérlek, ellenőrizd a logcat-et a részletekért.",
+    "toast_purrfect_updated": "Hollowify frissítve!",
     "toast_export_memories_failed": "Emlékek exportálása sikertelen",
     "toast_exported_to_path": "Exportálva ide: {path}",
     "toast_open_memories_db_failed": "Emlékek adatbázis megnyitása sikertelen",

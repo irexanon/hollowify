@@ -183,6 +183,7 @@ class ConfigurationOverride : Feature("Configuration Override") {
                 { false })
 
             overrideProperty("GIFTING_CHAT_BIRTHDAY_UPSELL_ENABLED", { context.config.userInterface.hideUiComponents.get().contains("hide_snapchat_plus_gift_reminders") }, { false })
+            overrideProperty("ST_USE_FRIENDS_FEED_SHORTCUT_LIST_IN_ST", { context.config.userInterface.oldStyleFriendShortcuts.get() }, { 0 })
 
             classReference.getAsClass()?.hook(
                 getProperty.getAsString()!!,

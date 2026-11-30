@@ -73,6 +73,8 @@ class UserInterfaceTweaks : ConfigContainer() {
     val preventMessageListAutoScroll = boolean("prevent_message_list_auto_scroll") { requireRestart(); addNotices(FeatureNotice.UNSTABLE) }
     val streakExpirationInfo = boolean("streak_expiration_info") { requireRestart() }
     val sortSocialTabByStreakLength = boolean("sort_social_tab_by_streak_length").apply { set(true) }
+    val oldStyleFriendShortcuts = boolean("old_style_friend_shortcuts", defaultValue = true) { requireRestart() }
+    val sendToSelectAllShortcut = boolean("send_to_select_all_shortcut", defaultValue = true) { requireRestart() }
     val hideFriendFeedEntry = boolean("hide_friend_feed_entry") { requireRestart() }
     val hideStreakRestore = boolean("hide_streak_restore") { requireRestart() }
     val hideQuickAddSuggestions = boolean("hide_quick_add_suggestions") { requireRestart() }

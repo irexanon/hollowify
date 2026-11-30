@@ -95,7 +95,7 @@ class InAppOverlay(
                 val screenView = createComposeView(safeContext) {
                     AppMaterialTheme(isDarkTheme = true) {
                         val auroraGradient = Brush.verticalGradient(
-                            listOf(Color(0xFF2E2E69), Color(0xFF1E1E45))
+                            listOf(Color(0xFF141414), Color(0xFF0A0A0A))
                         )
                         Surface(
                             modifier = Modifier.fillMaxSize(),
@@ -659,12 +659,6 @@ class InAppOverlay(
     ) {
         val skin = me.eternal.purrfect.common.ui.theme.LocalPurrfectSkin.current
         val progress = remember { Animatable(1f) }
-        val progressGradient = Brush.horizontalGradient(
-            listOf(
-                skin.glowPrimary.copy(alpha = 0.7f),
-                skin.glowSecondary.copy(alpha = 0.7f)
-            )
-        )
 
         LaunchedEffect(Unit) {
             progress.animateTo(
@@ -675,15 +669,14 @@ class InAppOverlay(
 
         Box(
             modifier = modifier
-                .height(3.dp)
-                .clip(RoundedCornerShape(2.dp))
-                .background(skin.textPrimary.copy(alpha = 0.25f))
+                .height(2.5.dp)
+                .background(skin.textPrimary.copy(alpha = 0.10f))
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth(progress.value)
                     .fillMaxHeight()
-                    .background(brush = progressGradient, shape = RoundedCornerShape(2.dp))
+                    .background(skin.glowPrimary.copy(alpha = 0.85f))
             )
         }
     }
@@ -696,9 +689,36 @@ class InAppOverlay(
         maxLines: Int = 3
     ) {
         showToast(
-            icon = { Icon(icon, contentDescription = "icon", modifier = Modifier.size(32.dp), tint = me.eternal.purrfect.common.ui.theme.LocalPurrfectSkin.current.textPrimary) },
+            icon = {
+                val skin = me.eternal.purrfect.common.ui.theme.LocalPurrfectSkin.current
+                Box(
+                    modifier = Modifier
+                        .size(38.dp)
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(skin.textPrimary.copy(alpha = 0.08f))
+                        .border(1.dp, skin.glassBorder.copy(alpha = 0.5f), RoundedCornerShape(12.dp)),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = icon,
+                        contentDescription = "icon",
+                        modifier = Modifier.size(20.dp),
+                        tint = skin.textPrimary
+                    )
+                }
+            },
             text = {
-                Text(text, modifier = Modifier.fillMaxWidth(), maxLines = maxLines, overflow = TextOverflow.Ellipsis, lineHeight = 15.sp, fontSize = 13.sp, color = me.eternal.purrfect.common.ui.theme.LocalPurrfectSkin.current.textPrimary)
+                val skin = me.eternal.purrfect.common.ui.theme.LocalPurrfectSkin.current
+                Text(
+                    text = text,
+                    modifier = Modifier.fillMaxWidth(),
+                    maxLines = maxLines,
+                    overflow = TextOverflow.Ellipsis,
+                    lineHeight = 18.sp,
+                    fontSize = 13.5.sp,
+                    fontWeight = FontWeight.Medium,
+                    color = skin.textPrimary
+                )
             },
             durationMs = durationMs,
             showDuration = showDuration
@@ -707,7 +727,16 @@ class InAppOverlay(
 
     private fun showToast(
         icon: @Composable () -> Unit = {
-            Icon(Icons.Outlined.Warning, contentDescription = "icon", modifier = Modifier.size(32.dp), tint = me.eternal.purrfect.common.ui.theme.LocalPurrfectSkin.current.textPrimary)
+            val skin = me.eternal.purrfect.common.ui.theme.LocalPurrfectSkin.current
+            Box(
+                modifier = Modifier
+                    .size(38.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(skin.textPrimary.copy(alpha = 0.08f)),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.Outlined.Warning, contentDescription = "icon", modifier = Modifier.size(20.dp), tint = skin.textPrimary)
+            }
         },
         text: @Composable () -> Unit = {},
         durationMs: Int = 3000,
@@ -717,45 +746,33 @@ class InAppOverlay(
         toasts.add(Toast(
             composable = {
                 val skin = me.eternal.purrfect.common.ui.theme.LocalPurrfectSkin.current
-                val cardShape = MaterialTheme.shapes.large
-
-                ElevatedCard(
+                val cardShape = RoundedCornerShape(20.dp)
+                Surface(
                     modifier = Modifier
-                        .padding(12.dp)
-                        .shadow(12.dp, cardShape)
+                        .padding(horizontal = 16.dp, vertical = 10.dp)
                         .fillMaxWidth()
-                        .clip(cardShape)
-                        .border(
-                            BorderStroke(
-                                1.dp,
-                                Brush.linearGradient(
-                                    listOf(
-                                        skin.glowPrimary.copy(alpha = 0.55f),
-                                        skin.glowSecondary.copy(alpha = 0.35f)
-                                    )
-                                )
-                            ),
-                            cardShape
-                        ),
-                    colors = CardDefaults.elevatedCardColors(
-                        containerColor = skin.cardOverlayColor,
-                        contentColor = skin.textPrimary
-                    )
+                        .shadow(14.dp, cardShape)
+                        .clip(cardShape),
+                    shape = cardShape,
+                    color = skin.cardOverlayColor,
+                    contentColor = skin.textPrimary,
+                    tonalElevation = 3.dp,
+                    border = BorderStroke(1.dp, skin.glassBorder.copy(alpha = 0.65f))
                 ) {
-                    Box {
+                    Column {
                         Row(
-                            horizontalArrangement = Arrangement.spacedBy(16.dp),
+                            horizontalArrangement = Arrangement.spacedBy(14.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .padding(16.dp)
+                                .padding(horizontal = 16.dp, vertical = 14.dp)
                         ) {
                             icon()
                             text()
                         }
-                    }
-                    if (showDuration && durationMs > 0) {
-                        DurationProgress(duration = durationMs, modifier = Modifier.fillMaxWidth())
+                        if (showDuration && durationMs > 0) {
+                            DurationProgress(duration = durationMs, modifier = Modifier.fillMaxWidth())
+                        }
                     }
                 }
             },
@@ -771,7 +788,7 @@ class InAppOverlay(
         }
 
         val animationType = BypassAnimation.values().random()
-        
+
         lateinit var composable: CustomComposable
         composable = {
             var visible by remember { mutableStateOf(false) }
@@ -787,8 +804,8 @@ class InAppOverlay(
             val progress by animateFloatAsState(
                 targetValue = if (visible) 1f else 0f,
                 animationSpec = spring(
-                    dampingRatio = 0.7f,
-                    stiffness = 70f
+                    dampingRatio = 0.75f,
+                    stiffness = 85f
                 ),
                 label = "progress"
             )
@@ -798,10 +815,13 @@ class InAppOverlay(
                 BypassAnimation.ZOOM_IN -> Triple(0f, 0f, progress)
             }
 
+            val skin = me.eternal.purrfect.common.ui.theme.LocalPurrfectSkin.current
+            val statusAccent = if (isWorking) Color(0xFF4CAF50) else Color(0xFFEF5350)
+
             Box(
                 modifier = Modifier
                     .align(Alignment.TopCenter)
-                    .padding(top = 12.dp)
+                    .padding(top = 14.dp)
                     .graphicsLayer {
                         translationX = offsetX
                         translationY = offsetY
@@ -810,47 +830,46 @@ class InAppOverlay(
                         alpha = progress
                     }
             ) {
-                val bypassGradient = if (isWorking) Brush.horizontalGradient(
-                    listOf(
-                        Color(0xFF6F28A8).copy(alpha = 0.7f),
-                        Color(0xFF0059B7).copy(alpha = 0.7f)
-                    )
-                ) else Brush.horizontalGradient(
-                    listOf(
-                        Color(0xFF8B1538).copy(alpha = 0.7f),
-                        Color(0xFFB71C1C).copy(alpha = 0.7f)
-                    )
-                )
-
-                Row(
-                    modifier = Modifier
-                        .background(
-                            brush = bypassGradient,
-                            shape = MaterialTheme.shapes.medium
-                        )
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                Surface(
+                    shape = CircleShape,
+                    color = skin.cardOverlayColor,
+                    contentColor = skin.textPrimary,
+                    shadowElevation = 10.dp,
+                    border = BorderStroke(1.dp, skin.glassBorder.copy(alpha = 0.7f))
                 ) {
-                    Icon(
-                        imageVector = if (isWorking) Icons.Filled.Check else Icons.Filled.Close,
-                        contentDescription = null,
-                        tint = Color.White,
-                        modifier = Modifier.size(14.dp)
-                    )
-
-                    Text(
-                        text = if (isWorking) 
-                            context.translation["manager.sections.bypass_status.active"]
-                        else 
-                            context.translation["manager.sections.bypass_status.inactive"],
-                        color = Color.White,
-                        fontSize = 12.sp,
-                        fontWeight = FontWeight.SemiBold
-                    )
+                    Row(
+                        modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(20.dp)
+                                .clip(CircleShape)
+                                .background(statusAccent.copy(alpha = 0.16f)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = if (isWorking) Icons.Filled.Check else Icons.Filled.Close,
+                                contentDescription = null,
+                                tint = statusAccent,
+                                modifier = Modifier.size(13.dp)
+                            )
+                        }
+                        Text(
+                            text = if (isWorking)
+                                context.translation["manager.sections.bypass_status.active"]
+                            else
+                                context.translation["manager.sections.bypass_status.inactive"],
+                            color = skin.textPrimary,
+                            fontSize = 12.5.sp,
+                            fontWeight = FontWeight.SemiBold
+                        )
+                    }
                 }
             }
         }
+
         context.mainActivity?.let { injectOverlay(it) }
         customComposables.add(composable)
     }

@@ -5,7 +5,7 @@ declare var _runtimeName: string;
 export const runtimeName = _runtimeName;
 
 let remoteImports: any = null;
-for (const moduleName of ["DeviceBridge", "Device"]) {
+for (const moduleName of ["src/DeviceBridge", "DeviceBridge", "src/Device", "Device"]) {
     try {
         const imports = require(_runtimeName + "_core/" + moduleName)?.[_getImportsFunctionName]?.();
         if (imports != null) {

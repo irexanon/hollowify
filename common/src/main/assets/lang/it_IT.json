@@ -7,10 +7,10 @@
             "important_confirm_timeout": "Capisco ({seconds}s)",
             "important_confirm": "Capisco",
             "important_title": "Importante!",
-            "important_message": "Se hai usato SnapEnhance o qualsiasi altra mod oltre a Purrfect, ti consigliamo di disinstallare tutto e rimanere su Snapchat stock per una settimana. Poi passa a Purrfect dopo venerdì prossimo.",
-            "language_subtitle": "Imposta Purrfect affinché parli la tua lingua prima di ogni altra cosa.",
+            "important_message": "Se hai usato SnapEnhance o qualsiasi altra mod oltre a Hollowify, ti consigliamo di disinstallare tutto e rimanere su Snapchat stock per una settimana. Poi passa a Hollowify dopo venerdì prossimo.",
+            "language_subtitle": "Imposta Hollowify affinché parli la tua lingua prima di ogni altra cosa.",
             "install_mode_title": "Scegli il tuo dispositivo",
-            "install_mode_subtitle": "Scegli il percorso che corrisponde al modo in cui installerai Purrfect.",
+            "install_mode_subtitle": "Scegli il percorso che corrisponde al modo in cui installerai Hollowify.",
             "permissions_subtitle": "Concedi i permessi essenziali affinché overlay, download e avvisi rimangano affidabili.",
             "patch_title": "Auto Patcher",
             "patch_subtitle": "Download, patch e installazione semplificati in un unico flusso.",
@@ -37,12 +37,12 @@
             "notice_title": "Nota bene!",
             "notice_intro": "Seleziona il tipo di dispositivo che possiedi: con root o senza root. Se non sei sicuro, scegli Non-root e continua.",
             "notice_non_root_title": "Dispositivi non rootati",
-            "notice_non_root_body": "Seleziona Non-root e l'app gestirà tutto. Tocca Installa Snapchat Patchato quando appare. Dopo l'installazione, non aprire ancora Snapchat. Continua la configurazione di Purrfect; una volta terminata, puoi aprire Snapchat e divertirti.",
+            "notice_non_root_body": "Seleziona Non-root e l'app gestirà tutto. Tocca Installa Snapchat Patchato quando appare. Dopo l'installazione, non aprire ancora Snapchat. Continua la configurazione di Hollowify; una volta terminata, puoi aprire Snapchat e divertirti.",
             "notice_root_title": "Dispositivi rootati",
-            "notice_root_body": "Assicurati di aver flashato prima LSPosed. Raccomandiamo JingMatrix LSPosed o LSPosed Irena. Dopo aver selezionato Root, l'app installerà la versione di Snapchat raccomandata. Non aprirla ancora; continua la configurazione di Purrfect. Al termine della configurazione, abilita Purrfect in LSPosed e riavvia il telefono. Poi inizia a usare Snapchat. Consigliamo vivamente di scollegare Snapchat dal Play Store con il modulo Zygisk Detach per prevenire aggiornamenti automatici.",
+            "notice_root_body": "Assicurati di aver flashato prima LSPosed. Raccomandiamo JingMatrix LSPosed o LSPosed Irena. Dopo aver selezionato Root, l'app installerà la versione di Snapchat raccomandata. Non aprirla ancora; continua la configurazione di Hollowify. Al termine della configurazione, abilita Hollowify in LSPosed e riavvia il telefono. Poi inizia a usare Snapchat. Consigliamo vivamente di scollegare Snapchat dal Play Store con il modulo Zygisk Detach per prevenire aggiornamenti automatici.",
             "notice_issues_hint": "Se riscontri problemi di installazione, la soluzione apparirà qui. Leggila attentamente.",
             "notice_note_prefix": "Nota: ",
-            "notice_note_body": "I nuovi account vengono bloccati facilmente! Si consiglia di utilizzare un account più vecchio con Purrfect.",
+            "notice_note_body": "I nuovi account vengono bloccati facilmente! Si consiglia di utilizzare un account più vecchio con Hollowify.",
             "step_title": "Scegli il tuo dispositivo",
             "step_subtitle": "Se non lo sai, seleziona Dispositivo non rootato e procedi.",
             "root_option_title": "Dispositivo rootato",
@@ -53,7 +53,7 @@
         },
         "mappings": {
             "dialog": "Generazione Mappature...",
-            "generate_failure_no_snapchat": "Purrfect non è riuscito a rilevare Snapchat, prova a reinstallare Snapchat.",
+            "generate_failure_no_snapchat": "Hollowify non è riuscito a rilevare Snapchat, prova a reinstallare Snapchat.",
             "generate_failure": "Si è verificato un errore durante il tentativo di generare le mappature, riprova.",
             "confirm_understand_timeout": "Capisco ({seconds}s)",
             "confirm_understand": "Capisco",
@@ -63,7 +63,7 @@
             "notice_step_2": "2. Se fallisce ancora, tocca ripetutamente il pulsante di accesso. Questo di solito copre il blocco successivo.",
             "notice_step_3": "3. Se fallisce ancora, cancella i dati di Snapchat, disabilita qualsiasi VPN e accedi di nuovo.",
             "notice_rooted_title": "Per utenti rootati:",
-            "notice_rooted_body": "Riapri Snapchat ed effettua l'accesso. Se fallisce ancora, disabilita Purrfect in LSPosed, accedi, poi riabilita Purrfect.",
+            "notice_rooted_body": "Riapri Snapchat ed effettua l'accesso. Se fallisce ancora, disabilita Hollowify in LSPosed, accedi, poi riabilita Hollowify.",
             "warnings_info": "{count} avviso/i durante la generazione delle mappature:\n\n{warnings}",
             "progress_hint": "Ci vuole solo un momento. Tieni l'app aperta mentre avviene la magia!"
         },
@@ -91,7 +91,7 @@
             "issues_conflict_fix": "Soluzione: Scarica Snapchat dal Play Store e disinstallalo senza mantenere i dati. Esegui nuovamente Auto Patcher. Se ancora non funziona, esegui:",
             "issues_adb_command": "adb uninstall com.snapchat.android",
             "issues_invalid_issue": "Problema: App non installata perché il pacchetto sembra non essere valido.",
-            "issues_invalid_fix": "Soluzione: Scarica e installa JingMatrix LSPatch, poi applica la patch a una versione di Snapchat (una qualsiasi) in questo intervallo, cioè tra 13.65.1.0 e 13.71.0.51, in modalità Integrata. Seleziona Incorpora Moduli e incorpora l'APK di Purrfect. Poi scegli Salta configurazione automatica durante la configurazione di Purrfect per saltare l'Auto Patcher.",
+            "issues_invalid_fix": "Soluzione: Scarica e installa JingMatrix LSPatch, poi applica la patch a una versione di Snapchat (una qualsiasi) in questo intervallo, cioè tra 13.65.1.0 e 13.71.0.51, in modalità Integrata. Seleziona Incorpora Moduli e incorpora l'APK di Hollowify. Poi scegli Salta configurazione automatica durante la configurazione di Hollowify per saltare l'Auto Patcher.",
             "status_downloading": "Scaricamento Snapchat {percent}%",
             "status_patching": "Applicazione patch...",
             "status_initializing": "Inizializzazione...",
@@ -119,7 +119,7 @@
         "pick_language": {
             "current_selection": "Selezione attuale",
             "browse_languages": "Sfoglia lingue",
-            "change_anytime_hint": "Puoi cambiarlo in qualsiasi momento dalle impostazioni di Purrfect.",
+            "change_anytime_hint": "Puoi cambiarlo in qualsiasi momento dalle impostazioni di Hollowify.",
             "available_languages": "Lingue disponibili"
         },
         "root_install": {
@@ -155,7 +155,7 @@
             "no_picker_title": "Selettore cartelle non disponibile",
             "no_picker_message": "Alcuni ambienti clonati/dual-app bloccano il selettore cartelle di sistema. Puoi continuare usando la posizione di salvataggio predefinita del sistema, o aprire l'app fuori dalla modalità clone per selezionare una cartella personalizzata.",
             "use_default_button": "Usa default",
-            "permission_hint": "Purrfect richiede permessi di Archiviazione per scaricare e Salvare Media da Snapchat."
+            "permission_hint": "Hollowify richiede permessi di Archiviazione per scaricare e Salvare Media da Snapchat."
         }
     },
     "scopes": {
@@ -198,7 +198,7 @@
         "sections": {
             "home": {
                 "version_title": "v{versionName}",
-                "update_title": "Aggiornamento Purrfect",
+                "update_title": "Aggiornamento Hollowify",
                 "update_content": "La versione {version} è disponibile!",
                 "update_button": "Scarica",
                 "hero_tagline": "Un Modulo Xposed pensato per migliorare la tua esperienza su Snapchat",
@@ -209,7 +209,7 @@
                 "purr_aura_inactive_label": "PurrAura Inattivo",
                 "open_settings_button": "Apri Impostazioni",
                 "wiki_button": "Wiki",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram",
                 "channel_label_stable": "Stabile",
                 "channel_label_prerelease": "Pre-rilascio",
@@ -219,7 +219,7 @@
                 "update_download_completed_toast": "Download completato",
                 "update_install_failed_toast": "Installazione aggiornamento fallita. Controlla i log per maggiori dettagli.",
                 "update_download_failed_toast": "Download fallito: {error}",
-                "debug_build_summary_title": "Stai eseguendo una build di debug di Purrfect",
+                "debug_build_summary_title": "Stai eseguendo una build di debug di Hollowify",
                 "debug_build_summary_content": "Versione {versionName} ({versionCode})",
                 "debug_build_summary_date": "Data build: {date} ({days} giorni fa)",
                 "quick_actions_title": "Azioni Rapide",
@@ -243,14 +243,14 @@
                 "announcements_dialog_empty": "Annunci non disponibili"
             },
             "home_about": {
-                "about_title": "Purrfect",
+                "about_title": "Hollowify",
                 "about_tagline": "Un Modulo Xposed pensato per migliorare la tua esperienza su Snapchat!",
                 "about_lead_developers_title": "Sviluppatori Principali",
                 "about_story_title": "La Nostra Storia",
-                "about_story": "Purrfect è stato fondato il 2 ottobre 2025 come fork di SnapEnhance con la visione di fornire agli utenti l'esperienza Snapchat di qualità che meritano. Questa app doveva essere solo un aggiornamento minore nel repository di SnapEnhance, ma è presto diventata un'app separata in cui i contributori hanno continuato ad aggiungere funzionalità. Poi lo sviluppatore <RSR/> si è unito al team, e questa app è presto diventata un enorme successo. Abbiamo ricevuto molto amore e supporto e ottenuto oltre 1000 download in soli due giorni! Ringraziamo tutti gli utenti e i contributori; senza il vostro supporto, non avremmo raggiunto questo traguardo. Vorremmo anche trasmettere un enorme grazie a rhunk, lo sviluppatore principale di SnapEnhance, poiché senza di lui, questa app non esisterebbe nemmeno. Gli siamo immensamente grati. Infine, vorremmo ringraziare tutti i nostri amministratori, in particolare: CLASSIC GENIUS, Harry, Sujal, Zain & schrodingerspet, che sono stati con noi fin dall'inizio. Vorremmo anche ringraziare tutti i tester, in particolare Leo & Toxic, che hanno testato e segnalato bug continuamente. Siamo immensamente grati per il vostro contributo.",
-                "about_thanks_title": "Con affetto, Team Purrfect",
+                "about_story": "Hollowify è stato fondato il 2 ottobre 2025 come fork di SnapEnhance con la visione di fornire agli utenti l'esperienza Snapchat di qualità che meritano. Questa app doveva essere solo un aggiornamento minore nel repository di SnapEnhance, ma è presto diventata un'app separata in cui i contributori hanno continuato ad aggiungere funzionalità. Poi lo sviluppatore <RSR/> si è unito al team, e questa app è presto diventata un enorme successo. Abbiamo ricevuto molto amore e supporto e ottenuto oltre 1000 download in soli due giorni! Ringraziamo tutti gli utenti e i contributori; senza il vostro supporto, non avremmo raggiunto questo traguardo. Vorremmo anche trasmettere un enorme grazie a rhunk, lo sviluppatore principale di SnapEnhance, poiché senza di lui, questa app non esisterebbe nemmeno. Gli siamo immensamente grati. Infine, vorremmo ringraziare tutti i nostri amministratori, in particolare: CLASSIC GENIUS, Harry, Sujal, Zain & schrodingerspet, che sono stati con noi fin dall'inizio. Vorremmo anche ringraziare tutti i tester, in particolare Leo & Toxic, che hanno testato e segnalato bug continuamente. Siamo immensamente grati per il vostro contributo.",
+                "about_thanks_title": "Con affetto, Team Hollowify",
                 "about_magic_toast": "Tocca 5 volte in questa schermata per vedere un po' di magia 😉!",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram"
             },
             "home_logs": {
@@ -288,7 +288,7 @@
                 "update_notification_channel_name": "Aggiornamenti",
                 "update_notification_channel_description": "Ricevi una notifica quando sono disponibili nuove versioni",
                 "update_notification_title": "Nuovo aggiornamento disponibile",
-                "update_notification_text": "Tocca per aprire Purrfect e scaricare l'ultima build.",
+                "update_notification_text": "Tocca per aprire Hollowify e scaricare l'ultima build.",
                 "app_theme_title": "Tema App",
                 "theme_icon_description": "Apri selettore tema",
                 "theme_mode_system": "Sistema",
@@ -305,10 +305,10 @@
                 "customize_bottom_bar_title": "Personalizza Barra Inferiore",
                 "customize_bottom_bar_subtitle": "Scegli quali schede mostrare nella schermata home",
                 "available_tabs_title": "Schede Disponibili",
-                "reset_setup_title": "Ripristina Purrfect",
+                "reset_setup_title": "Ripristina Hollowify",
                 "reset_setup_action": "Ripristina e riavvia configurazione",
                 "reset_setup_dialog_title": "Sei sicuro?",
-                "reset_setup_dialog_text": "Questo ripristinerà Purrfect e riavvierà la configurazione.",
+                "reset_setup_dialog_text": "Questo ripristinerà Hollowify e riavvierà la configurazione.",
                 "reset_button": "Ripristina",
                 "done_button": "Fatto",
                 "clear_friend_feed": "Pulisci Feed Amici",
@@ -331,8 +331,8 @@
             "tasks": {
                 "no_tasks": "Nessuna attività",
                 "merge_button": "Unisci",
-                "summary_active": "{active} attivi \u00b7 {recent} recenti",
-                "summary_idle": "Inattivo \u00b7 {recent} recenti",
+                "summary_active": "{active} attivi · {recent} recenti",
+                "summary_idle": "Inattivo · {recent} recenti",
                 "running_count": "{count} in esecuzione",
                 "clear_button_description": "Pulisci attività",
                 "failed_to_open_file": "Impossibile aprire il file",
@@ -345,17 +345,17 @@
                 "remove_all_tasks_confirm": "Rimuovere tutte le attività?"
             },
             "features": {
-            "disabled": "Disabilitato",
-            "export_option": "Esporta",
-            "import_option": "Importa",
-            "reset_option": "Ripristina",
-            "config_export_success_toast": "Configurazione esportata con successo",
-            "config_import_success_toast": "Configurazione importata con successo",
-            "config_import_failure_toast": "Impossibile importare la configurazione {error}",
-            "config_export_failure_toast": "Impossibile esportare la configurazione {error}",
-            "saved_config_snackbar": "Configurazione salvata",
-            "older_required": "Questa funzionalità richiede Snapchat v{version} o precedente per funzionare correttamente",
-            "newer_required": "Questa funzionalità richiede Snapchat v{version} o successiva per funzionare correttamente",
+                "disabled": "Disabilitato",
+                "export_option": "Esporta",
+                "import_option": "Importa",
+                "reset_option": "Ripristina",
+                "config_export_success_toast": "Configurazione esportata con successo",
+                "config_import_success_toast": "Configurazione importata con successo",
+                "config_import_failure_toast": "Impossibile importare la configurazione {error}",
+                "config_export_failure_toast": "Impossibile esportare la configurazione {error}",
+                "saved_config_snackbar": "Configurazione salvata",
+                "older_required": "Questa funzionalità richiede Snapchat v{version} o precedente per funzionare correttamente",
+                "newer_required": "Questa funzionalità richiede Snapchat v{version} o successiva per funzionare correttamente",
                 "search_button": "Cerca",
                 "search_results_count": "{count} messaggi",
                 "clear_history": "Cancella cronologia ricerche",
@@ -517,7 +517,7 @@
             },
             "scripting_warning": {
                 "title": "Attenzione",
-                "content": "Purrfect include uno strumento di scripting, che consente l'esecuzione di codice definito dall'utente sul dispositivo. Usa estrema cautela e installa solo moduli da fonti conosciute e affidabili. I moduli non autorizzati o non verificati possono comportare rischi di sicurezza per il tuo sistema."
+                "content": "Hollowify include uno strumento di scripting, che consente l'esecuzione di codice definito dall'utente sul dispositivo. Usa estrema cautela e installa solo moduli da fonti conosciute e affidabili. I moduli non autorizzati o non verificati possono comportare rischi di sicurezza per il tuo sistema."
             },
             "reset_config": {
                 "title": "Ripristina configurazione",
@@ -879,7 +879,7 @@
         },
         "change_language": {
             "name": "Cambia Lingua",
-            "description": "Cambia la lingua di Purrfect"
+            "description": "Cambia la lingua di Hollowify"
         },
         "file_imports": {
             "name": "Importazioni File",
@@ -896,9 +896,9 @@
     },
     "features": {
         "notices": {
-            "unstable": "\u26a0 Instabile",
-            "ban_risk": "\u26a0 Questa funzionalità potrebbe causare ban",
-            "internal_behavior": "\u26a0 Questo potrebbe interrompere il comportamento interno di Snapchat"
+            "unstable": "⚠ Instabile",
+            "ban_risk": "⚠ Questa funzionalità potrebbe causare ban",
+            "internal_behavior": "⚠ Questo potrebbe interrompere il comportamento interno di Snapchat"
         },
         "properties": {
             "downloader": {
@@ -1130,7 +1130,7 @@
                     },
                     "stealth_mode_indicator": {
                         "name": "Indicatore Modalità Stealth",
-                        "description": "Aggiunge un'emoji \ud83d\udc7b accanto alle conversazioni in modalità stealth"
+                        "description": "Aggiunge un'emoji 👻 accanto alle conversazioni in modalità stealth"
                     },
                     "edit_text_override": {
                         "name": "Override Modifica Testo",
@@ -1147,6 +1147,14 @@
                     "settings_menu": {
                         "name": "Menu Impostazioni",
                         "description": "Scegli tra i layout del menu impostazioni nuovo e legacy"
+                    },
+                    "old_style_friend_shortcuts": {
+                        "name": "Old-Style Friend Shortcuts (Static Order)",
+                        "description": "Restores classic compact emoji pill shortcuts on the Friends Feed and locks shortcut order so custom shortcuts never reorder dynamically"
+                    },
+                    "send_to_select_all_shortcut": {
+                        "name": "Send To 'Select All' Shortcut",
+                        "description": "Adds a '⚡ All' shortcut pill to the Send To screen shortcuts bar to fetch and select all friends in one tap"
                     }
                 }
             },
@@ -1967,7 +1975,7 @@
                                     },
                                     "composer_logs": {
                                         "name": "Log Composer",
-                                        "description": "Reindirizza i log della console di Composer a Purrfect"
+                                        "description": "Reindirizza i log della console di Composer a Hollowify"
                                     }
                                 }
                             },
@@ -2117,7 +2125,7 @@
                         "properties": {
                             "encrypted_message_indicator": {
                                 "name": "Indicatore Messaggio Criptato",
-                                "description": "Aggiunge un'emoji \ud83d\udd12 accanto ai messaggi criptati"
+                                "description": "Aggiunge un'emoji 🔒 accanto ai messaggi criptati"
                             },
                             "force_message_encryption": {
                                 "name": "Forza Crittografia Messaggio",
@@ -2149,7 +2157,7 @@
             },
             "scripting": {
                 "name": "Scripting",
-                "description": "Esegui script personalizzati per estendere Purrfect",
+                "description": "Esegui script personalizzati per estendere Hollowify",
                 "properties": {
                     "developer_mode": {
                         "name": "Modalità Sviluppatore",
@@ -2214,7 +2222,7 @@
             },
             "auto_reload": {
                 "snapchat_only": "Ricarica solo Snapchat",
-                "all": "Ricarica Snapchat + Purrfect",
+                "all": "Ricarica Snapchat + Hollowify",
                 "null": "Predefinito"
             },
             "walk_radius": {
@@ -2224,20 +2232,20 @@
                 "null": "Usa livello batteria reale"
             },
             "friend_feed_menu_buttons": {
-                "auto_download": "\u2b07\ufe0f Auto Download",
-                "auto_save": "\ud83d\udcac Auto Salvataggio Messaggi",
-                "unsaveable_messages": "\u2b07\ufe0f Messaggi Non Salvabili",
-                "auto_open_snaps": "\ud83d\udcf7 Apertura Automatica Snap",
-                "stealth": "\ud83d\udc7b Modalità Stealth",
-                "auto_reply": "\ud83d\udce8 Risposta Automatica",
-                "auto_delete_sent_messages": "\ud83d\uddd1\ufe0f Eliminazione Automatica Messaggi Inviati",
-                "mark_snaps_as_seen": "\ud83d\udc40 Segna Snap come visti",
-                "mark_stories_as_seen_locally": "\ud83d\udc40 Segna Storie come viste localmente",
-                "conversation_info": "\ud83d\udc64 Info Conversazione",
-                "e2e_encryption": "\ud83d\udd12 Usa Crittografia E2E",
-                "message_logger": "\ud83d\udcdd Logger Messaggi",
-                "auto_read": "\u2705 Lettura Automatica",
-                "hide_typing_indicator": "\ud83d\ude48 Nascondi Indicatore Digitazione"
+                "auto_download": "⬇️ Auto Download",
+                "auto_save": "💬 Auto Salvataggio Messaggi",
+                "unsaveable_messages": "⬇️ Messaggi Non Salvabili",
+                "auto_open_snaps": "📷 Apertura Automatica Snap",
+                "stealth": "👻 Modalità Stealth",
+                "auto_reply": "📨 Risposta Automatica",
+                "auto_delete_sent_messages": "🗑️ Eliminazione Automatica Messaggi Inviati",
+                "mark_snaps_as_seen": "👀 Segna Snap come visti",
+                "mark_stories_as_seen_locally": "👀 Segna Storie come viste localmente",
+                "conversation_info": "👤 Info Conversazione",
+                "e2e_encryption": "🔒 Usa Crittografia E2E",
+                "message_logger": "📝 Logger Messaggi",
+                "auto_read": "✅ Lettura Automatica",
+                "hide_typing_indicator": "🙈 Nascondi Indicatore Digitazione"
             },
             "schedule_scheduled_for": "Programmato per {name} tra {time}",
             "schedule_sending_in": "Invio tra {time}",
@@ -2340,16 +2348,16 @@
             "custom_android_id": {
                 "null": "Usa vero Android ID"
             },
-	            "add_friend_source_spoof": {
-	                "added_by_username": "Tramite Username",
-	                "added_by_mention": "Tramite Menzione",
-	                "added_by_group_chat": "Tramite Chat di Gruppo",
-	                "added_by_qr_code": "Tramite Codice QR",
-	                "added_by_community": "Tramite Community",
-	                "added_by_quick_add": "Tramite Aggiunta Rapida (alto rischio ban)",
-	                "added_by_spotlight": "Tramite Spotlight",
-	                "null": "Non spoofare fonte"
-	            },
+            "add_friend_source_spoof": {
+                "added_by_username": "Tramite Username",
+                "added_by_mention": "Tramite Menzione",
+                "added_by_group_chat": "Tramite Chat di Gruppo",
+                "added_by_qr_code": "Tramite Codice QR",
+                "added_by_community": "Tramite Community",
+                "added_by_quick_add": "Tramite Aggiunta Rapida (alto rischio ban)",
+                "added_by_spotlight": "Tramite Spotlight",
+                "null": "Non spoofare fonte"
+            },
             "custom_streaks_expiration_format": {
                 "null": "Default di Sistema"
             },
@@ -2455,8 +2463,8 @@
             },
             "spotlight_comments_username_icon": {
                 "user": "Icona Username",
-                "\ud83d\udc64": "Icona Username",
-                "[\ud83d\udc64]": "Icona Username",
+                "👤": "Icona Username",
+                "[👤]": "Icona Username",
                 "default": "Icona Username",
                 "no_icon": "Nessuna icona"
             },
@@ -2539,11 +2547,11 @@
                 "phone_calls": "Chiamate Telefoniche"
             },
             "message_indicators": {
-                "encryption_indicator": "Aggiunge un'icona \ud83d\udd12 accanto ai messaggi che sono stati inviati solo a te",
+                "encryption_indicator": "Aggiunge un'icona 🔒 accanto ai messaggi che sono stati inviati solo a te",
                 "platform_indicator": "Aggiunge l'icona della piattaforma da cui un media è stato inviato (es. Android, iOS, Web)",
-                "location_indicator": "Aggiunge un'icona \ud83d\udccd agli snap quando sono stati inviati con la posizione abilitata",
+                "location_indicator": "Aggiunge un'icona 📍 agli snap quando sono stati inviati con la posizione abilitata",
                 "ovf_editor_indicator": "Indica se uno snap è stato inviato usando OVF Editor",
-                "director_mode_indicator": "Aggiunge un'icona \u270f\ufe0f agli snap quando sono stati inviati usando la Modalità Director, che può essere usata per inviare immagini della galleria come snap"
+                "director_mode_indicator": "Aggiunge un'icona ✏️ agli snap quando sono stati inviati usando la Modalità Director, che può essere usata per inviare immagini della galleria come snap"
             },
             "auto_mark_as_read": {
                 "conversation_read": "Segna conversazione come letta all'invio di un messaggio",
@@ -2767,7 +2775,6 @@
         "show_chat_edit_history": "Mostra Cronologia Modifiche Chat",
         "convert_message": "Converti Messaggio"
     },
-
     "chat_wallpaper_downloader": {
         "download_button": "Scarica Sfondo Chat"
     },
@@ -3108,7 +3115,7 @@
         "queue_cleared": "Coda svuotata e statistiche resettate",
         "queue_cleared_title": "Coda svuotata",
         "queue_cleared_reset": "Coda Svuotata & Resettata",
-        "queue_cleared_feedback": "Svuotati {count} snap in coda \u2022 Resettato conteggio {processed} elaborati",
+        "queue_cleared_feedback": "Svuotati {count} snap in coda • Resettato conteggio {processed} elaborati",
         "queue_cleared_feedback_simple": "Resettato conteggio {processed} elaborati",
         "unknown_sender": "Sconosciuto",
         "unknown_user": "Utente Sconosciuto",
@@ -3572,9 +3579,9 @@
     "toast_init_script_runtime_failed": "Impossibile inizializzare runtime script!",
     "toast_database_corrupted": "Database {path} corrotto! Riavvio ...",
     "toast_feature_init_failed": "Impossibile inizializzare funzionalità {feature}! Controlla logcat per maggiori dettagli.",
-    "toast_updating_purrfect": "Aggiornamento Purrfect. Attendere prego...",
-    "toast_update_purrfect_failed": "Impossibile aggiornare Purrfect. Per favore controlla logcat per maggiori dettagli.",
-    "toast_purrfect_updated": "Purrfect aggiornato!",
+    "toast_updating_purrfect": "Aggiornamento Hollowify. Attendere prego...",
+    "toast_update_purrfect_failed": "Impossibile aggiornare Hollowify. Per favore controlla logcat per maggiori dettagli.",
+    "toast_purrfect_updated": "Hollowify aggiornato!",
     "toast_export_memories_failed": "Impossibile esportare ricordi",
     "toast_exported_to_path": "Esportato in {path}",
     "toast_open_memories_db_failed": "Impossibile aprire database ricordi",

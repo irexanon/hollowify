@@ -7,10 +7,10 @@
             "important_confirm_timeout": "I understand ({seconds}s)",
             "important_confirm": "I understand",
             "important_title": "Important!",
-            "important_message": "If you have used SnapEnhance or any other mod besides Purrfect, we recommend uninstalling everything and staying on stock Snapchat for one week. Then switch to Purrfect after next Friday.",
-            "language_subtitle": "Tune Purrfect to speak your voice before anything else.",
+            "important_message": "If you have used SnapEnhance or any other mod besides Hollowify, we recommend uninstalling everything and staying on stock Snapchat for one week. Then switch to Hollowify after next Friday.",
+            "language_subtitle": "Tune Hollowify to speak your voice before anything else.",
             "install_mode_title": "Choose your device",
-            "install_mode_subtitle": "Pick the path that matches how you'll install Purrfect.",
+            "install_mode_subtitle": "Pick the path that matches how you'll install Hollowify.",
             "permissions_subtitle": "Grant the essentials so overlays, downloads, and alerts stay reliable.",
             "patch_title": "Auto Patcher",
             "patch_subtitle": "Streamlined download, patch, and install with a single flow.",
@@ -37,12 +37,12 @@
             "notice_title": "Please note!",
             "notice_intro": "Select the type of device you have: rooted or non-rooted. If you are unsure, choose Non-root and continue.",
             "notice_non_root_title": "Non-rooted devices",
-            "notice_non_root_body": "Select Non-root and the app will handle everything. Tap Install Patched Snapchat when it appears. After it installs, do not open Snapchat yet. Continue the Purrfect setup; once it finishes, you can open Snapchat and enjoy.",
+            "notice_non_root_body": "Select Non-root and the app will handle everything. Tap Install Patched Snapchat when it appears. After it installs, do not open Snapchat yet. Continue the Hollowify setup; once it finishes, you can open Snapchat and enjoy.",
             "notice_root_title": "Rooted devices",
-            "notice_root_body": "Make sure you have flashed LSPosed first. We recommend JingMatrix LSPosed or LSPosed Irena. After you select Root, the app will install the recommended Snapchat version. Do not open it yet; continue the Purrfect setup. When setup finishes, enable Purrfect in LSPosed and reboot your phone. Then start using Snapchat. We highly recommend detaching Snapchat from the Play Store with the Zygisk Detach module to prevent auto-updates.",
+            "notice_root_body": "Make sure you have flashed LSPosed first. We recommend JingMatrix LSPosed or LSPosed Irena. After you select Root, the app will install the recommended Snapchat version. Do not open it yet; continue the Hollowify setup. When setup finishes, enable Hollowify in LSPosed and reboot your phone. Then start using Snapchat. We highly recommend detaching Snapchat from the Play Store with the Zygisk Detach module to prevent auto-updates.",
             "notice_issues_hint": "If you run into any installation issues, the solution will appear here. Please read it carefully.",
             "notice_note_prefix": "Note: ",
-            "notice_note_body": "New Accounts easily get locked! It is recommended to use an older account with Purrfect.",
+            "notice_note_body": "New Accounts easily get locked! It is recommended to use an older account with Hollowify.",
             "step_title": "Choose your device",
             "step_subtitle": "If you don't know, select Non-rooted device and proceed.",
             "root_option_title": "Rooted device",
@@ -53,7 +53,7 @@
         },
         "mappings": {
             "dialog": "Generating Mappings...",
-            "generate_failure_no_snapchat": "Purrfect was unable to detect Snapchat, please try reinstalling Snapchat.",
+            "generate_failure_no_snapchat": "Hollowify was unable to detect Snapchat, please try reinstalling Snapchat.",
             "generate_failure": "An error occurred while trying to generate mappings, please try again.",
             "confirm_understand_timeout": "I understand ({seconds}s)",
             "confirm_understand": "I understand",
@@ -63,7 +63,7 @@
             "notice_step_2": "2. If it still fails, tap the login button repeatedly. This usually covers the next chunk.",
             "notice_step_3": "3. If it still fails, clear Snapchat's data, disable any VPN, and log in again.",
             "notice_rooted_title": "For rooted users:",
-            "notice_rooted_body": "Reopen Snapchat and log in. If it still fails, disable Purrfect in LSPosed, log in, then re-enable Purrfect.",
+            "notice_rooted_body": "Reopen Snapchat and log in. If it still fails, disable Hollowify in LSPosed, log in, then re-enable Hollowify.",
             "warnings_info": "{count} warning(s) occurred while generating mappings:\n\n{warnings}",
             "progress_hint": "This only takes a moment. Keep the app open while magic happens!"
         },
@@ -91,7 +91,7 @@
             "issues_conflict_fix": "Fix: Download Snapchat from the Play Store and uninstall it without keeping data. Run Auto Patcher again. If it still does not work, run:",
             "issues_adb_command": "adb uninstall com.snapchat.android",
             "issues_invalid_issue": "Issue: App not installed because the package appears to be invalid.",
-            "issues_invalid_fix": "Fix: Download and install JingMatrix LSPatch, then patch a Snapchat version (any one) from this range, i.e. between 13.65.1.0 and 13.71.0.51, in Integrated mode. Select Embed Modules and embed the Purrfect APK. Then choose Skip auto setup during Purrfect setup to skip Auto Patcher.",
+            "issues_invalid_fix": "Fix: Download and install JingMatrix LSPatch, then patch a Snapchat version (any one) from this range, i.e. between 13.65.1.0 and 13.71.0.51, in Integrated mode. Select Embed Modules and embed the Hollowify APK. Then choose Skip auto setup during Hollowify setup to skip Auto Patcher.",
             "status_downloading": "Downloading Snapchat {percent}%",
             "status_patching": "Patching...",
             "status_initializing": "Initialising...",
@@ -119,7 +119,7 @@
         "pick_language": {
             "current_selection": "Current selection",
             "browse_languages": "Browse languages",
-            "change_anytime_hint": "You can change this anytime from Purrfect settings.",
+            "change_anytime_hint": "You can change this anytime from Hollowify settings.",
             "available_languages": "Available Languages"
         },
         "root_install": {
@@ -155,7 +155,7 @@
             "no_picker_title": "Folder picker unavailable",
             "no_picker_message": "Some cloned/dual-app environments block the system folder picker. You can continue using the system default save location, or open the app outside clone mode to select a custom folder.",
             "use_default_button": "Use default",
-            "permission_hint": "Purrfect requires Storage permissions to download and Save Media from Snapchat."
+            "permission_hint": "Hollowify requires Storage permissions to download and Save Media from Snapchat."
         }
     },
     "scopes": {
@@ -198,7 +198,7 @@
         "sections": {
             "home": {
                 "version_title": "v{versionName}",
-                "update_title": "Purrfect Update",
+                "update_title": "Hollowify Update",
                 "reddit_update_title": "Update Reddit",
                 "update_content": "Version {version} is available!",
                 "reddit_update_content": "Reddit version {version} is available!",
@@ -211,7 +211,7 @@
                 "purr_aura_inactive_label": "PurrAura Inactive",
                 "open_settings_button": "Open Settings",
                 "wiki_button": "Wiki",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram",
                 "channel_label_stable": "Stable",
                 "channel_label_prerelease": "Pre-release",
@@ -221,7 +221,7 @@
                 "update_download_completed_toast": "Download completed",
                 "update_install_failed_toast": "Failed to install update. Check logs for more details.",
                 "update_download_failed_toast": "Download failed: {error}",
-                "debug_build_summary_title": "You are running a debug build of Purrfect",
+                "debug_build_summary_title": "You are running a debug build of Hollowify",
                 "debug_build_summary_content": "Version {versionName} ({versionCode})",
                 "debug_build_summary_date": "Build date: {date} ({days} days ago)",
                 "quick_actions_title": "Quick Actions",
@@ -245,14 +245,14 @@
                 "announcements_dialog_empty": "Announcements not available"
             },
             "home_about": {
-                "about_title": "Purrfect",
+                "about_title": "Hollowify",
                 "about_tagline": "An Xposed Module meant to enhance your Snapchat experience!",
                 "about_lead_developers_title": "Lead Developers",
                 "about_story_title": "Our Story",
-                "about_story": "Purrfect was founded on 2nd of October, 2025, as a fork of SnapEnhance by ΞTΞRNAL with a vision to provide users the quality Snapchat experience they deserve. This app was just meant to be a minor update in the SnapEnhance repository, but it soon became a separate app wherein the contributors kept adding features. Then the developer <RSR/> joined the team, and this app soon became a huge success. We received much love and support and gained 1K+ downloads in just two days! We thank all users and contributors; without your support, we wouldn't have reached this place. We would also like to convey our huge thanks to rhunk, the lead developer of SnapEnhance, as without him, this app wouldn't even exist. We are immensely grateful to him. Lastly, we would like to thank all our admins, notably: CLASSIC GENIUS, Harry, Sujal, Zain & 𝚜𝚌𝚑𝚛𝚘𝚍𝚒𝚗𝚐𝚎𝚛𝚜𝚙𝚎𝚝, who were right there with us from the very beginning. We would also like to thank all testers, notably Leo & Toxic, who tested and reported bugs continuously. We are immensely grateful for your contribution.",
-                "about_thanks_title": "With love, Purrfect Team",
+                "about_story": "Hollowify was founded on 2nd of October, 2025, as a fork of SnapEnhance by ΞTΞRNAL with a vision to provide users the quality Snapchat experience they deserve. This app was just meant to be a minor update in the SnapEnhance repository, but it soon became a separate app wherein the contributors kept adding features. Then the developer <RSR/> joined the team, and this app soon became a huge success. We received much love and support and gained 1K+ downloads in just two days! We thank all users and contributors; without your support, we wouldn't have reached this place. We would also like to convey our huge thanks to rhunk, the lead developer of SnapEnhance, as without him, this app wouldn't even exist. We are immensely grateful to him. Lastly, we would like to thank all our admins, notably: CLASSIC GENIUS, Harry, Sujal, Zain & 𝚜𝚌𝚑𝚛𝚘𝚍𝚒𝚗𝚐𝚎𝚛𝚜𝚙𝚎𝚝, who were right there with us from the very beginning. We would also like to thank all testers, notably Leo & Toxic, who tested and reported bugs continuously. We are immensely grateful for your contribution.",
+                "about_thanks_title": "With love, Hollowify Team",
                 "about_magic_toast": "Tap 5 times in this screen to see some magic 😉!",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram"
             },
             "home_logs": {
@@ -328,7 +328,7 @@
                 "update_notification_channel_name": "Updates",
                 "update_notification_channel_description": "Get notified when new releases are available",
                 "update_notification_title": "New update available",
-                "update_notification_text": "Tap to open Purrfect and download the latest build.",
+                "update_notification_text": "Tap to open Hollowify and download the latest build.",
                 "app_theme_title": "App Theme",
                 "theme_icon_description": "Open theme chooser",
                 "theme_mode_system": "System",
@@ -345,10 +345,10 @@
                 "customize_bottom_bar_title": "Customise Bottom Bar",
                 "customize_bottom_bar_subtitle": "Pick which tabs show on your home screen",
                 "available_tabs_title": "Available Tabs",
-                "reset_setup_title": "Reset Purrfect",
+                "reset_setup_title": "Reset Hollowify",
                 "reset_setup_action": "Reset and restart setup",
                 "reset_setup_dialog_title": "Are you sure?",
-                "reset_setup_dialog_text": "This will reset Purrfect and restart setup.",
+                "reset_setup_dialog_text": "This will reset Hollowify and restart setup.",
                 "reset_button": "Reset",
                 "done_button": "Done",
                 "clear_friend_feed": "Clear Friend Feed",
@@ -557,7 +557,7 @@
             },
             "scripting_warning": {
                 "title": "Warning",
-                "content": "Purrfect includes a scripting tool, allowing the execution of user-defined code on your device. Use extreme caution and only install modules from known, reliable sources. Unauthorized or unverified modules may pose security risks to your system."
+                "content": "Hollowify includes a scripting tool, allowing the execution of user-defined code on your device. Use extreme caution and only install modules from known, reliable sources. Unauthorized or unverified modules may pose security risks to your system."
             },
             "reset_config": {
                 "title": "Reset config",
@@ -947,7 +947,7 @@
         },
         "change_language": {
             "name": "Change Language",
-            "description": "Change the language of Purrfect"
+            "description": "Change the language of Hollowify"
         },
         "repatch_reddit": {
             "name": "Repatch Reddit",
@@ -1486,6 +1486,14 @@
                     "settings_menu": {
                         "name": "Settings Menu",
                         "description": "Choose between the new and legacy settings menu layouts"
+                    },
+                    "old_style_friend_shortcuts": {
+                        "name": "Old-Style Friend Shortcuts (Static Order)",
+                        "description": "Restores classic compact emoji pill shortcuts on the Friends Feed and locks shortcut order so custom shortcuts never reorder dynamically"
+                    },
+                    "send_to_select_all_shortcut": {
+                        "name": "Send To 'Select All' Shortcut",
+                        "description": "Adds a '⚡ All' shortcut pill to the Send To screen shortcuts bar to fetch and select all friends in one tap"
                     }
                 }
             },
@@ -2328,7 +2336,7 @@
                                     },
                                     "composer_logs": {
                                         "name": "Composer Logs",
-                                        "description": "Redirects console logs of Composer to Purrfect"
+                                        "description": "Redirects console logs of Composer to Hollowify"
                                     }
                                 }
                             },
@@ -2544,7 +2552,7 @@
             },
             "scripting": {
                 "name": "Scripting",
-                "description": "Run custom scripts to extend Purrfect",
+                "description": "Run custom scripts to extend Hollowify",
                 "properties": {
                     "developer_mode": {
                         "name": "Developer Mode",
@@ -2591,7 +2599,7 @@
                 }
             },
             "instagram": {
-                "name": "PurrfectInsta",
+                "name": "HollowifyInsta",
                 "description": "Instagram privacy, cleanup, media, and interface hooks",
                 "properties": {
                     "developer": {
@@ -3141,7 +3149,7 @@
                             },
                             "showFeatureToasts": {
                                 "name": "Show Feature Toasts",
-                                "description": "Show short status toasts when PurrfectInsta actions run"
+                                "description": "Show short status toasts when HollowifyInsta actions run"
                             },
                             "enableStoryMentions": {
                                 "name": "View Story Mentions",
@@ -3181,7 +3189,7 @@
                             },
                             "knownChatNames": {
                                 "name": "Known Chat Names",
-                                "description": "Cached Direct chat names detected by PurrfectInsta"
+                                "description": "Cached Direct chat names detected by HollowifyInsta"
                             },
                             "enableActivityHistory": {
                                 "name": "Activity History Logging",
@@ -3259,7 +3267,7 @@
             },
             "auto_reload": {
                 "snapchat_only": "Reload Snapchat only",
-                "all": "Reload Snapchat + Purrfect",
+                "all": "Reload Snapchat + Hollowify",
                 "null": "Default"
             },
             "walk_radius": {
@@ -4664,9 +4672,9 @@
     "toast_init_script_runtime_failed": "Failed to initialise script runtime!",
     "toast_database_corrupted": "Database {path} is corrupted! Restarting ...",
     "toast_feature_init_failed": "Failed to init feature {feature}! Check logcat for more details.",
-    "toast_updating_purrfect": "Updating Purrfect. Please wait...",
-    "toast_update_purrfect_failed": "Failed to update Purrfect. Please check logcat for more details.",
-    "toast_purrfect_updated": "Purrfect updated!",
+    "toast_updating_purrfect": "Updating Hollowify. Please wait...",
+    "toast_update_purrfect_failed": "Failed to update Hollowify. Please check logcat for more details.",
+    "toast_purrfect_updated": "Hollowify updated!",
     "toast_export_memories_failed": "Failed to export memories",
     "toast_exported_to_path": "Exported to {path}",
     "toast_open_memories_db_failed": "Failed to open memories database",

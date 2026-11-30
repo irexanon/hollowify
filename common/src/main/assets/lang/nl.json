@@ -7,10 +7,10 @@
             "important_confirm_timeout": "Ik begrijp het ({seconds}s)",
             "important_confirm": "Ik begrijp het",
             "important_title": "Belangrijk!",
-            "important_message": "Als je SnapEnhance of een andere mod naast Purrfect hebt gebruikt, raden we aan alles te verwijderen en een week op de standaard Snapchat te blijven. Stap daarna, na aanstaande vrijdag, over op Purrfect.",
-            "language_subtitle": "Stel Purrfect in op jouw taal voordat je iets anders doet.",
+            "important_message": "Als je SnapEnhance of een andere mod naast Hollowify hebt gebruikt, raden we aan alles te verwijderen en een week op de standaard Snapchat te blijven. Stap daarna, na aanstaande vrijdag, over op Hollowify.",
+            "language_subtitle": "Stel Hollowify in op jouw taal voordat je iets anders doet.",
             "install_mode_title": "Kies je apparaat",
-            "install_mode_subtitle": "Kies het pad dat past bij hoe je Purrfect gaat installeren.",
+            "install_mode_subtitle": "Kies het pad dat past bij hoe je Hollowify gaat installeren.",
             "permissions_subtitle": "Verleen de essentiële rechten zodat overlays, downloads en meldingen betrouwbaar blijven.",
             "patch_title": "Auto Patcher",
             "patch_subtitle": "Gestroomlijnd downloaden, patchen en installeren in één keer.",
@@ -37,12 +37,12 @@
             "notice_title": "Let op!",
             "notice_intro": "Selecteer het type apparaat dat je hebt: geroot of niet-geroot. Als je het niet zeker weet, kies dan Niet-geroot en ga verder.",
             "notice_non_root_title": "Niet-geroote apparaten",
-            "notice_non_root_body": "Selecteer Niet-geroot en de app regelt alles. Tik op 'Gepatched Snapchat installeren' wanneer dit verschijnt. Open Snapchat na installatie nog niet. Ga verder met de Purrfect-installatie; zodra deze klaar is, kun je Snapchat openen en genieten.",
+            "notice_non_root_body": "Selecteer Niet-geroot en de app regelt alles. Tik op 'Gepatched Snapchat installeren' wanneer dit verschijnt. Open Snapchat na installatie nog niet. Ga verder met de Hollowify-installatie; zodra deze klaar is, kun je Snapchat openen en genieten.",
             "notice_root_title": "Geroote apparaten",
-            "notice_root_body": "Zorg ervoor dat je eerst LSPosed hebt geflasht. We raden JingMatrix LSPosed of LSPosed Irena aan. Nadat je Root hebt geselecteerd, installeert de app de aanbevolen Snapchat-versie. Open deze nog niet; ga verder met de Purrfect-installatie. Wanneer de installatie klaar is, schakel je Purrfect in LSPosed in en herstart je je telefoon. Begin daarna met het gebruik van Snapchat. We raden ten zeerste aan Snapchat los te koppelen van de Play Store met de Zygisk Detach-module om automatische updates te voorkomen.",
+            "notice_root_body": "Zorg ervoor dat je eerst LSPosed hebt geflasht. We raden JingMatrix LSPosed of LSPosed Irena aan. Nadat je Root hebt geselecteerd, installeert de app de aanbevolen Snapchat-versie. Open deze nog niet; ga verder met de Hollowify-installatie. Wanneer de installatie klaar is, schakel je Hollowify in LSPosed in en herstart je je telefoon. Begin daarna met het gebruik van Snapchat. We raden ten zeerste aan Snapchat los te koppelen van de Play Store met de Zygisk Detach-module om automatische updates te voorkomen.",
             "notice_issues_hint": "Als je installatieproblemen tegenkomt, verschijnt de oplossing hier. Lees het zorgvuldig.",
             "notice_note_prefix": "Opmerking: ",
-            "notice_note_body": "Nieuwe accounts worden snel vergrendeld! Het wordt aanbevolen om een ouder account te gebruiken met Purrfect.",
+            "notice_note_body": "Nieuwe accounts worden snel vergrendeld! Het wordt aanbevolen om een ouder account te gebruiken met Hollowify.",
             "step_title": "Kies je apparaat",
             "step_subtitle": "Als je het niet weet, selecteer dan Niet-geroot apparaat en ga verder.",
             "root_option_title": "Geroot apparaat",
@@ -53,7 +53,7 @@
         },
         "mappings": {
             "dialog": "Mappings genereren...",
-            "generate_failure_no_snapchat": "Purrfect kon Snapchat niet detecteren, probeer Snapchat opnieuw te installeren.",
+            "generate_failure_no_snapchat": "Hollowify kon Snapchat niet detecteren, probeer Snapchat opnieuw te installeren.",
             "generate_failure": "Er is een fout opgetreden bij het genereren van mappings, probeer het opnieuw.",
             "confirm_understand_timeout": "Ik begrijp het ({seconds}s)",
             "confirm_understand": "Ik begrijp het",
@@ -63,7 +63,7 @@
             "notice_step_2": "2. Als het nog steeds mislukt, tik dan herhaaldelijk op de inlogknop. Dit werkt meestal voor de volgende stap.",
             "notice_step_3": "3. Als het nog steeds mislukt, wis dan de gegevens van Snapchat, schakel eventuele VPN's uit en log opnieuw in.",
             "notice_rooted_title": "Voor geroote gebruikers:",
-            "notice_rooted_body": "Heropen Snapchat en log in. Als het nog steeds mislukt, schakel Purrfect uit in LSPosed, log in en schakel Purrfect vervolgens weer in.",
+            "notice_rooted_body": "Heropen Snapchat en log in. Als het nog steeds mislukt, schakel Hollowify uit in LSPosed, log in en schakel Hollowify vervolgens weer in.",
             "warnings_info": "{count} waarschuwing(en) opgetreden tijdens het genereren van mappings:\n\n{warnings}",
             "progress_hint": "Dit duurt maar even. Houd de app open terwijl de magie gebeurt!"
         },
@@ -91,7 +91,7 @@
             "issues_conflict_fix": "Oplossing: Download Snapchat uit de Play Store en verwijder het zonder gegevens te behouden. Voer Auto Patcher opnieuw uit. Als het nog steeds niet werkt, voer uit:",
             "issues_adb_command": "adb uninstall com.snapchat.android",
             "issues_invalid_issue": "Probleem: App niet geïnstalleerd omdat het pakket ongeldig lijkt.",
-            "issues_invalid_fix": "Oplossing: Download en installeer JingMatrix LSPatch, patch vervolgens een Snapchat-versie (willekeurig) uit dit bereik, d.w.z. tussen 13.65.1.0 en 13.71.0.51, in Integrated-modus. Selecteer Embed Modules en sluit de Purrfect APK in. Kies vervolgens 'Automatische installatie overslaan' tijdens de Purrfect-setup om Auto Patcher over te slaan.",
+            "issues_invalid_fix": "Oplossing: Download en installeer JingMatrix LSPatch, patch vervolgens een Snapchat-versie (willekeurig) uit dit bereik, d.w.z. tussen 13.65.1.0 en 13.71.0.51, in Integrated-modus. Selecteer Embed Modules en sluit de Hollowify APK in. Kies vervolgens 'Automatische installatie overslaan' tijdens de Hollowify-setup om Auto Patcher over te slaan.",
             "status_downloading": "Snapchat downloaden {percent}%",
             "status_patching": "Patchen...",
             "status_initializing": "Initialiseren...",
@@ -119,7 +119,7 @@
         "pick_language": {
             "current_selection": "Huidige selectie",
             "browse_languages": "Talen doorbladeren",
-            "change_anytime_hint": "Je kunt dit op elk moment wijzigen in de Purrfect-instellingen.",
+            "change_anytime_hint": "Je kunt dit op elk moment wijzigen in de Hollowify-instellingen.",
             "available_languages": "Beschikbare talen"
         },
         "root_install": {
@@ -155,7 +155,7 @@
             "no_picker_title": "Mapkiezer niet beschikbaar",
             "no_picker_message": "Sommige gekloonde/dual-app omgevingen blokkeren de systeemmapkiezer. Je kunt doorgaan met de standaard opslaglocatie van het systeem, of de app openen buiten de kloonmodus om een aangepaste map te selecteren.",
             "use_default_button": "Gebruik standaard",
-            "permission_hint": "Purrfect heeft opslagrechten nodig om media van Snapchat te downloaden en op te slaan."
+            "permission_hint": "Hollowify heeft opslagrechten nodig om media van Snapchat te downloaden en op te slaan."
         }
     },
     "scopes": {
@@ -198,7 +198,7 @@
         "sections": {
             "home": {
                 "version_title": "v{versionName}",
-                "update_title": "Purrfect Update",
+                "update_title": "Hollowify Update",
                 "update_content": "Versie {version} is beschikbaar!",
                 "update_button": "Downloaden",
                 "hero_tagline": "Een Xposed-module bedoeld om je Snapchat-ervaring te verbeteren",
@@ -209,7 +209,7 @@
                 "purr_aura_inactive_label": "PurrAura Inactief",
                 "open_settings_button": "Instellingen openen",
                 "wiki_button": "Wiki",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram",
                 "channel_label_stable": "Stabiel",
                 "channel_label_prerelease": "Pre-release",
@@ -219,7 +219,7 @@
                 "update_download_completed_toast": "Download voltooid",
                 "update_install_failed_toast": "Update installeren mislukt. Controleer logs voor meer details.",
                 "update_download_failed_toast": "Download mislukt: {error}",
-                "debug_build_summary_title": "Je draait een debug-build van Purrfect",
+                "debug_build_summary_title": "Je draait een debug-build van Hollowify",
                 "debug_build_summary_content": "Versie {versionName} ({versionCode})",
                 "debug_build_summary_date": "Build-datum: {date} ({days} dagen geleden)",
                 "quick_actions_title": "Snelle acties",
@@ -243,14 +243,14 @@
                 "announcements_dialog_empty": "Aankondigingen niet beschikbaar"
             },
             "home_about": {
-                "about_title": "Purrfect",
+                "about_title": "Hollowify",
                 "about_tagline": "Een Xposed-module bedoeld om je Snapchat-ervaring te verbeteren!",
                 "about_lead_developers_title": "Hoofdontwikkelaars",
                 "about_story_title": "Ons Verhaal",
-                "about_story": "Purrfect is opgericht op 2 oktober 2025 als een fork van SnapEnhance met een visie om gebruikers de kwalitatieve Snapchat-ervaring te bieden die ze verdienen. Deze app was slechts bedoeld als een kleine update in de SnapEnhance-repository, maar werd al snel een aparte app waarin de bijdragers functies bleven toevoegen. Toen sloot ontwikkelaar <RSR/> zich aan bij het team, en deze app werd al snel een enorm succes. We kregen veel liefde en steun en behaalden 1K+ downloads in slechts twee dagen! We danken alle gebruikers en bijdragers; zonder jullie steun hadden we deze plek niet bereikt. We willen ook onze grote dank betuigen aan rhunk, de hoofdontwikkelaar van SnapEnhance, want zonder hem zou deze app niet eens bestaan. We zijn hem enorm dankbaar. Ten slotte willen we al onze admins bedanken, met name: CLASSIC GENIUS, Harry, Sujal, Zain & schrodingerspet, die er vanaf het allereerste begin bij waren. We willen ook alle testers bedanken, met name Leo & Toxic, die continu testten en bugs rapporteerden. We zijn enorm dankbaar voor jullie bijdrage.",
-                "about_thanks_title": "Met liefde, Purrfect Team",
+                "about_story": "Hollowify is opgericht op 2 oktober 2025 als een fork van SnapEnhance met een visie om gebruikers de kwalitatieve Snapchat-ervaring te bieden die ze verdienen. Deze app was slechts bedoeld als een kleine update in de SnapEnhance-repository, maar werd al snel een aparte app waarin de bijdragers functies bleven toevoegen. Toen sloot ontwikkelaar <RSR/> zich aan bij het team, en deze app werd al snel een enorm succes. We kregen veel liefde en steun en behaalden 1K+ downloads in slechts twee dagen! We danken alle gebruikers en bijdragers; zonder jullie steun hadden we deze plek niet bereikt. We willen ook onze grote dank betuigen aan rhunk, de hoofdontwikkelaar van SnapEnhance, want zonder hem zou deze app niet eens bestaan. We zijn hem enorm dankbaar. Ten slotte willen we al onze admins bedanken, met name: CLASSIC GENIUS, Harry, Sujal, Zain & schrodingerspet, die er vanaf het allereerste begin bij waren. We willen ook alle testers bedanken, met name Leo & Toxic, die continu testten en bugs rapporteerden. We zijn enorm dankbaar voor jullie bijdrage.",
+                "about_thanks_title": "Met liefde, Hollowify Team",
                 "about_magic_toast": "Tik 5 keer op dit scherm om wat magie te zien 😉!",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram"
             },
             "home_logs": {
@@ -288,7 +288,7 @@
                 "update_notification_channel_name": "Updates",
                 "update_notification_channel_description": "Ontvang een melding wanneer nieuwe releases beschikbaar zijn",
                 "update_notification_title": "Nieuwe update beschikbaar",
-                "update_notification_text": "Tik om Purrfect te openen en de nieuwste build te downloaden.",
+                "update_notification_text": "Tik om Hollowify te openen en de nieuwste build te downloaden.",
                 "app_theme_title": "App-thema",
                 "theme_icon_description": "Themakiezer openen",
                 "theme_mode_system": "Systeem",
@@ -305,10 +305,10 @@
                 "customize_bottom_bar_title": "Onderste balk aanpassen",
                 "customize_bottom_bar_subtitle": "Kies welke tabbladen op je startscherm worden weergegeven",
                 "available_tabs_title": "Beschikbare tabbladen",
-                "reset_setup_title": "Purrfect resetten",
+                "reset_setup_title": "Hollowify resetten",
                 "reset_setup_action": "Resetten en setup herstarten",
                 "reset_setup_dialog_title": "Weet je het zeker?",
-                "reset_setup_dialog_text": "Dit zal Purrfect resetten en de setup herstarten.",
+                "reset_setup_dialog_text": "Dit zal Hollowify resetten en de setup herstarten.",
                 "reset_button": "Resetten",
                 "done_button": "Gereed",
                 "clear_friend_feed": "Vriendenfeed wissen",
@@ -331,8 +331,8 @@
             "tasks": {
                 "no_tasks": "Geen taken",
                 "merge_button": "Samenvoegen",
-                "summary_active": "{active} actief \u00b7 {recent} recent",
-                "summary_idle": "Inactief \u00b7 {recent} recent",
+                "summary_active": "{active} actief · {recent} recent",
+                "summary_idle": "Inactief · {recent} recent",
                 "running_count": "{count} actief",
                 "clear_button_description": "Taken wissen",
                 "failed_to_open_file": "Kon bestand niet openen",
@@ -345,17 +345,17 @@
                 "remove_all_tasks_confirm": "Alle taken verwijderen?"
             },
             "features": {
-            "disabled": "Uitgeschakeld",
-            "export_option": "Exporteren",
-            "import_option": "Importeren",
-            "reset_option": "Resetten",
-            "config_export_success_toast": "Configuratie succesvol geëxporteerd",
-            "config_import_success_toast": "Configuratie succesvol geïmporteerd",
-            "config_import_failure_toast": "Kon configuratie niet importeren {error}",
-            "config_export_failure_toast": "Kon configuratie niet exporteren {error}",
-            "saved_config_snackbar": "Configuratie opgeslagen",
-            "older_required": "Deze functie vereist Snapchat v{version} of ouder om correct te werken",
-            "newer_required": "Deze functie vereist Snapchat v{version} of nieuwer om correct te werken",
+                "disabled": "Uitgeschakeld",
+                "export_option": "Exporteren",
+                "import_option": "Importeren",
+                "reset_option": "Resetten",
+                "config_export_success_toast": "Configuratie succesvol geëxporteerd",
+                "config_import_success_toast": "Configuratie succesvol geïmporteerd",
+                "config_import_failure_toast": "Kon configuratie niet importeren {error}",
+                "config_export_failure_toast": "Kon configuratie niet exporteren {error}",
+                "saved_config_snackbar": "Configuratie opgeslagen",
+                "older_required": "Deze functie vereist Snapchat v{version} of ouder om correct te werken",
+                "newer_required": "Deze functie vereist Snapchat v{version} of nieuwer om correct te werken",
                 "search_button": "Zoeken",
                 "search_results_count": "{count} berichten",
                 "clear_history": "Zoekgeschiedenis wissen",
@@ -517,7 +517,7 @@
             },
             "scripting_warning": {
                 "title": "Waarschuwing",
-                "content": "Purrfect bevat een scriptingtool waarmee gebruikersgedefinieerde code op je apparaat kan worden uitgevoerd. Wees uiterst voorzichtig en installeer alleen modules van bekende, betrouwbare bronnen. Ongeautoriseerde of niet-geverifieerde modules kunnen veiligheidsrisico's voor je systeem vormen."
+                "content": "Hollowify bevat een scriptingtool waarmee gebruikersgedefinieerde code op je apparaat kan worden uitgevoerd. Wees uiterst voorzichtig en installeer alleen modules van bekende, betrouwbare bronnen. Ongeautoriseerde of niet-geverifieerde modules kunnen veiligheidsrisico's voor je systeem vormen."
             },
             "reset_config": {
                 "title": "Configuratie resetten",
@@ -879,7 +879,7 @@
         },
         "change_language": {
             "name": "Taal wijzigen",
-            "description": "Wijzig de taal van Purrfect"
+            "description": "Wijzig de taal van Hollowify"
         },
         "file_imports": {
             "name": "Bestandsimport",
@@ -896,9 +896,9 @@
     },
     "features": {
         "notices": {
-            "unstable": "\u26a0 Instabiel",
-            "ban_risk": "\u26a0 Deze functie kan bans veroorzaken",
-            "internal_behavior": "\u26a0 Dit kan intern gedrag van Snapchat breken"
+            "unstable": "⚠ Instabiel",
+            "ban_risk": "⚠ Deze functie kan bans veroorzaken",
+            "internal_behavior": "⚠ Dit kan intern gedrag van Snapchat breken"
         },
         "properties": {
             "downloader": {
@@ -1130,7 +1130,7 @@
                     },
                     "stealth_mode_indicator": {
                         "name": "Stealth-modus indicator",
-                        "description": "Voegt een \ud83d\udc7b emoji toe naast gesprekken in stealth-modus"
+                        "description": "Voegt een 👻 emoji toe naast gesprekken in stealth-modus"
                     },
                     "edit_text_override": {
                         "name": "Tekstbewerking overschrijven",
@@ -1147,6 +1147,14 @@
                     "settings_menu": {
                         "name": "Instellingenmenu",
                         "description": "Kies tussen de nieuwe en oude lay-outs van het instellingenmenu"
+                    },
+                    "old_style_friend_shortcuts": {
+                        "name": "Old-Style Friend Shortcuts (Static Order)",
+                        "description": "Restores classic compact emoji pill shortcuts on the Friends Feed and locks shortcut order so custom shortcuts never reorder dynamically"
+                    },
+                    "send_to_select_all_shortcut": {
+                        "name": "Send To 'Select All' Shortcut",
+                        "description": "Adds a '⚡ All' shortcut pill to the Send To screen shortcuts bar to fetch and select all friends in one tap"
                     }
                 }
             },
@@ -1967,7 +1975,7 @@
                                     },
                                     "composer_logs": {
                                         "name": "Composer Logs",
-                                        "description": "Stuurt console-logs van Composer door naar Purrfect"
+                                        "description": "Stuurt console-logs van Composer door naar Hollowify"
                                     }
                                 }
                             },
@@ -2117,7 +2125,7 @@
                         "properties": {
                             "encrypted_message_indicator": {
                                 "name": "Versleuteld bericht-indicator",
-                                "description": "Voegt een \ud83d\udd12 emoji toe naast versleutelde berichten"
+                                "description": "Voegt een 🔒 emoji toe naast versleutelde berichten"
                             },
                             "force_message_encryption": {
                                 "name": "Berichtversleuteling forceren",
@@ -2149,7 +2157,7 @@
             },
             "scripting": {
                 "name": "Scripting",
-                "description": "Voer aangepaste scripts uit om Purrfect uit te breiden",
+                "description": "Voer aangepaste scripts uit om Hollowify uit te breiden",
                 "properties": {
                     "developer_mode": {
                         "name": "Ontwikkelaarsmodus",
@@ -2214,7 +2222,7 @@
             },
             "auto_reload": {
                 "snapchat_only": "Alleen Snapchat herladen",
-                "all": "Snapchat + Purrfect herladen",
+                "all": "Snapchat + Hollowify herladen",
                 "null": "Standaard"
             },
             "walk_radius": {
@@ -2224,20 +2232,20 @@
                 "null": "Echt batterijniveau gebruiken"
             },
             "friend_feed_menu_buttons": {
-                "auto_download": "\u2b07\ufe0f Automatisch downloaden",
-                "auto_save": "\ud83d\udcac Berichten automatisch opslaan",
-                "unsaveable_messages": "\u2b07\ufe0f Onopslaanbare berichten",
-                "auto_open_snaps": "\ud83d\udcf7 Snaps automatisch openen",
-                "stealth": "\ud83d\udc7b Stealth-modus",
-                "auto_reply": "\ud83d\udce8 Automatisch antwoorden",
-                "auto_delete_sent_messages": "\ud83d\uddd1\ufe0f Verzonden berichten automatisch verwijderen",
-                "mark_snaps_as_seen": "\ud83d\udc40 Snaps als gezien markeren",
-                "mark_stories_as_seen_locally": "\ud83d\udc40 Verhalen lokaal als gezien markeren",
-                "conversation_info": "\ud83d\udc64 Gespreksinfo",
-                "e2e_encryption": "\ud83d\udd12 E2E-versleuteling gebruiken",
-                "message_logger": "\ud83d\udcdd Berichtenlogger",
-                "auto_read": "\u2705 Automatisch lezen",
-                "hide_typing_indicator": "\ud83d\ude48 Typ-indicator verbergen"
+                "auto_download": "⬇️ Automatisch downloaden",
+                "auto_save": "💬 Berichten automatisch opslaan",
+                "unsaveable_messages": "⬇️ Onopslaanbare berichten",
+                "auto_open_snaps": "📷 Snaps automatisch openen",
+                "stealth": "👻 Stealth-modus",
+                "auto_reply": "📨 Automatisch antwoorden",
+                "auto_delete_sent_messages": "🗑️ Verzonden berichten automatisch verwijderen",
+                "mark_snaps_as_seen": "👀 Snaps als gezien markeren",
+                "mark_stories_as_seen_locally": "👀 Verhalen lokaal als gezien markeren",
+                "conversation_info": "👤 Gespreksinfo",
+                "e2e_encryption": "🔒 E2E-versleuteling gebruiken",
+                "message_logger": "📝 Berichtenlogger",
+                "auto_read": "✅ Automatisch lezen",
+                "hide_typing_indicator": "🙈 Typ-indicator verbergen"
             },
             "schedule_scheduled_for": "Gepland voor {name} over {time}",
             "schedule_sending_in": "Verzenden over {time}",
@@ -2340,16 +2348,16 @@
             "custom_android_id": {
                 "null": "Echte Android-ID gebruiken"
             },
-	            "add_friend_source_spoof": {
-	                "added_by_username": "Via gebruikersnaam",
-	                "added_by_mention": "Via vermelding",
-	                "added_by_group_chat": "Via groepschat",
-	                "added_by_qr_code": "Via QR-code",
-	                "added_by_community": "Via community",
-	                "added_by_quick_add": "Via snel toevoegen (hoog risico op ban)",
-	                "added_by_spotlight": "Via Spotlight",
-	                "null": "Bron niet spoofen"
-	            },
+            "add_friend_source_spoof": {
+                "added_by_username": "Via gebruikersnaam",
+                "added_by_mention": "Via vermelding",
+                "added_by_group_chat": "Via groepschat",
+                "added_by_qr_code": "Via QR-code",
+                "added_by_community": "Via community",
+                "added_by_quick_add": "Via snel toevoegen (hoog risico op ban)",
+                "added_by_spotlight": "Via Spotlight",
+                "null": "Bron niet spoofen"
+            },
             "custom_streaks_expiration_format": {
                 "null": "Systeemstandaard"
             },
@@ -2455,8 +2463,8 @@
             },
             "spotlight_comments_username_icon": {
                 "user": "Gebruikersnaam-icoon",
-                "\ud83d\udc64": "Gebruikersnaam-icoon",
-                "[\ud83d\udc64]": "Gebruikersnaam-icoon",
+                "👤": "Gebruikersnaam-icoon",
+                "[👤]": "Gebruikersnaam-icoon",
                 "default": "Gebruikersnaam-icoon",
                 "no_icon": "Geen icoon"
             },
@@ -2539,11 +2547,11 @@
                 "phone_calls": "Telefoongesprekken"
             },
             "message_indicators": {
-                "encryption_indicator": "Voegt een \ud83d\udd12 icoon toe naast berichten die alleen naar jou zijn verzonden",
+                "encryption_indicator": "Voegt een 🔒 icoon toe naast berichten die alleen naar jou zijn verzonden",
                 "platform_indicator": "Voegt het platform-icoon toe vanwaar een media is verzonden (bijv. Android, iOS, Web)",
-                "location_indicator": "Voegt een \ud83d\udccd icoon toe aan snaps wanneer deze zijn verzonden met locatie ingeschakeld",
+                "location_indicator": "Voegt een 📍 icoon toe aan snaps wanneer deze zijn verzonden met locatie ingeschakeld",
                 "ovf_editor_indicator": "Geeft aan of een snap is verzonden met OVF Editor",
-                "director_mode_indicator": "Voegt een \u270f\ufe0f icoon toe aan snaps wanneer deze zijn verzonden met Director Mode, wat gebruikt kan worden om galerij-afbeeldingen als snaps te versturen"
+                "director_mode_indicator": "Voegt een ✏️ icoon toe aan snaps wanneer deze zijn verzonden met Director Mode, wat gebruikt kan worden om galerij-afbeeldingen als snaps te versturen"
             },
             "auto_mark_as_read": {
                 "conversation_read": "Gesprek als gelezen markeren bij verzenden bericht",
@@ -2767,7 +2775,6 @@
         "show_chat_edit_history": "Chatbewerkingsgeschiedenis tonen",
         "convert_message": "Bericht converteren"
     },
-
     "chat_wallpaper_downloader": {
         "download_button": "Chatachtergrond downloaden"
     },
@@ -3108,7 +3115,7 @@
         "queue_cleared": "Wachtrij gewist en statistieken gereset",
         "queue_cleared_title": "Wachtrij gewist",
         "queue_cleared_reset": "Wachtrij gewist & gereset",
-        "queue_cleared_feedback": "{count} snaps in wachtrij gewist \u2022 Teller {processed} verwerkt gereset",
+        "queue_cleared_feedback": "{count} snaps in wachtrij gewist • Teller {processed} verwerkt gereset",
         "queue_cleared_feedback_simple": "Teller {processed} verwerkt gereset",
         "unknown_sender": "Onbekend",
         "unknown_user": "Onbekende gebruiker",
@@ -3579,9 +3586,9 @@
     "toast_init_script_runtime_failed": "Kon script-runtime niet initialiseren!",
     "toast_database_corrupted": "Database {path} is beschadigd! Herstarten...",
     "toast_feature_init_failed": "Kon functie {feature} niet initialiseren! Controleer logcat voor meer details.",
-    "toast_updating_purrfect": "Purrfect updaten. Even geduld...",
-    "toast_update_purrfect_failed": "Kon Purrfect niet updaten. Controleer logcat voor meer details.",
-    "toast_purrfect_updated": "Purrfect geüpdatet!",
+    "toast_updating_purrfect": "Hollowify updaten. Even geduld...",
+    "toast_update_purrfect_failed": "Kon Hollowify niet updaten. Controleer logcat voor meer details.",
+    "toast_purrfect_updated": "Hollowify geüpdatet!",
     "toast_export_memories_failed": "Kon herinneringen niet exporteren",
     "toast_exported_to_path": "Geëxporteerd naar {path}",
     "toast_open_memories_db_failed": "Kon herinneringendatabase niet openen",

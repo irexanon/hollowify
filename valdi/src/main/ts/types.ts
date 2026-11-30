@@ -4,6 +4,8 @@ export interface Config {
     readonly showFirstCreatedUsername: boolean
     readonly valdiLogs: boolean
     readonly customSelfDestructSnapDelay: boolean
+    readonly oldStyleFriendShortcuts: boolean
+    readonly sendToSelectAllShortcut: boolean
 }
 
 export interface FriendInfo {

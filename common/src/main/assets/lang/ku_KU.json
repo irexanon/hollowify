@@ -7,10 +7,10 @@
             "important_confirm_timeout": "تێدەگەم ({seconds}s)",
             "important_confirm": "تێدەگەم",
             "important_title": "گرنگ!",
-            "important_message": "ئەگەر SnapEnhance یان هەر مۆدێکی ترت جگە لە Purrfect بەکارهێناوە، پێشنیار دەکەین هەمووی بسڕیتەوە و بۆ ماوەی یەک هەفتە لەسەر سناپچاتی ئەسڵی بمێنیتەوە. پاشان دوای هەینی داهاتوو بگۆڕە بۆ Purrfect.",
-            "language_subtitle": "Purrfect ڕێکبخە بۆ ئەوەی پێش هەر شتێک بە زمانی تۆ قسە بکات.",
+            "important_message": "ئەگەر SnapEnhance یان هەر مۆدێکی ترت جگە لە Hollowify بەکارهێناوە، پێشنیار دەکەین هەمووی بسڕیتەوە و بۆ ماوەی یەک هەفتە لەسەر سناپچاتی ئەسڵی بمێنیتەوە. پاشان دوای هەینی داهاتوو بگۆڕە بۆ Hollowify.",
+            "language_subtitle": "Hollowify ڕێکبخە بۆ ئەوەی پێش هەر شتێک بە زمانی تۆ قسە بکات.",
             "install_mode_title": "ئامێرەکەت هەڵبژێرە",
-            "install_mode_subtitle": "ئەو ڕێگایە هەڵبژێرە کە دەگونجێت لەگەڵ چۆنیەتی دامەزراندنی Purrfect.",
+            "install_mode_subtitle": "ئەو ڕێگایە هەڵبژێرە کە دەگونجێت لەگەڵ چۆنیەتی دامەزراندنی Hollowify.",
             "permissions_subtitle": "ڕێپێدانە سەرەکییەکان بدە بۆ ئەوەی داپۆشەرەکان، دابەزاندنەکان و ئاگادارکردنەوەکان جێگیر بن.",
             "patch_title": "پاچەر (Patcher)ـی خۆکار",
             "patch_subtitle": "دابەزاندن، پاچکردن، و دامەزراندن بە یەک هەنگاو.",
@@ -37,12 +37,12 @@
             "notice_title": "تکایە ئاگاداربە!",
             "notice_intro": "جۆری ئامێرەکەت دیاری بکە: ڕووتکراو (Rooted) یان ڕووتنەکراو (Non-rooted). ئەگەر دڵنیا نیت، Non-root هەڵبژێرە و بەردەوام بە.",
             "notice_non_root_title": "ئامێرە ڕووتنەکراوەکان",
-            "notice_non_root_body": "Non-root هەڵبژێرە و بەرنامەکە هەموو شتێک دەکات. کاتێک دەردەکەوێت، داگرتنی 'Install Patched Snapchat' بکە. دوای دامەزراندن، هێشتا سناپچات مەکەرەوە. بەردەوام بە لە ڕێکخستنی Purrfect؛ کاتێک تەواو بوو، دەتوانیت سناپچات بکەیتەوە و چێژی لێ ببینیت.",
+            "notice_non_root_body": "Non-root هەڵبژێرە و بەرنامەکە هەموو شتێک دەکات. کاتێک دەردەکەوێت، داگرتنی 'Install Patched Snapchat' بکە. دوای دامەزراندن، هێشتا سناپچات مەکەرەوە. بەردەوام بە لە ڕێکخستنی Hollowify؛ کاتێک تەواو بوو، دەتوانیت سناپچات بکەیتەوە و چێژی لێ ببینیت.",
             "notice_root_title": "ئامێرە ڕووتکراوەکان",
-            "notice_root_body": "دڵنیابە سەرەتا LSPosedـت داناوە. ئێمە JingMatrix LSPosed یان LSPosed Irena پێشنیار دەکەین. دوای هەڵبژاردنی Root، بەرنامەکە وەشانی پێشنیارکراوی سناپچات دادەمەزرێنێت. هێشتا نەیکەیتەوە؛ بەردەوام بە لە ڕێکخستنی Purrfect. کاتێک ڕێکخستن تەواو بوو، Purrfect لە ناو LSPosed چالاک بکە و مۆبایلەکەت ریستارت (Reboot) بکەرەوە. پاشان دەست بکە بە بەکارهێنانی سناپچات. زۆر پێشنیار دەکەین سناپچات لە Play Store جیابکەیتەوە (Detach) بە بەکارهێنانی مۆدیولی Zygisk Detach بۆ ڕێگریکردن لە نوێبوونەوەی خۆکار.",
+            "notice_root_body": "دڵنیابە سەرەتا LSPosedـت داناوە. ئێمە JingMatrix LSPosed یان LSPosed Irena پێشنیار دەکەین. دوای هەڵبژاردنی Root، بەرنامەکە وەشانی پێشنیارکراوی سناپچات دادەمەزرێنێت. هێشتا نەیکەیتەوە؛ بەردەوام بە لە ڕێکخستنی Hollowify. کاتێک ڕێکخستن تەواو بوو، Hollowify لە ناو LSPosed چالاک بکە و مۆبایلەکەت ریستارت (Reboot) بکەرەوە. پاشان دەست بکە بە بەکارهێنانی سناپچات. زۆر پێشنیار دەکەین سناپچات لە Play Store جیابکەیتەوە (Detach) بە بەکارهێنانی مۆدیولی Zygisk Detach بۆ ڕێگریکردن لە نوێبوونەوەی خۆکار.",
             "notice_issues_hint": "ئەگەر تووشی هەر کێشەیەکی دامەزراندن بوویت، چارەسەرەکە لێرە دەردەکەوێت. تکایە بە وردی بیخوێنەرەوە.",
             "notice_note_prefix": "تێبینی: ",
-            "notice_note_body": "ئەکاونتە نوێیەکان بە ئاسانی دادەخرێن (Lock)! پێشنیار دەکرێت ئەکاونتێکی کۆنتر بەکاربهێنیت لەگەڵ Purrfect.",
+            "notice_note_body": "ئەکاونتە نوێیەکان بە ئاسانی دادەخرێن (Lock)! پێشنیار دەکرێت ئەکاونتێکی کۆنتر بەکاربهێنیت لەگەڵ Hollowify.",
             "step_title": "ئامێرەکەت هەڵبژێرە",
             "step_subtitle": "ئەگەر نازانیت، ئامێری ڕووتنەکراو (Non-rooted) هەڵبژێرە و بەردەوام بە.",
             "root_option_title": "ئامێری ڕووتکراو",
@@ -53,7 +53,7 @@
         },
         "mappings": {
             "dialog": "دروستکردنی نەخشەکان (Mappings)...",
-            "generate_failure_no_snapchat": "Purrfect نەیتوانی سناپچات بدۆزێتەوە، تکایە هەوڵی دووبارە دامەزراندنەوەی سناپچات بدە.",
+            "generate_failure_no_snapchat": "Hollowify نەیتوانی سناپچات بدۆزێتەوە، تکایە هەوڵی دووبارە دامەزراندنەوەی سناپچات بدە.",
             "generate_failure": "هەڵەیەک ڕوویدا لە کاتی دروستکردنی نەخشەکان، تکایە هەوڵ بدەرەوە.",
             "confirm_understand_timeout": "تێدەگەم ({seconds}s)",
             "confirm_understand": "تێدەگەم",
@@ -63,7 +63,7 @@
             "notice_step_2": "2. ئەگەر هەر شکست دەهێنێت، دوگمەی چوونەژوورەوە (login) چەند جارێک داگرە. ئەمە بەزۆری کێشەکە چارەسەر دەکات.",
             "notice_step_3": "3. ئەگەر هەر شکست دەهێنێت، داتای سناپچات پاک بکەرەوە (Clear Data)، هەر VPNێک بوەستێنە، و دیسان بچۆرەوە ژوورەوە.",
             "notice_rooted_title": "بۆ بەکارهێنەرانی ڕووت (Root):",
-            "notice_rooted_body": "سناپچات بکەرەوە و بچۆرە ژوورەوە. ئەگەر هەر شکستی هێنا، Purrfect لە LSPosed بوەستێنە (Disable)، بچۆرە ژوورەوە، پاشان Purrfect چالاک بکەرەوە.",
+            "notice_rooted_body": "سناپچات بکەرەوە و بچۆرە ژوورەوە. ئەگەر هەر شکستی هێنا، Hollowify لە LSPosed بوەستێنە (Disable)، بچۆرە ژوورەوە، پاشان Hollowify چالاک بکەرەوە.",
             "warnings_info": "{count} ئاگادارکردنەوە ڕوویدا لە کاتی دروستکردنی نەخشەکان:\n\n{warnings}",
             "progress_hint": "ئەمە تەنها کەمێک دەخایەنێت. بەرنامەکە بە کراوەیی بهێڵەرەوە تا جادووەکە ڕوودەدات!"
         },
@@ -91,7 +91,7 @@
             "issues_conflict_fix": "چارەسەر: سناپچات لە Play Store دابەزێنە و بیسڕەوە بەبێ ئەوەی داتاکان بهێڵیتەوە. پاچەری خۆکار جارێکی تر کارپێبکە. ئەگەر هەر کاری نەکرد، ئەمە جێبەجێ بکە:",
             "issues_adb_command": "adb uninstall com.snapchat.android",
             "issues_invalid_issue": "کێشە: بەرنامە دانامەزرێت چونکە پاکێجەکە بە نادروست دەردەکەوێت.",
-            "issues_invalid_fix": "چارەسەر: JingMatrix LSPatch دابەزێنە و دایمەزرێنە، پاشان وەشانێکی سناپچات پاچ بکە (هەر یەکێک) لەم مەودایە، واتە لە نێوان 13.65.1.0 و 13.71.0.51، لە دۆخی Integrated. بژاردەی Embed Modules هەڵبژێرە و Purrfect APK تێخە (Embed). پاشان Skip auto setup هەڵبژێرە لە کاتی ڕێکخستنی Purrfect بۆ تێپەڕاندنی پاچەری خۆکار.",
+            "issues_invalid_fix": "چارەسەر: JingMatrix LSPatch دابەزێنە و دایمەزرێنە، پاشان وەشانێکی سناپچات پاچ بکە (هەر یەکێک) لەم مەودایە، واتە لە نێوان 13.65.1.0 و 13.71.0.51، لە دۆخی Integrated. بژاردەی Embed Modules هەڵبژێرە و Hollowify APK تێخە (Embed). پاشان Skip auto setup هەڵبژێرە لە کاتی ڕێکخستنی Hollowify بۆ تێپەڕاندنی پاچەری خۆکار.",
             "status_downloading": "دابەزاندنی سناپچات {percent}%",
             "status_patching": "پاچکردن...",
             "status_initializing": "دەستپێکردن...",
@@ -119,7 +119,7 @@
         "pick_language": {
             "current_selection": "هەڵبژاردنی ئێستا",
             "browse_languages": "گەڕان بەدوای زمانەکان",
-            "change_anytime_hint": "دەتوانیت هەر کاتێک بێت ئەمە بگۆڕیت لە ڕێکخستنەکانی Purrfect.",
+            "change_anytime_hint": "دەتوانیت هەر کاتێک بێت ئەمە بگۆڕیت لە ڕێکخستنەکانی Hollowify.",
             "available_languages": "زمانە بەردەستەکان"
         },
         "root_install": {
@@ -155,7 +155,7 @@
             "no_picker_title": "دیاریکەری فۆڵدەر بەردەست نییە",
             "no_picker_message": "هەندێک ژینگەی دوانە/کۆپی (cloned/dual-app) ڕێگری دەکەن لە دیاریکەری فۆڵدەری سیستم. دەتوانیت بەردەوام بیت بە بەکارهێنانی شوێنی بنەڕەتی سیستم، یان بەرنامەکە لە دەرەوەی دۆخی کۆپی بکەیتەوە بۆ دیاریکردنی فۆڵدەرێکی تایبەت.",
             "use_default_button": "بنەڕەتی بەکاربهێنە",
-            "permission_hint": "Purrfect پێویستی بە مۆڵەتی بیرگە (Storage) هەیە بۆ دابەزاندن و پاشەکەوتکردنی میدیا لە سناپچات."
+            "permission_hint": "Hollowify پێویستی بە مۆڵەتی بیرگە (Storage) هەیە بۆ دابەزاندن و پاشەکەوتکردنی میدیا لە سناپچات."
         }
     },
     "scopes": {
@@ -198,7 +198,7 @@
         "sections": {
             "home": {
                 "version_title": "v{versionName}",
-                "update_title": "نوێکردنەوەی Purrfect",
+                "update_title": "نوێکردنەوەی Hollowify",
                 "update_content": "وەشانی {version} بەردەستە!",
                 "update_button": "دابەزاندن",
                 "hero_tagline": "مۆدیولێکی Xposed کە مەبەست لێی باشترکردنی ئەزموونی سناپچاتتە",
@@ -209,7 +209,7 @@
                 "purr_aura_inactive_label": "PurrAura چالاک نییە",
                 "open_settings_button": "کردنەوەی ڕێکخستنەکان",
                 "wiki_button": "ویکی",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram",
                 "channel_label_stable": "جێگیر (Stable)",
                 "channel_label_prerelease": "پێش-وەشان (Pre-release)",
@@ -219,7 +219,7 @@
                 "update_download_completed_toast": "دابەزاندن تەواو بوو",
                 "update_install_failed_toast": "نوێکردنەوەکە دانەمەزرا. بۆ وردەکاری زیاتر سەیری تۆمارەکان (logs) بکە.",
                 "update_download_failed_toast": "دابەزاندن سەرکەوتوو نەبوو: {error}",
-                "debug_build_summary_title": "تۆ وەشانی دیبەگ (debug)ـی Purrfect بەکاردەهێنیت",
+                "debug_build_summary_title": "تۆ وەشانی دیبەگ (debug)ـی Hollowify بەکاردەهێنیت",
                 "debug_build_summary_content": "وەشان {versionName} ({versionCode})",
                 "debug_build_summary_date": "بەرواری بیڵد: {date} ({days} ڕۆژ لەمەوبەر)",
                 "quick_actions_title": "کردارە خێراکان",
@@ -243,14 +243,14 @@
                 "announcements_dialog_empty": "ڕاگەیاندنەکان بەردەست نین"
             },
             "home_about": {
-                "about_title": "Purrfect",
+                "about_title": "Hollowify",
                 "about_tagline": "مۆدیولێکی Xposed کە مەبەست لێی باشترکردنی ئەزموونی سناپچاتتە!",
                 "about_lead_developers_title": "گەشەپێدەرە سەرەکییەکان",
                 "about_story_title": "چیرۆکی ئێمە",
-                "about_story": "Purrfect لە ٢ی ئۆکتۆبەری ٢٠٢٥ دامەزراوە، وەک لقێک (fork) لە SnapEnhance بە دیدگایەک بۆ پێشکەشکردنی ئەزموونێکی سناپچاتی باڵا بۆ بەکارهێنەران. ئەم بەرنامەیە سەرەتا تەنها نوێکردنەوەیەکی بچووک بوو لە SnapEnhance، بەڵام زوو بوو بە بەرنامەیەکی سەربەخۆ کە بەشداربووان تایبەتمەندییان بۆ زیاد دەکرد. پاشان گەشەپێدەر <RSR/> پەیوەندی بە تیمەکەوە کرد، و ئەم بەرنامەیە زوو بوو بە سەرکەوتنێکی گەورە. خۆشەویستی و پشتگیرییەکی زۆرمان پێگەیشت و لە ماوەی تەنها دوو ڕۆژدا ١٠٠٠+ دابەزاندنمان هەبوو! سوپاسی هەموو بەکارهێنەران و بەشداربووان دەکەین؛ بەبێ پشتگیری ئێوە نەدەگەیشتین بەم شوێنە. هەروەها سوپاسی تایبەتمان بۆ rhunk، گەشەپێدەری سەرەکی SnapEnhance، چونکە بەبێ ئەو، ئەم بەرنامەیە هەر بوونی نەدەبوو. ئێمە زۆر سوپاسگوزاری ئەوین. لە کۆتاییدا، دەمانەوێت سوپاسی هەموو ئەدمینەکانمان بکەین، بەتایبەتی: CLASSIC GENIUS، Harry، Sujal، Zain و schrodingerspet، کە لە سەرەتاوە لەگەڵمان بوون. هەروەها سوپاسی هەموو تاقیکەرەوەکان (testers) دەکەین، بەتایبەتی Leo و Toxic، کە بە بەردەوامی تاقیکردنەوەیان دەکرد و کێشەکانیان ڕادەگەیاند. ئێمە زۆر سوپاسگوزاری بەشداریتانین.",
-                "about_thanks_title": "بە خۆشەویستییەوە، تیمی Purrfect",
+                "about_story": "Hollowify لە ٢ی ئۆکتۆبەری ٢٠٢٥ دامەزراوە، وەک لقێک (fork) لە SnapEnhance بە دیدگایەک بۆ پێشکەشکردنی ئەزموونێکی سناپچاتی باڵا بۆ بەکارهێنەران. ئەم بەرنامەیە سەرەتا تەنها نوێکردنەوەیەکی بچووک بوو لە SnapEnhance، بەڵام زوو بوو بە بەرنامەیەکی سەربەخۆ کە بەشداربووان تایبەتمەندییان بۆ زیاد دەکرد. پاشان گەشەپێدەر <RSR/> پەیوەندی بە تیمەکەوە کرد، و ئەم بەرنامەیە زوو بوو بە سەرکەوتنێکی گەورە. خۆشەویستی و پشتگیرییەکی زۆرمان پێگەیشت و لە ماوەی تەنها دوو ڕۆژدا ١٠٠٠+ دابەزاندنمان هەبوو! سوپاسی هەموو بەکارهێنەران و بەشداربووان دەکەین؛ بەبێ پشتگیری ئێوە نەدەگەیشتین بەم شوێنە. هەروەها سوپاسی تایبەتمان بۆ rhunk، گەشەپێدەری سەرەکی SnapEnhance، چونکە بەبێ ئەو، ئەم بەرنامەیە هەر بوونی نەدەبوو. ئێمە زۆر سوپاسگوزاری ئەوین. لە کۆتاییدا، دەمانەوێت سوپاسی هەموو ئەدمینەکانمان بکەین، بەتایبەتی: CLASSIC GENIUS، Harry، Sujal، Zain و schrodingerspet، کە لە سەرەتاوە لەگەڵمان بوون. هەروەها سوپاسی هەموو تاقیکەرەوەکان (testers) دەکەین، بەتایبەتی Leo و Toxic، کە بە بەردەوامی تاقیکردنەوەیان دەکرد و کێشەکانیان ڕادەگەیاند. ئێمە زۆر سوپاسگوزاری بەشداریتانین.",
+                "about_thanks_title": "بە خۆشەویستییەوە، تیمی Hollowify",
                 "about_magic_toast": "٥ جار پەنجە بنێ بەم شاشەیەدا بۆ بینینی جادوو 😉!",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram"
             },
             "home_logs": {
@@ -288,7 +288,7 @@
                 "update_notification_channel_name": "نوێکردنەوەکان",
                 "update_notification_channel_description": "ئاگادارکردنەوە وەربگرە کاتێک وەشانی نوێ بەردەست دەبێت",
                 "update_notification_title": "نوێکردنەوەی نوێ بەردەستە",
-                "update_notification_text": "داگرە بۆ کردنەوەی Purrfect و دابەزاندنی دوایین بیڵد.",
+                "update_notification_text": "داگرە بۆ کردنەوەی Hollowify و دابەزاندنی دوایین بیڵد.",
                 "app_theme_title": "ڕووکاری (Theme) بەرنامە",
                 "theme_icon_description": "کردنەوەی هەڵبژێری ڕووکار",
                 "theme_mode_system": "سیستم",
@@ -305,10 +305,10 @@
                 "customize_bottom_bar_title": "دەستکاریکردنی باڕی خوارەوە",
                 "customize_bottom_bar_subtitle": "هەڵبژێرە کام تاب دەربکەوێت لەسەر شاشەی سەرەکیت",
                 "available_tabs_title": "تابە بەردەستەکان",
-                "reset_setup_title": "ڕیستکردنەوەی Purrfect",
+                "reset_setup_title": "ڕیستکردنەوەی Hollowify",
                 "reset_setup_action": "ڕیستکردنەوە و دەستپێکردنەوەی setup",
                 "reset_setup_dialog_title": "دڵنیایت؟",
-                "reset_setup_dialog_text": "ئەمە Purrfect ڕیست دەکاتەوە و setup دەستپێدەکاتەوە.",
+                "reset_setup_dialog_text": "ئەمە Hollowify ڕیست دەکاتەوە و setup دەستپێدەکاتەوە.",
                 "reset_button": "ڕیستکردنەوە",
                 "done_button": "تەواو",
                 "clear_friend_feed": "پاککردنەوەی لیستی هاوڕێکان (Feed)",
@@ -331,8 +331,8 @@
             "tasks": {
                 "no_tasks": "هیچ ئەرکێک نییە",
                 "merge_button": "تێکەڵکردن (Merge)",
-                "summary_active": "{active} چالاک \u00b7 {recent} نوێ",
-                "summary_idle": "وەستاو \u00b7 {recent} نوێ",
+                "summary_active": "{active} چالاک · {recent} نوێ",
+                "summary_idle": "وەستاو · {recent} نوێ",
                 "running_count": "{count} کاردەکات",
                 "clear_button_description": "پاککردنەوەی ئەرکەکان",
                 "failed_to_open_file": "کردنەوەی فایل سەرکەوتوو نەبوو",
@@ -345,17 +345,17 @@
                 "remove_all_tasks_confirm": "هەموو ئەرکەکان بسڕدرێتەوە؟"
             },
             "features": {
-            "disabled": "لەکارخراوە",
-            "export_option": "هەناردەکردن",
-            "import_option": "هاوردەکردن",
-            "reset_option": "ڕیستکردنەوە",
-            "config_export_success_toast": "ڕێکخستن بە سەرکەوتوویی هەناردە کرا",
-            "config_import_success_toast": "ڕێکخستن بە سەرکەوتوویی هاوردە کرا",
-            "config_import_failure_toast": "هاوردەکردنی ڕێکخستن سەرکەوتوو نەبوو {error}",
-            "config_export_failure_toast": "هەناردەکردنی ڕێکخستن سەرکەوتوو نەبوو {error}",
-            "saved_config_snackbar": "ڕێکخستن پاشەکەوت کرا",
-            "older_required": "ئەم تایبەتمەندییە پێویستی بە سناپچات وەشانی {version} یان کۆنتر هەیە بۆ ئەوەی بە دروستی کار بکات",
-            "newer_required": "ئەم تایبەتمەندییە پێویستی بە سناپچات وەشانی {version} یان نوێتر هەیە بۆ ئەوەی بە دروستی کار بکات",
+                "disabled": "لەکارخراوە",
+                "export_option": "هەناردەکردن",
+                "import_option": "هاوردەکردن",
+                "reset_option": "ڕیستکردنەوە",
+                "config_export_success_toast": "ڕێکخستن بە سەرکەوتوویی هەناردە کرا",
+                "config_import_success_toast": "ڕێکخستن بە سەرکەوتوویی هاوردە کرا",
+                "config_import_failure_toast": "هاوردەکردنی ڕێکخستن سەرکەوتوو نەبوو {error}",
+                "config_export_failure_toast": "هەناردەکردنی ڕێکخستن سەرکەوتوو نەبوو {error}",
+                "saved_config_snackbar": "ڕێکخستن پاشەکەوت کرا",
+                "older_required": "ئەم تایبەتمەندییە پێویستی بە سناپچات وەشانی {version} یان کۆنتر هەیە بۆ ئەوەی بە دروستی کار بکات",
+                "newer_required": "ئەم تایبەتمەندییە پێویستی بە سناپچات وەشانی {version} یان نوێتر هەیە بۆ ئەوەی بە دروستی کار بکات",
                 "search_button": "گەڕان",
                 "search_results_count": "{count} نامە",
                 "clear_history": "پاککردنەوەی مێژووی گەڕان",
@@ -517,7 +517,7 @@
             },
             "scripting_warning": {
                 "title": "ئاگاداری",
-                "content": "Purrfect ئامرازی سکریپتینگ لەخۆدەگرێت، کە ڕێگە دەدات کۆدی بەکارهێنەر لەسەر ئامێرەکەت جێبەجێ بکرێت. زۆر ئاگاداربە و تەنها مۆدیول لە سەرچاوەی ناسراو و باوەڕپێکراو دابمەزرێنە. مۆدیولی ڕێگەپێنەدراو یان پشتڕاستنەکراو ڕەنگە مەترسی ئاسایش بۆ سیستمەکەت دروست بکات."
+                "content": "Hollowify ئامرازی سکریپتینگ لەخۆدەگرێت، کە ڕێگە دەدات کۆدی بەکارهێنەر لەسەر ئامێرەکەت جێبەجێ بکرێت. زۆر ئاگاداربە و تەنها مۆدیول لە سەرچاوەی ناسراو و باوەڕپێکراو دابمەزرێنە. مۆدیولی ڕێگەپێنەدراو یان پشتڕاستنەکراو ڕەنگە مەترسی ئاسایش بۆ سیستمەکەت دروست بکات."
             },
             "reset_config": {
                 "title": "ڕیستکردنەوەی ڕێکخستن",
@@ -879,7 +879,7 @@
         },
         "change_language": {
             "name": "گۆڕینی زمان",
-            "description": "زمانی Purrfect دەگۆڕێت"
+            "description": "زمانی Hollowify دەگۆڕێت"
         },
         "file_imports": {
             "name": "هێنانی فایل",
@@ -896,9 +896,9 @@
     },
     "features": {
         "notices": {
-            "unstable": "\u26a0 جێگیر نییە",
-            "ban_risk": "\u26a0 ئەم تایبەتمەندییە ڕەنگە ببێتە هۆی باندکردن",
-            "internal_behavior": "\u26a0 ئەمە ڕەنگە ڕەفتاری ناوخۆیی سناپچات تێک بدات"
+            "unstable": "⚠ جێگیر نییە",
+            "ban_risk": "⚠ ئەم تایبەتمەندییە ڕەنگە ببێتە هۆی باندکردن",
+            "internal_behavior": "⚠ ئەمە ڕەنگە ڕەفتاری ناوخۆیی سناپچات تێک بدات"
         },
         "properties": {
             "downloader": {
@@ -1130,7 +1130,7 @@
                     },
                     "stealth_mode_indicator": {
                         "name": "نیشاندەری دۆخی شاراوە",
-                        "description": "ئیمۆجییەکی \ud83d\udc7b زیاد دەکات لە تەنیشت گفتوگۆکان لە دۆخی شاراوە"
+                        "description": "ئیمۆجییەکی 👻 زیاد دەکات لە تەنیشت گفتوگۆکان لە دۆخی شاراوە"
                     },
                     "edit_text_override": {
                         "name": "تێپەڕاندنی دەستکاری دەق",
@@ -1147,6 +1147,14 @@
                     "settings_menu": {
                         "name": "مینیۆی ڕێکخستنەکان",
                         "description": "هەڵبژاردن لە نێوان شێوازی نوێ و شێوازی کۆنی (legacy) مینیۆی ڕێکخستنەکان"
+                    },
+                    "old_style_friend_shortcuts": {
+                        "name": "Old-Style Friend Shortcuts (Static Order)",
+                        "description": "Restores classic compact emoji pill shortcuts on the Friends Feed and locks shortcut order so custom shortcuts never reorder dynamically"
+                    },
+                    "send_to_select_all_shortcut": {
+                        "name": "Send To 'Select All' Shortcut",
+                        "description": "Adds a '⚡ All' shortcut pill to the Send To screen shortcuts bar to fetch and select all friends in one tap"
                     }
                 }
             },
@@ -1967,7 +1975,7 @@
                                     },
                                     "composer_logs": {
                                         "name": "Composer Logs",
-                                        "description": "تۆمارەکانی (logs) کۆنسۆڵی Composer ئاڕاستە دەکات بۆ Purrfect"
+                                        "description": "تۆمارەکانی (logs) کۆنسۆڵی Composer ئاڕاستە دەکات بۆ Hollowify"
                                     }
                                 }
                             },
@@ -2117,7 +2125,7 @@
                         "properties": {
                             "encrypted_message_indicator": {
                                 "name": "نیشاندەری نامەی کۆدکراو",
-                                "description": "ئیمۆجییەکی \ud83d\udd12 زیاد دەکات لە تەنیشت نامە کۆدکراوەکان"
+                                "description": "ئیمۆجییەکی 🔒 زیاد دەکات لە تەنیشت نامە کۆدکراوەکان"
                             },
                             "force_message_encryption": {
                                 "name": "سەپاندنی کۆدکردنی نامە",
@@ -2149,7 +2157,7 @@
             },
             "scripting": {
                 "name": "سکریپتینگ",
-                "description": "سکریپتی تایبەت جێبەجێ دەکات بۆ فراوانکردنی Purrfect",
+                "description": "سکریپتی تایبەت جێبەجێ دەکات بۆ فراوانکردنی Hollowify",
                 "properties": {
                     "developer_mode": {
                         "name": "دۆخی گەشەپێدەر",
@@ -2214,7 +2222,7 @@
             },
             "auto_reload": {
                 "snapchat_only": "بارکردنەوەی سناپچات بە تەنها",
-                "all": "بارکردنەوەی سناپچات + Purrfect",
+                "all": "بارکردنەوەی سناپچات + Hollowify",
                 "null": "بنەڕەتی"
             },
             "walk_radius": {
@@ -2224,20 +2232,20 @@
                 "null": "ئاستی پاتری ڕاستەقینە بەکاربهێنە"
             },
             "friend_feed_menu_buttons": {
-                "auto_download": "\u2b07\ufe0f دابەزاندنی خۆکار",
-                "auto_save": "\ud83d\udcac پاشەکەوتی خۆکاری نامەکان",
-                "unsaveable_messages": "\u2b07\ufe0f نامە پاشەکەوت نەکراوەکان",
-                "auto_open_snaps": "\ud83d\udcf7 کردنەوەی خۆکاری سناپ",
-                "stealth": "\ud83d\udc7b دۆخی شاراوە",
-                "auto_reply": "\ud83d\udce8 وەڵامدانەوەی خۆکار",
-                "auto_delete_sent_messages": "\ud83d\uddd1\ufe0f سڕینەوەی خۆکاری نامە نێردراوەکان",
-                "mark_snaps_as_seen": "\ud83d\udc40 دیاریکردنی سناپ وەک بینراو",
-                "mark_stories_as_seen_locally": "\ud83d\udc40 دیاریکردنی ستۆری وەک بینراو بە شێوەی ناوخۆیی",
-                "conversation_info": "\ud83d\udc64 زانیاری گفتوگۆ",
-                "e2e_encryption": "\ud83d\udd12 بەکارهێنانی E2E Encryption",
-                "message_logger": "\ud83d\udcdd تۆمارکەری نامە",
-                "auto_read": "\u2705 خوێندنەوەی خۆکار",
-                "hide_typing_indicator": "\ud83d\ude48 شاردنەوەی نیشاندەری نووسین"
+                "auto_download": "⬇️ دابەزاندنی خۆکار",
+                "auto_save": "💬 پاشەکەوتی خۆکاری نامەکان",
+                "unsaveable_messages": "⬇️ نامە پاشەکەوت نەکراوەکان",
+                "auto_open_snaps": "📷 کردنەوەی خۆکاری سناپ",
+                "stealth": "👻 دۆخی شاراوە",
+                "auto_reply": "📨 وەڵامدانەوەی خۆکار",
+                "auto_delete_sent_messages": "🗑️ سڕینەوەی خۆکاری نامە نێردراوەکان",
+                "mark_snaps_as_seen": "👀 دیاریکردنی سناپ وەک بینراو",
+                "mark_stories_as_seen_locally": "👀 دیاریکردنی ستۆری وەک بینراو بە شێوەی ناوخۆیی",
+                "conversation_info": "👤 زانیاری گفتوگۆ",
+                "e2e_encryption": "🔒 بەکارهێنانی E2E Encryption",
+                "message_logger": "📝 تۆمارکەری نامە",
+                "auto_read": "✅ خوێندنەوەی خۆکار",
+                "hide_typing_indicator": "🙈 شاردنەوەی نیشاندەری نووسین"
             },
             "schedule_scheduled_for": "بەرنامە بۆ داڕێژراوە بۆ {name} لە {time}",
             "schedule_sending_in": "دەنێردرێت لە {time}",
@@ -2340,16 +2348,16 @@
             "custom_android_id": {
                 "null": "Android ID ڕاستەقینە بەکاربهێنە"
             },
-	            "add_friend_source_spoof": {
-	                "added_by_username": "بە ناوی بەکارهێنەر",
-	                "added_by_mention": "بە ئاماژەپێکردن (Mention)",
-	                "added_by_group_chat": "بە چاتی گرووپ",
-	                "added_by_qr_code": "بە QR Code",
-	                "added_by_community": "بە کۆمەڵگە (Community)",
-	                "added_by_quick_add": "بە Quick Add (مەترسی بەرزی باندبوون)",
-	                "added_by_spotlight": "بە Spotlight",
-	                "null": "سەرچاوە ساختە مەکە"
-	            },
+            "add_friend_source_spoof": {
+                "added_by_username": "بە ناوی بەکارهێنەر",
+                "added_by_mention": "بە ئاماژەپێکردن (Mention)",
+                "added_by_group_chat": "بە چاتی گرووپ",
+                "added_by_qr_code": "بە QR Code",
+                "added_by_community": "بە کۆمەڵگە (Community)",
+                "added_by_quick_add": "بە Quick Add (مەترسی بەرزی باندبوون)",
+                "added_by_spotlight": "بە Spotlight",
+                "null": "سەرچاوە ساختە مەکە"
+            },
             "custom_streaks_expiration_format": {
                 "null": "بنەڕەتی سیستم"
             },
@@ -2456,8 +2464,8 @@
             },
             "spotlight_comments_username_icon": {
                 "user": "ئایکۆنی ناوی بەکارهێنەر",
-                "\ud83d\udc64": "ئایکۆنی ناوی بەکارهێنەر",
-                "[\ud83d\udc64]": "ئایکۆنی ناوی بەکارهێنەر",
+                "👤": "ئایکۆنی ناوی بەکارهێنەر",
+                "[👤]": "ئایکۆنی ناوی بەکارهێنەر",
                 "default": "ئایکۆنی ناوی بەکارهێنەر",
                 "no_icon": "ئایکۆن نییە"
             },
@@ -2540,11 +2548,11 @@
                 "phone_calls": "پەیوەندی تەلەفۆنی"
             },
             "message_indicators": {
-                "encryption_indicator": "ئایکۆنی \ud83d\udd12 زیاد دەکات لە تەنیشت ئەو نامانەی کە تەنها بۆ تۆ نێردراون",
+                "encryption_indicator": "ئایکۆنی 🔒 زیاد دەکات لە تەنیشت ئەو نامانەی کە تەنها بۆ تۆ نێردراون",
                 "platform_indicator": "ئایکۆنی پلاتفۆرم زیاد دەکات کە میدیاکەی لێوە نێردراوە (نموونە Android, iOS, Web)",
-                "location_indicator": "ئایکۆنی \ud83d\udccd زیاد دەکات بۆ سناپەکان کاتێک بە چالاککردنی شوێنەوە نێردراون",
+                "location_indicator": "ئایکۆنی 📍 زیاد دەکات بۆ سناپەکان کاتێک بە چالاککردنی شوێنەوە نێردراون",
                 "ovf_editor_indicator": "نیشانی دەدات ئەگەر سناپێک بە OVF Editor نێردرابێت",
-                "director_mode_indicator": "ئایکۆنی \u270f\ufe0f زیاد دەکات بۆ سناپەکان کاتێک بە Director Mode نێردراون، کە دەتوانرێت بەکاربهێنرێت بۆ ناردنی وێنەکانی گەلەری وەک سناپ"
+                "director_mode_indicator": "ئایکۆنی ✏️ زیاد دەکات بۆ سناپەکان کاتێک بە Director Mode نێردراون، کە دەتوانرێت بەکاربهێنرێت بۆ ناردنی وێنەکانی گەلەری وەک سناپ"
             },
             "auto_mark_as_read": {
                 "conversation_read": "دیاریکردنی گفتوگۆ وەک خوێندراوە کاتێک نامە دەنێریت",
@@ -2768,7 +2776,6 @@
         "show_chat_edit_history": "نیشاندانی مێژووی دەستکاری چات",
         "convert_message": "گۆڕینی نامە"
     },
-
     "chat_wallpaper_downloader": {
         "download_button": "دابەزاندنی پاشبنەمای چات"
     },
@@ -3109,7 +3116,7 @@
         "queue_cleared": "ڕیز پاککرایەوە و ئامارەکان ڕیست کرانەوە",
         "queue_cleared_title": "ڕیز پاککرایەوە",
         "queue_cleared_reset": "ڕیز پاککرایەوە و ڕیست کرایەوە",
-        "queue_cleared_feedback": "{count} سناپی ڕیز پاککرانەوە \u2022 ژماردنی {processed} ڕیست کرایەوە",
+        "queue_cleared_feedback": "{count} سناپی ڕیز پاککرانەوە • ژماردنی {processed} ڕیست کرایەوە",
         "queue_cleared_feedback_simple": "ژماردنی {processed} ڕیست کرایەوە",
         "unknown_sender": "نەناسراو",
         "unknown_user": "بەکارهێنەری نەناسراو",
@@ -3580,9 +3587,9 @@
     "toast_init_script_runtime_failed": "دەستپێکردنی script runtime سەرکەوتوو نەبوو!",
     "toast_database_corrupted": "داتابەیسی {path} تێکچووە! دەستپێدەکاتەوە ...",
     "toast_feature_init_failed": "دەستپێکردنی تایبەتمەندی {feature} سەرکەوتوو نەبوو! سەیری logcat بکە بۆ وردەکاری زیاتر.",
-    "toast_updating_purrfect": "نوێکردنەوەی Purrfect. تکایە چاوەڕێ بکە...",
-    "toast_update_purrfect_failed": "نوێکردنەوەی Purrfect سەرکەوتوو نەبوو. تکایە سەیری logcat بکە بۆ وردەکاری زیاتر.",
-    "toast_purrfect_updated": "Purrfect نوێکرایەوە!",
+    "toast_updating_purrfect": "نوێکردنەوەی Hollowify. تکایە چاوەڕێ بکە...",
+    "toast_update_purrfect_failed": "نوێکردنەوەی Hollowify سەرکەوتوو نەبوو. تکایە سەیری logcat بکە بۆ وردەکاری زیاتر.",
+    "toast_purrfect_updated": "Hollowify نوێکرایەوە!",
     "toast_export_memories_failed": "هەناردەکردنی یادگارییەکان سەرکەوتوو نەبوو",
     "toast_exported_to_path": "هەناردە کرا بۆ {path}",
     "toast_open_memories_db_failed": "کردنەوەی داتابەیسی یادگارییەکان سەرکەوتوو نەبوو",

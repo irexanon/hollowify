@@ -7,10 +7,10 @@
             "important_confirm_timeout": "我明白了 ({seconds}秒)",
             "important_confirm": "我明白了",
             "important_title": "重要！",
-            "important_message": "如果您使用过 SnapEnhance 或除 Purrfect 以外的任何其他模组，我们建议卸载所有内容并保持使用原版 Snapchat 一周。然后在下周五之后切换到 Purrfect。",
-            "language_subtitle": "在开始之前，先调整 Purrfect 的语言。",
+            "important_message": "如果您使用过 SnapEnhance 或除 Hollowify 以外的任何其他模组，我们建议卸载所有内容并保持使用原版 Snapchat 一周。然后在下周五之后切换到 Hollowify。",
+            "language_subtitle": "在开始之前，先调整 Hollowify 的语言。",
             "install_mode_title": "选择您的设备",
-            "install_mode_subtitle": "选择适合您安装 Purrfect 的方式。",
+            "install_mode_subtitle": "选择适合您安装 Hollowify 的方式。",
             "permissions_subtitle": "授予必要的权限，以便覆盖层、下载和警报保持可靠。",
             "patch_title": "自动修补程序",
             "patch_subtitle": "只需一个流程即可简化下载、修补和安装。",
@@ -37,12 +37,12 @@
             "notice_title": "请注意！",
             "notice_intro": "选择您的设备类型：已 Root 或未 Root。如果不确定，请选择“非 Root”并继续。",
             "notice_non_root_title": "非 Root 设备",
-            "notice_non_root_body": "选择“非 Root”，应用将处理一切。当出现提示时，点击“安装修补后的 Snapchat”。安装后，请勿立即打开 Snapchat。继续 Purrfect 设置；设置完成后，您可以打开 Snapchat 并享受。",
+            "notice_non_root_body": "选择“非 Root”，应用将处理一切。当出现提示时，点击“安装修补后的 Snapchat”。安装后，请勿立即打开 Snapchat。继续 Hollowify 设置；设置完成后，您可以打开 Snapchat 并享受。",
             "notice_root_title": "已 Root 设备",
-            "notice_root_body": "确保您已先刷入 LSPosed。我们推荐 JingMatrix LSPosed 或 LSPosed Irena。选择“Root”后，应用将安装推荐的 Snapchat 版本。请勿立即打开它；继续 Purrfect 设置。设置完成后，在 LSPosed 中启用 Purrfect 并重启手机。然后开始使用 Snapchat。我们强烈建议使用 Zygisk Detach 模块将 Snapchat 从 Play 商店分离，以防止自动更新。",
+            "notice_root_body": "确保您已先刷入 LSPosed。我们推荐 JingMatrix LSPosed 或 LSPosed Irena。选择“Root”后，应用将安装推荐的 Snapchat 版本。请勿立即打开它；继续 Hollowify 设置。设置完成后，在 LSPosed 中启用 Hollowify 并重启手机。然后开始使用 Snapchat。我们强烈建议使用 Zygisk Detach 模块将 Snapchat 从 Play 商店分离，以防止自动更新。",
             "notice_issues_hint": "如果您遇到任何安装问题，解决方案将显示在这里。请仔细阅读。",
             "notice_note_prefix": "注意：",
-            "notice_note_body": "新账号很容易被锁定！建议在 Purrfect 上使用旧账号。",
+            "notice_note_body": "新账号很容易被锁定！建议在 Hollowify 上使用旧账号。",
             "step_title": "选择您的设备",
             "step_subtitle": "如果您不知道，请选择“非 Root 设备”并继续。",
             "root_option_title": "已 Root 设备",
@@ -53,7 +53,7 @@
         },
         "mappings": {
             "dialog": "正在生成映射...",
-            "generate_failure_no_snapchat": "Purrfect 无法检测到 Snapchat，请尝试重新安装 Snapchat。",
+            "generate_failure_no_snapchat": "Hollowify 无法检测到 Snapchat，请尝试重新安装 Snapchat。",
             "generate_failure": "生成映射时出错，请重试。",
             "confirm_understand_timeout": "我明白了 ({seconds}秒)",
             "confirm_understand": "我明白了",
@@ -63,7 +63,7 @@
             "notice_step_2": "2. 如果仍然失败，请重复点击登录按钮。这通常能解决接下来的问题。",
             "notice_step_3": "3. 如果仍然失败，请清除 Snapchat 的数据，禁用任何 VPN，然后重新登录。",
             "notice_rooted_title": "对于 Root 用户：",
-            "notice_rooted_body": "重新打开 Snapchat 并登录。如果仍然失败，请在 LSPosed 中禁用 Purrfect，登录后再重新启用 Purrfect。",
+            "notice_rooted_body": "重新打开 Snapchat 并登录。如果仍然失败，请在 LSPosed 中禁用 Hollowify，登录后再重新启用 Hollowify。",
             "warnings_info": "生成映射时发生 {count} 个警告：\n\n{warnings}",
             "progress_hint": "这只需要片刻。保持应用打开，见证奇迹发生！"
         },
@@ -91,7 +91,7 @@
             "issues_conflict_fix": "修复：从 Play 商店下载 Snapchat 并不保留数据地卸载它。再次运行自动修补程序。如果仍然无效，请运行：",
             "issues_adb_command": "adb uninstall com.snapchat.android",
             "issues_invalid_issue": "问题：应用未安装，因为软件包似乎无效。",
-            "issues_invalid_fix": "修复：下载并安装 JingMatrix LSPatch，然后在集成模式下修补此范围内的 Snapchat 版本（任意一个），即 13.65.1.0 到 13.71.0.51 之间。选择嵌入模块并嵌入 Purrfect APK。然后在 Purrfect 设置期间选择“跳过自动设置”以跳过自动修补程序。",
+            "issues_invalid_fix": "修复：下载并安装 JingMatrix LSPatch，然后在集成模式下修补此范围内的 Snapchat 版本（任意一个），即 13.65.1.0 到 13.71.0.51 之间。选择嵌入模块并嵌入 Hollowify APK。然后在 Hollowify 设置期间选择“跳过自动设置”以跳过自动修补程序。",
             "status_downloading": "正在下载 Snapchat {percent}%",
             "status_patching": "正在修补...",
             "status_initializing": "正在初始化...",
@@ -119,7 +119,7 @@
         "pick_language": {
             "current_selection": "当前选择",
             "browse_languages": "浏览语言",
-            "change_anytime_hint": "您可以随时从 Purrfect 设置中更改此选项。",
+            "change_anytime_hint": "您可以随时从 Hollowify 设置中更改此选项。",
             "available_languages": "可用语言"
         },
         "root_install": {
@@ -155,7 +155,7 @@
             "no_picker_title": "文件夹选择器不可用",
             "no_picker_message": "某些克隆/双开应用环境会阻止系统文件夹选择器。您可以继续使用系统默认保存位置，或在克隆模式之外打开应用以选择自定义文件夹。",
             "use_default_button": "使用默认",
-            "permission_hint": "Purrfect 需要存储权限才能从 Snapchat 下载和保存媒体。"
+            "permission_hint": "Hollowify 需要存储权限才能从 Snapchat 下载和保存媒体。"
         }
     },
     "scopes": {
@@ -198,7 +198,7 @@
         "sections": {
             "home": {
                 "version_title": "v{versionName}",
-                "update_title": "Purrfect 更新",
+                "update_title": "Hollowify 更新",
                 "update_content": "版本 {version} 可用！",
                 "update_button": "下载",
                 "hero_tagline": "一个旨在增强您的 Snapchat 体验的 Xposed 模块",
@@ -209,7 +209,7 @@
                 "purr_aura_inactive_label": "PurrAura 未激活",
                 "open_settings_button": "打开设置",
                 "wiki_button": "维基",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram",
                 "channel_label_stable": "稳定版",
                 "channel_label_prerelease": "预发布版",
@@ -219,7 +219,7 @@
                 "update_download_completed_toast": "下载已完成",
                 "update_install_failed_toast": "安装更新失败。查看日志以获取更多详细信息。",
                 "update_download_failed_toast": "下载失败：{error}",
-                "debug_build_summary_title": "您正在运行 Purrfect 的调试版本",
+                "debug_build_summary_title": "您正在运行 Hollowify 的调试版本",
                 "debug_build_summary_content": "版本 {versionName} ({versionCode})",
                 "debug_build_summary_date": "构建日期：{date} ({days} 天前)",
                 "quick_actions_title": "快捷操作",
@@ -243,14 +243,14 @@
                 "announcements_dialog_empty": "公告不可用"
             },
             "home_about": {
-                "about_title": "Purrfect",
+                "about_title": "Hollowify",
                 "about_tagline": "一个旨在增强您的 Snapchat 体验的 Xposed 模块！",
                 "about_lead_developers_title": "首席开发者",
                 "about_story_title": "我们的故事",
-                "about_story": "Purrfect 成立于 2025 年 10 月 2 日，是基于 SnapEnhance 的分叉版本，旨在为用户提供他们应得的高质量 Snapchat 体验。这个应用原本只是 SnapEnhance 仓库中的一个小更新，但很快变成了一个独立的应用，贡献者们不断添加新功能。后来开发者 <RSR/> 加入了团队，这个应用很快取得了巨大的成功。我们收到了许多喜爱和支持，并在短短两天内获得了 1000+ 的下载量！我们感谢所有用户和贡献者；没有你们的支持，我们走不到这一步。我们还要向 SnapEnhance 的首席开发者 rhunk 表示衷心的感谢，没有他，这个应用甚至不会存在。我们对他感激不尽。最后，我们要感谢所有的管理员，特别是：CLASSIC GENIUS、Harry、Sujal、Zain 和 schrodingerspet，他们从一开始就和我们在一起。我们还要感谢所有的测试人员，特别是 Leo 和 Toxic，他们不断地测试和报告错误。我们非常感谢您的贡献。",
-                "about_thanks_title": "Purrfect 团队敬上",
+                "about_story": "Hollowify 成立于 2025 年 10 月 2 日，是基于 SnapEnhance 的分叉版本，旨在为用户提供他们应得的高质量 Snapchat 体验。这个应用原本只是 SnapEnhance 仓库中的一个小更新，但很快变成了一个独立的应用，贡献者们不断添加新功能。后来开发者 <RSR/> 加入了团队，这个应用很快取得了巨大的成功。我们收到了许多喜爱和支持，并在短短两天内获得了 1000+ 的下载量！我们感谢所有用户和贡献者；没有你们的支持，我们走不到这一步。我们还要向 SnapEnhance 的首席开发者 rhunk 表示衷心的感谢，没有他，这个应用甚至不会存在。我们对他感激不尽。最后，我们要感谢所有的管理员，特别是：CLASSIC GENIUS、Harry、Sujal、Zain 和 schrodingerspet，他们从一开始就和我们在一起。我们还要感谢所有的测试人员，特别是 Leo 和 Toxic，他们不断地测试和报告错误。我们非常感谢您的贡献。",
+                "about_thanks_title": "Hollowify 团队敬上",
                 "about_magic_toast": "在这个屏幕上点击 5 次以查看一些魔法 😉！",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram"
             },
             "home_logs": {
@@ -288,7 +288,7 @@
                 "update_notification_channel_name": "更新",
                 "update_notification_channel_description": "当有新版本可用时获得通知",
                 "update_notification_title": "有新更新可用",
-                "update_notification_text": "点击打开 Purrfect 并下载最新版本。",
+                "update_notification_text": "点击打开 Hollowify 并下载最新版本。",
                 "app_theme_title": "应用主题",
                 "theme_icon_description": "打开主题选择器",
                 "theme_mode_system": "系统",
@@ -305,10 +305,10 @@
                 "customize_bottom_bar_title": "自定义底部栏",
                 "customize_bottom_bar_subtitle": "选择在主屏幕上显示的标签",
                 "available_tabs_title": "可用标签",
-                "reset_setup_title": "重置 Purrfect",
+                "reset_setup_title": "重置 Hollowify",
                 "reset_setup_action": "重置并重新开始设置",
                 "reset_setup_dialog_title": "您确定吗？",
-                "reset_setup_dialog_text": "这将重置 Purrfect 并重新开始设置。",
+                "reset_setup_dialog_text": "这将重置 Hollowify 并重新开始设置。",
                 "reset_button": "重置",
                 "done_button": "完成",
                 "clear_friend_feed": "清除好友动态流",
@@ -331,8 +331,8 @@
             "tasks": {
                 "no_tasks": "没有任务",
                 "merge_button": "合并",
-                "summary_active": "{active} 个活跃 \u00b7 {recent} 个最近",
-                "summary_idle": "空闲 \u00b7 {recent} 个最近",
+                "summary_active": "{active} 个活跃 · {recent} 个最近",
+                "summary_idle": "空闲 · {recent} 个最近",
                 "running_count": "{count} 个正在运行",
                 "clear_button_description": "清除任务",
                 "failed_to_open_file": "打开文件失败",
@@ -345,17 +345,17 @@
                 "remove_all_tasks_confirm": "删除所有任务？"
             },
             "features": {
-            "disabled": "已禁用",
-            "export_option": "导出",
-            "import_option": "导入",
-            "reset_option": "重置",
-            "config_export_success_toast": "配置导出成功",
-            "config_import_success_toast": "配置导入成功",
-            "config_import_failure_toast": "导入配置失败 {error}",
-            "config_export_failure_toast": "导出配置失败 {error}",
-            "saved_config_snackbar": "配置已保存",
-            "older_required": "此功能需要 Snapchat v{version} 或更旧版本才能正常工作",
-            "newer_required": "此功能需要 Snapchat v{version} 或更新版本才能正常工作",
+                "disabled": "已禁用",
+                "export_option": "导出",
+                "import_option": "导入",
+                "reset_option": "重置",
+                "config_export_success_toast": "配置导出成功",
+                "config_import_success_toast": "配置导入成功",
+                "config_import_failure_toast": "导入配置失败 {error}",
+                "config_export_failure_toast": "导出配置失败 {error}",
+                "saved_config_snackbar": "配置已保存",
+                "older_required": "此功能需要 Snapchat v{version} 或更旧版本才能正常工作",
+                "newer_required": "此功能需要 Snapchat v{version} 或更新版本才能正常工作",
                 "search_button": "搜索",
                 "search_results_count": "{count} 条消息",
                 "clear_history": "清除搜索历史",
@@ -517,7 +517,7 @@
             },
             "scripting_warning": {
                 "title": "警告",
-                "content": "Purrfect 包含一个脚本工具，允许在您的设备上执行用户定义的代码。请务必小心，只安装来自已知、可靠来源的模块。未经授权或未经验证的模块可能会对您的系统构成安全风险。"
+                "content": "Hollowify 包含一个脚本工具，允许在您的设备上执行用户定义的代码。请务必小心，只安装来自已知、可靠来源的模块。未经授权或未经验证的模块可能会对您的系统构成安全风险。"
             },
             "reset_config": {
                 "title": "重置配置",
@@ -879,7 +879,7 @@
         },
         "change_language": {
             "name": "更改语言",
-            "description": "更改 Purrfect 的语言"
+            "description": "更改 Hollowify 的语言"
         },
         "file_imports": {
             "name": "文件导入",
@@ -896,9 +896,9 @@
     },
     "features": {
         "notices": {
-            "unstable": "\u26a0 不稳定",
-            "ban_risk": "\u26a0 此功能可能导致封号",
-            "internal_behavior": "\u26a0 这可能会破坏 Snapchat 的内部行为"
+            "unstable": "⚠ 不稳定",
+            "ban_risk": "⚠ 此功能可能导致封号",
+            "internal_behavior": "⚠ 这可能会破坏 Snapchat 的内部行为"
         },
         "properties": {
             "downloader": {
@@ -1130,7 +1130,7 @@
                     },
                     "stealth_mode_indicator": {
                         "name": "隐身模式指示器",
-                        "description": "在隐身模式下的对话旁边添加 \ud83d\udc7b 表情符号"
+                        "description": "在隐身模式下的对话旁边添加 👻 表情符号"
                     },
                     "edit_text_override": {
                         "name": "编辑文本覆盖",
@@ -1147,6 +1147,14 @@
                     "settings_menu": {
                         "name": "设置菜单",
                         "description": "在新版和旧版设置菜单布局之间进行选择"
+                    },
+                    "old_style_friend_shortcuts": {
+                        "name": "Old-Style Friend Shortcuts (Static Order)",
+                        "description": "Restores classic compact emoji pill shortcuts on the Friends Feed and locks shortcut order so custom shortcuts never reorder dynamically"
+                    },
+                    "send_to_select_all_shortcut": {
+                        "name": "Send To 'Select All' Shortcut",
+                        "description": "Adds a '⚡ All' shortcut pill to the Send To screen shortcuts bar to fetch and select all friends in one tap"
                     }
                 }
             },
@@ -1967,7 +1975,7 @@
                                     },
                                     "composer_logs": {
                                         "name": "Composer 日志",
-                                        "description": "将 Composer 的控制台日志重定向到 Purrfect"
+                                        "description": "将 Composer 的控制台日志重定向到 Hollowify"
                                     }
                                 }
                             },
@@ -2117,7 +2125,7 @@
                         "properties": {
                             "encrypted_message_indicator": {
                                 "name": "加密消息指示器",
-                                "description": "在加密消息旁边添加 \ud83d\udd12 表情符号"
+                                "description": "在加密消息旁边添加 🔒 表情符号"
                             },
                             "force_message_encryption": {
                                 "name": "强制消息加密",
@@ -2149,7 +2157,7 @@
             },
             "scripting": {
                 "name": "脚本",
-                "description": "运行自定义脚本以扩展 Purrfect",
+                "description": "运行自定义脚本以扩展 Hollowify",
                 "properties": {
                     "developer_mode": {
                         "name": "开发者模式",
@@ -2214,7 +2222,7 @@
             },
             "auto_reload": {
                 "snapchat_only": "仅重新加载 Snapchat",
-                "all": "重新加载 Snapchat + Purrfect",
+                "all": "重新加载 Snapchat + Hollowify",
                 "null": "默认"
             },
             "walk_radius": {
@@ -2224,20 +2232,20 @@
                 "null": "使用真实电池电量"
             },
             "friend_feed_menu_buttons": {
-                "auto_download": "\u2b07\ufe0f 自动下载",
-                "auto_save": "\ud83d\udcac 自动保存消息",
-                "unsaveable_messages": "\u2b07\ufe0f 不可保存的消息",
-                "auto_open_snaps": "\ud83d\udcf7 自动打开 Snaps",
-                "stealth": "\ud83d\udc7b 隐身模式",
-                "auto_reply": "\ud83d\udce8 自动回复",
-                "auto_delete_sent_messages": "\ud83d\uddd1\ufe0f 自动删除已发送消息",
-                "mark_snaps_as_seen": "\ud83d\udc40 将 Snaps 标记为已查看",
-                "mark_stories_as_seen_locally": "\ud83d\udc40 在本地将故事标记为已查看",
-                "conversation_info": "\ud83d\udc64 对话信息",
-                "e2e_encryption": "\ud83d\udd12 使用端到端加密",
-                "message_logger": "\ud83d\udcdd 消息记录器",
-                "auto_read": "\u2705 自动已读",
-                "hide_typing_indicator": "\ud83d\ude48 隐藏输入指示器"
+                "auto_download": "⬇️ 自动下载",
+                "auto_save": "💬 自动保存消息",
+                "unsaveable_messages": "⬇️ 不可保存的消息",
+                "auto_open_snaps": "📷 自动打开 Snaps",
+                "stealth": "👻 隐身模式",
+                "auto_reply": "📨 自动回复",
+                "auto_delete_sent_messages": "🗑️ 自动删除已发送消息",
+                "mark_snaps_as_seen": "👀 将 Snaps 标记为已查看",
+                "mark_stories_as_seen_locally": "👀 在本地将故事标记为已查看",
+                "conversation_info": "👤 对话信息",
+                "e2e_encryption": "🔒 使用端到端加密",
+                "message_logger": "📝 消息记录器",
+                "auto_read": "✅ 自动已读",
+                "hide_typing_indicator": "🙈 隐藏输入指示器"
             },
             "schedule_scheduled_for": "已为 {name} 安排，时间 {time}",
             "schedule_sending_in": "发送时间 {time}",
@@ -2340,16 +2348,16 @@
             "custom_android_id": {
                 "null": "使用真实 Android ID"
             },
-	            "add_friend_source_spoof": {
-	                "added_by_username": "通过用户名",
-	                "added_by_mention": "通过提及",
-	                "added_by_group_chat": "通过群聊",
-	                "added_by_qr_code": "通过二维码",
-	                "added_by_community": "通过社区",
-	                "added_by_quick_add": "通过快速添加 (封号风险高)",
-	                "added_by_spotlight": "通过聚光灯",
-	                "null": "不伪装来源"
-	            },
+            "add_friend_source_spoof": {
+                "added_by_username": "通过用户名",
+                "added_by_mention": "通过提及",
+                "added_by_group_chat": "通过群聊",
+                "added_by_qr_code": "通过二维码",
+                "added_by_community": "通过社区",
+                "added_by_quick_add": "通过快速添加 (封号风险高)",
+                "added_by_spotlight": "通过聚光灯",
+                "null": "不伪装来源"
+            },
             "custom_streaks_expiration_format": {
                 "null": "系统默认"
             },
@@ -2455,8 +2463,8 @@
             },
             "spotlight_comments_username_icon": {
                 "user": "用户名图标",
-                "\ud83d\udc64": "用户名图标",
-                "[\ud83d\udc64]": "用户名图标",
+                "👤": "用户名图标",
+                "[👤]": "用户名图标",
                 "default": "用户名图标",
                 "no_icon": "无图标"
             },
@@ -2539,11 +2547,11 @@
                 "phone_calls": "电话"
             },
             "message_indicators": {
-                "encryption_indicator": "在仅发送给您的消息旁边添加 \ud83d\udd12 图标",
+                "encryption_indicator": "在仅发送给您的消息旁边添加 🔒 图标",
                 "platform_indicator": "添加发送媒体的平台图标（例如 Android, iOS, Web）",
-                "location_indicator": "在启用了位置发送的 Snaps 上添加 \ud83d\udccd 图标",
+                "location_indicator": "在启用了位置发送的 Snaps 上添加 📍 图标",
                 "ovf_editor_indicator": "指示 Snap 是否使用 OVF 编辑器发送",
-                "director_mode_indicator": "在使用导演模式发送的 Snaps 上添加 \u270f\ufe0f 图标，该模式可用于将画廊图像作为 Snaps 发送"
+                "director_mode_indicator": "在使用导演模式发送的 Snaps 上添加 ✏️ 图标，该模式可用于将画廊图像作为 Snaps 发送"
             },
             "auto_mark_as_read": {
                 "conversation_read": "发送消息时将对话标记为已读",
@@ -2767,7 +2775,6 @@
         "show_chat_edit_history": "显示聊天编辑历史",
         "convert_message": "转换消息"
     },
-
     "chat_wallpaper_downloader": {
         "download_button": "下载聊天壁纸"
     },
@@ -3108,7 +3115,7 @@
         "queue_cleared": "队列已清空且统计信息已重置",
         "queue_cleared_title": "队列已清空",
         "queue_cleared_reset": "队列已清空并重置",
-        "queue_cleared_feedback": "已清空 {count} 个排队的 snaps \u2022 重置 {processed} 个处理计数",
+        "queue_cleared_feedback": "已清空 {count} 个排队的 snaps • 重置 {processed} 个处理计数",
         "queue_cleared_feedback_simple": "重置 {processed} 个处理计数",
         "unknown_sender": "未知",
         "unknown_user": "未知用户",
@@ -3579,9 +3586,9 @@
     "toast_init_script_runtime_failed": "初始化脚本运行时失败！",
     "toast_database_corrupted": "数据库 {path} 已损坏！正在重启...",
     "toast_feature_init_failed": "初始化功能 {feature} 失败！查看 logcat 以获取更多详细信息。",
-    "toast_updating_purrfect": "正在更新 Purrfect。请稍候...",
-    "toast_update_purrfect_failed": "更新 Purrfect 失败。请查看 logcat 以获取更多详细信息。",
-    "toast_purrfect_updated": "Purrfect 已更新！",
+    "toast_updating_purrfect": "正在更新 Hollowify。请稍候...",
+    "toast_update_purrfect_failed": "更新 Hollowify 失败。请查看 logcat 以获取更多详细信息。",
+    "toast_purrfect_updated": "Hollowify 已更新！",
     "toast_export_memories_failed": "导出回忆失败",
     "toast_exported_to_path": "已导出到 {path}",
     "toast_open_memories_db_failed": "打开回忆数据库失败",

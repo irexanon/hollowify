@@ -7,10 +7,10 @@
             "important_confirm_timeout": "Anladım ({seconds}s)",
             "important_confirm": "Anladım",
             "important_title": "Önemli!",
-            "important_message": "Eğer Purrfect dışında SnapEnhance veya başka bir mod kullandıysanız, her şeyi kaldırmanızı ve bir hafta boyunca stok Snapchat'te kalmanızı öneririz. Gelecek Cuma'dan sonra Purrfect'e geçebilirsiniz.",
-            "language_subtitle": "Her şeyden önce Purrfect'in sizin dilinizde konuşmasını sağlayın.",
+            "important_message": "Eğer Hollowify dışında SnapEnhance veya başka bir mod kullandıysanız, her şeyi kaldırmanızı ve bir hafta boyunca stok Snapchat'te kalmanızı öneririz. Gelecek Cuma'dan sonra Hollowify'e geçebilirsiniz.",
+            "language_subtitle": "Her şeyden önce Hollowify'in sizin dilinizde konuşmasını sağlayın.",
             "install_mode_title": "Cihazınızı seçin",
-            "install_mode_subtitle": "Purrfect'i nasıl kuracağınıza uygun yolu seçin.",
+            "install_mode_subtitle": "Hollowify'i nasıl kuracağınıza uygun yolu seçin.",
             "permissions_subtitle": "Katmanların, indirmelerin ve uyarıların güvenilir kalması için gerekli izinleri verin.",
             "patch_title": "Otomatik Yamalayıcı",
             "patch_subtitle": "Tek bir akışla indirme, yamalama ve kurulum işlemlerini gerçekleştirin.",
@@ -37,12 +37,12 @@
             "notice_title": "Lütfen dikkat!",
             "notice_intro": "Sahip olduğunuz cihaz türünü seçin: Rootlu veya Rootsuz. Emin değilseniz, Rootsuz (Non-root) seçeneğini seçin ve devam edin.",
             "notice_non_root_title": "Rootsuz cihazlar",
-            "notice_non_root_body": "Rootsuz (Non-root) seçeneğini seçin, uygulama her şeyi halledecektir. Göründüğünde 'Yamalı Snapchat'i Yükle'ye dokunun. Yüklendikten sonra Snapchat'i henüz açmayın. Purrfect kurulumuna devam edin; bittiğinde Snapchat'i açıp keyfini çıkarabilirsiniz.",
+            "notice_non_root_body": "Rootsuz (Non-root) seçeneğini seçin, uygulama her şeyi halledecektir. Göründüğünde 'Yamalı Snapchat'i Yükle'ye dokunun. Yüklendikten sonra Snapchat'i henüz açmayın. Hollowify kurulumuna devam edin; bittiğinde Snapchat'i açıp keyfini çıkarabilirsiniz.",
             "notice_root_title": "Rootlu cihazlar",
-            "notice_root_body": "Öncelikle LSPosed'u flashladığınızdan emin olun. JingMatrix LSPosed veya LSPosed Irena öneririz. Root seçeneğini seçtikten sonra uygulama önerilen Snapchat sürümünü yükleyecektir. Henüz açmayın; Purrfect kurulumuna devam edin. Kurulum bittiğinde, LSPosed'da Purrfect'i etkinleştirin ve telefonunuzu yeniden başlatın. Ardından Snapchat'i kullanmaya başlayın. Otomatik güncellemeleri önlemek için Snapchat'i Play Store'dan Zygisk Detach modülü ile ayırmanızı şiddetle tavsiye ederiz.",
+            "notice_root_body": "Öncelikle LSPosed'u flashladığınızdan emin olun. JingMatrix LSPosed veya LSPosed Irena öneririz. Root seçeneğini seçtikten sonra uygulama önerilen Snapchat sürümünü yükleyecektir. Henüz açmayın; Hollowify kurulumuna devam edin. Kurulum bittiğinde, LSPosed'da Hollowify'i etkinleştirin ve telefonunuzu yeniden başlatın. Ardından Snapchat'i kullanmaya başlayın. Otomatik güncellemeleri önlemek için Snapchat'i Play Store'dan Zygisk Detach modülü ile ayırmanızı şiddetle tavsiye ederiz.",
             "notice_issues_hint": "Herhangi bir kurulum sorunuyla karşılaşırsanız, çözüm burada görünecektir. Lütfen dikkatlice okuyun.",
             "notice_note_prefix": "Not: ",
-            "notice_note_body": "Yeni Hesaplar kolayca kilitlenir! Purrfect ile daha eski bir hesap kullanmanız önerilir.",
+            "notice_note_body": "Yeni Hesaplar kolayca kilitlenir! Hollowify ile daha eski bir hesap kullanmanız önerilir.",
             "step_title": "Cihazınızı seçin",
             "step_subtitle": "Bilmiyorsanız, Rootsuz cihazı seçin ve devam edin.",
             "root_option_title": "Rootlu cihaz",
@@ -53,7 +53,7 @@
         },
         "mappings": {
             "dialog": "Eşlemeler Oluşturuluyor...",
-            "generate_failure_no_snapchat": "Purrfect Snapchat'i algılayamadı, lütfen Snapchat'i yeniden yüklemeyi deneyin.",
+            "generate_failure_no_snapchat": "Hollowify Snapchat'i algılayamadı, lütfen Snapchat'i yeniden yüklemeyi deneyin.",
             "generate_failure": "Eşlemeler oluşturulurken bir hata oluştu, lütfen tekrar deneyin.",
             "confirm_understand_timeout": "Anladım ({seconds}s)",
             "confirm_understand": "Anladım",
@@ -63,7 +63,7 @@
             "notice_step_2": "2. Hâlâ başarısız olursa, giriş düğmesine tekrar tekrar dokunun. Bu genellikle sonraki engeli aşar.",
             "notice_step_3": "3. Hâlâ başarısız olursa, Snapchat verilerini temizleyin, VPN'i devre dışı bırakın ve tekrar giriş yapın.",
             "notice_rooted_title": "Rootlu kullanıcılar için:",
-            "notice_rooted_body": "Snapchat'i yeniden açın ve giriş yapın. Hâlâ başarısız olursa, LSPosed'da Purrfect'i devre dışı bırakın, giriş yapın ve ardından Purrfect'i tekrar etkinleştirin.",
+            "notice_rooted_body": "Snapchat'i yeniden açın ve giriş yapın. Hâlâ başarısız olursa, LSPosed'da Hollowify'i devre dışı bırakın, giriş yapın ve ardından Hollowify'i tekrar etkinleştirin.",
             "warnings_info": "Eşlemeler oluşturulurken {count} uyarı oluştu:\n\n{warnings}",
             "progress_hint": "Bu sadece bir an sürer. Sihir gerçekleşirken uygulamayı açık tutun!"
         },
@@ -91,7 +91,7 @@
             "issues_conflict_fix": "Çözüm: Snapchat'i Play Store'dan indirin ve verileri saklamadan kaldırın. Otomatik Yamalayıcıyı tekrar çalıştırın. Hâlâ çalışmazsa şunu çalıştırın:",
             "issues_adb_command": "adb uninstall com.snapchat.android",
             "issues_invalid_issue": "Sorun: Paket geçersiz göründüğü için uygulama yüklenmedi.",
-            "issues_invalid_fix": "Çözüm: JingMatrix LSPatch'i indirip yükleyin, ardından bu aralıktaki (13.65.1.0 ile 13.71.0.51 arası) bir Snapchat sürümünü Entegre modda yamalayın. 'Modülleri Göm'ü seçin ve Purrfect APK'sını gömün. Sonra Purrfect kurulumu sırasında Otomatik Yamalayıcıyı atlamak için 'Otomatik kurulumu atla'yı seçin.",
+            "issues_invalid_fix": "Çözüm: JingMatrix LSPatch'i indirip yükleyin, ardından bu aralıktaki (13.65.1.0 ile 13.71.0.51 arası) bir Snapchat sürümünü Entegre modda yamalayın. 'Modülleri Göm'ü seçin ve Hollowify APK'sını gömün. Sonra Hollowify kurulumu sırasında Otomatik Yamalayıcıyı atlamak için 'Otomatik kurulumu atla'yı seçin.",
             "status_downloading": "Snapchat indiriliyor %{percent}",
             "status_patching": "Yamalanıyor...",
             "status_initializing": "Başlatılıyor...",
@@ -119,7 +119,7 @@
         "pick_language": {
             "current_selection": "Mevcut seçim",
             "browse_languages": "Dillere göz at",
-            "change_anytime_hint": "Bunu istediğiniz zaman Purrfect ayarlarından değiştirebilirsiniz.",
+            "change_anytime_hint": "Bunu istediğiniz zaman Hollowify ayarlarından değiştirebilirsiniz.",
             "available_languages": "Mevcut Diller"
         },
         "root_install": {
@@ -155,7 +155,7 @@
             "no_picker_title": "Klasör seçici kullanılamıyor",
             "no_picker_message": "Bazı klonlanmış/çift uygulama ortamları sistem klasör seçicisini engeller. Sistem varsayılan kayıt konumunu kullanmaya devam edebilir veya özel bir klasör seçmek için uygulamayı klon modu dışında açabilirsiniz.",
             "use_default_button": "Varsayılanı kullan",
-            "permission_hint": "Purrfect, Snapchat'ten Medya indirmek ve Kaydetmek için Depolama izinlerine ihtiyaç duyar."
+            "permission_hint": "Hollowify, Snapchat'ten Medya indirmek ve Kaydetmek için Depolama izinlerine ihtiyaç duyar."
         }
     },
     "scopes": {
@@ -198,7 +198,7 @@
         "sections": {
             "home": {
                 "version_title": "v{versionName}",
-                "update_title": "Purrfect Güncellemesi",
+                "update_title": "Hollowify Güncellemesi",
                 "update_content": "Sürüm {version} mevcut!",
                 "update_button": "İndir",
                 "hero_tagline": "Snapchat deneyiminizi geliştirmek için tasarlanmış bir Xposed Modülü",
@@ -209,7 +209,7 @@
                 "purr_aura_inactive_label": "PurrAura Pasif",
                 "open_settings_button": "Ayarları Aç",
                 "wiki_button": "Wiki",
-                "github_button": "PurrfectGit",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram",
                 "channel_label_stable": "Kararlı",
                 "channel_label_prerelease": "Ön Sürüm",
@@ -219,7 +219,7 @@
                 "update_download_completed_toast": "İndirme tamamlandı",
                 "update_install_failed_toast": "Güncelleme yüklenemedi. Daha fazla ayrıntı için günlüklere bakın.",
                 "update_download_failed_toast": "İndirme başarısız: {error}",
-                "debug_build_summary_title": "Purrfect'in hata ayıklama sürümünü kullanıyorsunuz",
+                "debug_build_summary_title": "Hollowify'in hata ayıklama sürümünü kullanıyorsunuz",
                 "debug_build_summary_content": "Sürüm {versionName} ({versionCode})",
                 "debug_build_summary_date": "Yapı tarihi: {date} ({days} gün önce)",
                 "quick_actions_title": "Hızlı Eylemler",
@@ -243,14 +243,14 @@
                 "announcements_dialog_empty": "Duyuru mevcut değil"
             },
             "home_about": {
-                "about_title": "Purrfect",
+                "about_title": "Hollowify",
                 "about_tagline": "Snapchat deneyiminizi geliştirmek için tasarlanmış bir Xposed Modülü!",
                 "about_lead_developers_title": "Baş Geliştiriciler",
                 "about_story_title": "Hikayemiz",
-                "about_story": "Purrfect, 2 Ekim 2025'te SnapEnhance'in bir çatalı olarak, kullanıcılara hak ettikleri kaliteli Snapchat deneyimini sunma vizyonuyla kuruldu. Bu uygulama, SnapEnhance deposunda sadece küçük bir güncelleme olacaktı, ancak katkıda bulunanların özellikler eklemeye devam etmesiyle kısa sürede ayrı bir uygulama haline geldi. Ardından geliştirici <RSR/> ekibe katıldı ve bu uygulama kısa sürede büyük bir başarıya ulaştı. Çok sevgi ve destek gördük ve sadece iki gün içinde 1000'den fazla indirmeye ulaştık! Tüm kullanıcılara ve katkıda bulunanlara teşekkür ederiz; desteğiniz olmasaydı bu noktaya gelemezdik. Ayrıca, o olmasaydı bu uygulama var bile olamayacağı için SnapEnhance'in baş geliştiricisi rhunk'a büyük teşekkürlerimizi iletmek istiyoruz. Ona minnettarız. Son olarak, en başından beri bizimle olan yöneticilerimiz CLASSIC GENIUS, Harry, Sujal, Zain ve schrodingerspet'e teşekkür etmek istiyoruz. Ayrıca, sürekli test yapan ve hataları bildiren testçilerimiz Leo & Toxic'e de teşekkür ederiz. Katkılarınız için minnettarız.",
-                "about_thanks_title": "Sevgilerle, Purrfect Ekibi",
-                "about_magic_toast": "Biraz sihir görmek için bu ekranda 5 kez dokunun \ud83d\ude09!",
-                "github_button": "PurrfectGit",
+                "about_story": "Hollowify, 2 Ekim 2025'te SnapEnhance'in bir çatalı olarak, kullanıcılara hak ettikleri kaliteli Snapchat deneyimini sunma vizyonuyla kuruldu. Bu uygulama, SnapEnhance deposunda sadece küçük bir güncelleme olacaktı, ancak katkıda bulunanların özellikler eklemeye devam etmesiyle kısa sürede ayrı bir uygulama haline geldi. Ardından geliştirici <RSR/> ekibe katıldı ve bu uygulama kısa sürede büyük bir başarıya ulaştı. Çok sevgi ve destek gördük ve sadece iki gün içinde 1000'den fazla indirmeye ulaştık! Tüm kullanıcılara ve katkıda bulunanlara teşekkür ederiz; desteğiniz olmasaydı bu noktaya gelemezdik. Ayrıca, o olmasaydı bu uygulama var bile olamayacağı için SnapEnhance'in baş geliştiricisi rhunk'a büyük teşekkürlerimizi iletmek istiyoruz. Ona minnettarız. Son olarak, en başından beri bizimle olan yöneticilerimiz CLASSIC GENIUS, Harry, Sujal, Zain ve schrodingerspet'e teşekkür etmek istiyoruz. Ayrıca, sürekli test yapan ve hataları bildiren testçilerimiz Leo & Toxic'e de teşekkür ederiz. Katkılarınız için minnettarız.",
+                "about_thanks_title": "Sevgilerle, Hollowify Ekibi",
+                "about_magic_toast": "Biraz sihir görmek için bu ekranda 5 kez dokunun 😉!",
+                "github_button": "HollowifyGit",
                 "telegram_button": "Telegram"
             },
             "home_logs": {
@@ -288,7 +288,7 @@
                 "update_notification_channel_name": "Güncellemeler",
                 "update_notification_channel_description": "Yeni sürümler mevcut olduğunda bildirim alın",
                 "update_notification_title": "Yeni güncelleme mevcut",
-                "update_notification_text": "Purrfect'i açmak ve en son sürümü indirmek için dokunun.",
+                "update_notification_text": "Hollowify'i açmak ve en son sürümü indirmek için dokunun.",
                 "app_theme_title": "Uygulama Teması",
                 "theme_icon_description": "Tema seçiciyi aç",
                 "theme_mode_system": "Sistem",
@@ -305,10 +305,10 @@
                 "customize_bottom_bar_title": "Alt Çubuğu Özelleştir",
                 "customize_bottom_bar_subtitle": "Ana ekranınızda hangi sekmelerin görüneceğini seçin",
                 "available_tabs_title": "Mevcut Sekmeler",
-                "reset_setup_title": "Purrfect'i Sıfırla",
+                "reset_setup_title": "Hollowify'i Sıfırla",
                 "reset_setup_action": "Sıfırla ve kurulumu yeniden başlat",
                 "reset_setup_dialog_title": "Emin misiniz?",
-                "reset_setup_dialog_text": "Bu işlem Purrfect'i sıfırlayacak ve kurulumu yeniden başlatacaktır.",
+                "reset_setup_dialog_text": "Bu işlem Hollowify'i sıfırlayacak ve kurulumu yeniden başlatacaktır.",
                 "reset_button": "Sıfırla",
                 "done_button": "Bitti",
                 "clear_friend_feed": "Arkadaş Akışını Temizle",
@@ -331,8 +331,8 @@
             "tasks": {
                 "no_tasks": "Görev yok",
                 "merge_button": "Birleştir",
-                "summary_active": "{active} aktif \u00b7 {recent} son",
-                "summary_idle": "Boşta \u00b7 {recent} son",
+                "summary_active": "{active} aktif · {recent} son",
+                "summary_idle": "Boşta · {recent} son",
                 "running_count": "{count} çalışıyor",
                 "clear_button_description": "Görevleri temizle",
                 "failed_to_open_file": "Dosya açılamadı",
@@ -345,17 +345,17 @@
                 "remove_all_tasks_confirm": "Tüm görevleri kaldır?"
             },
             "features": {
-            "disabled": "Devre Dışı",
-            "export_option": "Dışa Aktar",
-            "import_option": "İçe Aktar",
-            "reset_option": "Sıfırla",
-            "config_export_success_toast": "Yapılandırma başarıyla dışa aktarıldı",
-            "config_import_success_toast": "Yapılandırma başarıyla içe aktarıldı",
-            "config_import_failure_toast": "Yapılandırma içe aktarılamadı: {error}",
-            "config_export_failure_toast": "Yapılandırma dışa aktarılamadı: {error}",
-            "saved_config_snackbar": "Yapılandırma kaydedildi",
-            "older_required": "Bu özelliğin düzgün çalışması için Snapchat v{version} veya daha eski bir sürüm gereklidir",
-            "newer_required": "Bu özelliğin düzgün çalışması için Snapchat v{version} veya daha yeni bir sürüm gereklidir",
+                "disabled": "Devre Dışı",
+                "export_option": "Dışa Aktar",
+                "import_option": "İçe Aktar",
+                "reset_option": "Sıfırla",
+                "config_export_success_toast": "Yapılandırma başarıyla dışa aktarıldı",
+                "config_import_success_toast": "Yapılandırma başarıyla içe aktarıldı",
+                "config_import_failure_toast": "Yapılandırma içe aktarılamadı: {error}",
+                "config_export_failure_toast": "Yapılandırma dışa aktarılamadı: {error}",
+                "saved_config_snackbar": "Yapılandırma kaydedildi",
+                "older_required": "Bu özelliğin düzgün çalışması için Snapchat v{version} veya daha eski bir sürüm gereklidir",
+                "newer_required": "Bu özelliğin düzgün çalışması için Snapchat v{version} veya daha yeni bir sürüm gereklidir",
                 "search_button": "Ara",
                 "search_results_count": "{count} mesaj",
                 "clear_history": "Arama geçmişini temizle",
@@ -517,7 +517,7 @@
             },
             "scripting_warning": {
                 "title": "Uyarı",
-                "content": "Purrfect bir komut dosyası aracı içerir ve cihazınızda kullanıcı tanımlı kodların çalıştırılmasına izin verir. Son derece dikkatli olun ve yalnızca bilinen, güvenilir kaynaklardan modül yükleyin. Yetkisiz veya doğrulanmamış modüller sisteminiz için güvenlik riski oluşturabilir."
+                "content": "Hollowify bir komut dosyası aracı içerir ve cihazınızda kullanıcı tanımlı kodların çalıştırılmasına izin verir. Son derece dikkatli olun ve yalnızca bilinen, güvenilir kaynaklardan modül yükleyin. Yetkisiz veya doğrulanmamış modüller sisteminiz için güvenlik riski oluşturabilir."
             },
             "reset_config": {
                 "title": "Yapılandırmayı sıfırla",
@@ -879,7 +879,7 @@
         },
         "change_language": {
             "name": "Dili Değiştir",
-            "description": "Purrfect'in dilini değiştirin"
+            "description": "Hollowify'in dilini değiştirin"
         },
         "file_imports": {
             "name": "Dosya İçe Aktarımları",
@@ -896,9 +896,9 @@
     },
     "features": {
         "notices": {
-            "unstable": "\u26a0 Kararsız",
-            "ban_risk": "\u26a0 Bu özellik yasaklanmalara neden olabilir",
-            "internal_behavior": "\u26a0 Bu, Snapchat'in dahili davranışını bozabilir"
+            "unstable": "⚠ Kararsız",
+            "ban_risk": "⚠ Bu özellik yasaklanmalara neden olabilir",
+            "internal_behavior": "⚠ Bu, Snapchat'in dahili davranışını bozabilir"
         },
         "properties": {
             "downloader": {
@@ -1130,7 +1130,7 @@
                     },
                     "stealth_mode_indicator": {
                         "name": "Gizli Mod Göstergesi",
-                        "description": "Gizli moddaki konuşmaların yanına bir \ud83d\udc7b emojisi ekler"
+                        "description": "Gizli moddaki konuşmaların yanına bir 👻 emojisi ekler"
                     },
                     "edit_text_override": {
                         "name": "Metin Düzenleme Geçersiz Kılma",
@@ -1147,6 +1147,14 @@
                     "settings_menu": {
                         "name": "Ayarlar Menüsü",
                         "description": "Yeni ve eski ayarlar menüsü düzenleri arasında seçim yapın"
+                    },
+                    "old_style_friend_shortcuts": {
+                        "name": "Old-Style Friend Shortcuts (Static Order)",
+                        "description": "Restores classic compact emoji pill shortcuts on the Friends Feed and locks shortcut order so custom shortcuts never reorder dynamically"
+                    },
+                    "send_to_select_all_shortcut": {
+                        "name": "Send To 'Select All' Shortcut",
+                        "description": "Adds a '⚡ All' shortcut pill to the Send To screen shortcuts bar to fetch and select all friends in one tap"
                     }
                 }
             },
@@ -1967,7 +1975,7 @@
                                     },
                                     "composer_logs": {
                                         "name": "Besteci Günlükleri",
-                                        "description": "Composer konsol günlüklerini Purrfect'e yönlendirir"
+                                        "description": "Composer konsol günlüklerini Hollowify'e yönlendirir"
                                     }
                                 }
                             },
@@ -2117,7 +2125,7 @@
                         "properties": {
                             "encrypted_message_indicator": {
                                 "name": "Şifreli Mesaj Göstergesi",
-                                "description": "Şifreli mesajların yanına bir \ud83d\udd12 emojisi ekler"
+                                "description": "Şifreli mesajların yanına bir 🔒 emojisi ekler"
                             },
                             "force_message_encryption": {
                                 "name": "Mesaj Şifrelemeyi Zorla",
@@ -2149,7 +2157,7 @@
             },
             "scripting": {
                 "name": "Komut Dosyası (Scripting)",
-                "description": "Purrfect'i genişletmek için özel komut dosyaları çalıştırın",
+                "description": "Hollowify'i genişletmek için özel komut dosyaları çalıştırın",
                 "properties": {
                     "developer_mode": {
                         "name": "Geliştirici Modu",
@@ -2214,7 +2222,7 @@
             },
             "auto_reload": {
                 "snapchat_only": "Yalnızca Snapchat'i Yenile",
-                "all": "Snapchat + Purrfect'i Yenile",
+                "all": "Snapchat + Hollowify'i Yenile",
                 "null": "Varsayılan"
             },
             "walk_radius": {
@@ -2224,20 +2232,20 @@
                 "null": "Gerçek pil seviyesini kullan"
             },
             "friend_feed_menu_buttons": {
-                "auto_download": "\u2b07\ufe0f Otomatik İndir",
-                "auto_save": "\ud83d\udcac Mesajları Otomatik Kaydet",
-                "unsaveable_messages": "\u2b07\ufe0f Kaydedilemeyen Mesajlar",
-                "auto_open_snaps": "\ud83d\udcf7 Otomatik Snap Açma",
-                "stealth": "\ud83d\udc7b Gizli Mod",
-                "auto_reply": "\ud83d\udce8 Otomatik Yanıt",
-                "auto_delete_sent_messages": "\ud83d\uddd1\ufe0f Gönderilen Mesajları Otomatik Sil",
-                "mark_snaps_as_seen": "\ud83d\udc40 Snap'leri görüldü olarak işaretle",
-                "mark_stories_as_seen_locally": "\ud83d\udc40 Hikayeleri yerel olarak görüldü işaretle",
-                "conversation_info": "\ud83d\udc64 Konuşma Bilgisi",
-                "e2e_encryption": "\ud83d\udd12 Uçtan Uca Şifreleme Kullan",
-                "message_logger": "\ud83d\udcdd Mesaj Kaydedici",
-                "auto_read": "\u2705 Otomatik Oku",
-                "hide_typing_indicator": "\ud83d\ude48 Yazıyor Göstergesini Gizle"
+                "auto_download": "⬇️ Otomatik İndir",
+                "auto_save": "💬 Mesajları Otomatik Kaydet",
+                "unsaveable_messages": "⬇️ Kaydedilemeyen Mesajlar",
+                "auto_open_snaps": "📷 Otomatik Snap Açma",
+                "stealth": "👻 Gizli Mod",
+                "auto_reply": "📨 Otomatik Yanıt",
+                "auto_delete_sent_messages": "🗑️ Gönderilen Mesajları Otomatik Sil",
+                "mark_snaps_as_seen": "👀 Snap'leri görüldü olarak işaretle",
+                "mark_stories_as_seen_locally": "👀 Hikayeleri yerel olarak görüldü işaretle",
+                "conversation_info": "👤 Konuşma Bilgisi",
+                "e2e_encryption": "🔒 Uçtan Uca Şifreleme Kullan",
+                "message_logger": "📝 Mesaj Kaydedici",
+                "auto_read": "✅ Otomatik Oku",
+                "hide_typing_indicator": "🙈 Yazıyor Göstergesini Gizle"
             },
             "schedule_scheduled_for": "{name} için {time} içinde zamanlandı",
             "schedule_sending_in": "{time} içinde gönderiliyor",
@@ -2340,16 +2348,16 @@
             "custom_android_id": {
                 "null": "Gerçek Android Kimliğini Kullan"
             },
-	            "add_friend_source_spoof": {
-	                "added_by_username": "Kullanıcı Adı ile",
-	                "added_by_mention": "Bahsetme ile",
-	                "added_by_group_chat": "Grup Sohbeti ile",
-	                "added_by_qr_code": "QR Kodu ile",
-	                "added_by_community": "Topluluk ile",
-	                "added_by_quick_add": "Hızlı Ekle ile (yüksek yasaklanma riski)",
-	                "added_by_spotlight": "Spotlight ile",
-	                "null": "Kaynağı sahteleme"
-	            },
+            "add_friend_source_spoof": {
+                "added_by_username": "Kullanıcı Adı ile",
+                "added_by_mention": "Bahsetme ile",
+                "added_by_group_chat": "Grup Sohbeti ile",
+                "added_by_qr_code": "QR Kodu ile",
+                "added_by_community": "Topluluk ile",
+                "added_by_quick_add": "Hızlı Ekle ile (yüksek yasaklanma riski)",
+                "added_by_spotlight": "Spotlight ile",
+                "null": "Kaynağı sahteleme"
+            },
             "custom_streaks_expiration_format": {
                 "null": "Sistem Varsayılanı"
             },
@@ -2455,8 +2463,8 @@
             },
             "spotlight_comments_username_icon": {
                 "user": "Kullanıcı Adı Simgesi",
-                "\ud83d\udc64": "Kullanıcı Adı Simgesi",
-                "[\ud83d\udc64]": "Kullanıcı Adı Simgesi",
+                "👤": "Kullanıcı Adı Simgesi",
+                "[👤]": "Kullanıcı Adı Simgesi",
                 "default": "Kullanıcı Adı Simgesi",
                 "no_icon": "Simge yok"
             },
@@ -2539,11 +2547,11 @@
                 "phone_calls": "Telefon Aramaları"
             },
             "message_indicators": {
-                "encryption_indicator": "Yalnızca size gönderilen mesajların yanına bir \ud83d\udd12 simgesi ekler",
+                "encryption_indicator": "Yalnızca size gönderilen mesajların yanına bir 🔒 simgesi ekler",
                 "platform_indicator": "Bir medyanın gönderildiği platform simgesini ekler (örn. Android, iOS, Web)",
-                "location_indicator": "Konum etkinleştirilmiş olarak gönderildiklerinde snap'lere bir \ud83d\udccd simgesi ekler",
+                "location_indicator": "Konum etkinleştirilmiş olarak gönderildiklerinde snap'lere bir 📍 simgesi ekler",
                 "ovf_editor_indicator": "Bir snap'in OVF Editör kullanılarak gönderilip gönderilmediğini belirtir",
-                "director_mode_indicator": "Galeri resimlerini snap olarak göndermek için kullanılabilen Yönetmen Modu kullanılarak gönderildiklerinde snap'lere bir \u270f\ufe0f simgesi ekler"
+                "director_mode_indicator": "Galeri resimlerini snap olarak göndermek için kullanılabilen Yönetmen Modu kullanılarak gönderildiklerinde snap'lere bir ✏️ simgesi ekler"
             },
             "auto_mark_as_read": {
                 "conversation_read": "Bir mesaj gönderirken konuşmayı okundu olarak işaretle",
@@ -2767,7 +2775,6 @@
         "show_chat_edit_history": "Sohbet Düzenleme Geçmişini Göster",
         "convert_message": "Mesajı Dönüştür"
     },
-
     "chat_wallpaper_downloader": {
         "download_button": "Sohbet Duvar Kağıdını İndir"
     },
@@ -3108,7 +3115,7 @@
         "queue_cleared": "Sıra temizlendi ve istatistikler sıfırlandı",
         "queue_cleared_title": "Sıra temizlendi",
         "queue_cleared_reset": "Sıra Temizlendi & Sıfırlandı",
-        "queue_cleared_feedback": "{count} sıradaki snap temizlendi \u2022 {processed} işlenen sayısı sıfırlandı",
+        "queue_cleared_feedback": "{count} sıradaki snap temizlendi • {processed} işlenen sayısı sıfırlandı",
         "queue_cleared_feedback_simple": "{processed} işlenen sayısı sıfırlandı",
         "unknown_sender": "Bilinmeyen",
         "unknown_user": "Bilinmeyen Kullanıcı",
@@ -3572,9 +3579,9 @@
     "toast_init_script_runtime_failed": "Komut dosyası çalışma zamanı başlatılamadı!",
     "toast_database_corrupted": "{path} veritabanı bozuk! Yeniden başlatılıyor...",
     "toast_feature_init_failed": "{feature} özelliği başlatılamadı! Daha fazla ayrıntı için logcat'e bakın.",
-    "toast_updating_purrfect": "Purrfect güncelleniyor. Lütfen bekleyin...",
-    "toast_update_purrfect_failed": "Purrfect güncellenemedi. Lütfen daha fazla ayrıntı için logcat'e bakın.",
-    "toast_purrfect_updated": "Purrfect güncellendi!",
+    "toast_updating_purrfect": "Hollowify güncelleniyor. Lütfen bekleyin...",
+    "toast_update_purrfect_failed": "Hollowify güncellenemedi. Lütfen daha fazla ayrıntı için logcat'e bakın.",
+    "toast_purrfect_updated": "Hollowify güncellendi!",
     "toast_export_memories_failed": "Anılar dışa aktarılamadı",
     "toast_exported_to_path": "{path} konumuna dışa aktarıldı",
     "toast_open_memories_db_failed": "Anılar veritabanı açılamadı",
