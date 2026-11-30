@@ -60,6 +60,7 @@ import me.eternal.purrfect.common.util.snap.BitmojiSelfie
 import me.eternal.purrfect.core.event.events.impl.AddViewEvent
 import me.eternal.purrfect.core.features.impl.experiments.EndToEndEncryption
 import me.eternal.purrfect.core.features.impl.messaging.AutoMarkAsRead
+import me.eternal.purrfect.core.features.impl.messaging.AutoReply
 import me.eternal.purrfect.core.features.impl.messaging.Messaging
 import me.eternal.purrfect.core.features.impl.spying.MessageLogger
 import me.eternal.purrfect.core.features.impl.spying.StealthMode
@@ -588,6 +589,108 @@ class FriendFeedInfoMenu : AbstractMenu() {
         }
     }
 
+    private fun showAiRoleDialog(conversationId: String) {
+        val mainActivity = context.mainActivity ?: return
+        val autoReply = context.feature(AutoReply::class)
+        val translation = context.translation.getCategory("friend_menu_option")
+
+        context.coroutineScope.launch(Dispatchers.IO) {
+            val existingRole = autoReply.getCustomRole(conversationId).orEmpty()
+            withContext(Dispatchers.Main) {
+                createComposeAlertDialog(mainActivity) { alertDialog ->
+                    PurrfectOverlayTheme(this@FriendFeedInfoMenu.context) {
+                        val skin = LocalPurrfectSkin.current
+                        var roleInput by remember { mutableStateOf(existingRole) }
+
+                        PurrfectGlassCard(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .widthIn(max = 420.dp),
+                            title = translation.getOrNull("ai_set_role") ?: "Set AI Role",
+                            subtitle = "Custom persona prompt for this chat only",
+                            icon = Icons.Outlined.AutoAwesome
+                        ) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(top = 4.dp),
+                                verticalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                Text(
+                                    text = "Leave blank or tap Reset to use your global default prompt. Saving resets this chat's AI history.",
+                                    fontSize = 12.sp,
+                                    color = skin.textSecondary
+                                )
+                                OutlinedTextField(
+                                    value = roleInput,
+                                    onValueChange = { roleInput = it },
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 110.dp, max = 220.dp),
+                                    placeholder = {
+                                        Text(
+                                            "Enter custom AI role prompt...",
+                                            color = skin.textSecondary.copy(alpha = 0.7f)
+                                        )
+                                    },
+                                    maxLines = 8
+                                )
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)
+                                ) {
+                                    TextButton(onClick = { alertDialog.dismiss() }) {
+                                        Text("Cancel", color = skin.textSecondary)
+                                    }
+                                    if (existingRole.isNotBlank()) {
+                                        TextButton(onClick = {
+                                            alertDialog.dismiss()
+                                            context.coroutineScope.launch(Dispatchers.IO) {
+                                                autoReply.setCustomRole(conversationId, null)
+                                                withContext(Dispatchers.Main) {
+                                                    context.inAppOverlay.showStatusToast(
+                                                        Icons.Default.Info,
+                                                        translation.getOrNull("ai_role_reset_toast")
+                                                            ?: "AI role reset to global default",
+                                                        durationMs = 2000
+                                                    )
+                                                }
+                                            }
+                                        }) {
+                                            Text("Reset", color = Color(0xFFFF6B6B))
+                                        }
+                                    }
+                                    Button(onClick = {
+                                        val trimmed = roleInput.trim()
+                                        alertDialog.dismiss()
+                                        context.coroutineScope.launch(Dispatchers.IO) {
+                                            autoReply.setCustomRole(conversationId, trimmed.ifBlank { null })
+                                            withContext(Dispatchers.Main) {
+                                                context.inAppOverlay.showStatusToast(
+                                                    Icons.Default.Info,
+                                                    if (trimmed.isBlank()) {
+                                                        translation.getOrNull("ai_role_reset_toast")
+                                                            ?: "AI role reset to global default"
+                                                    } else {
+                                                        translation.getOrNull("ai_role_saved_toast")
+                                                            ?: "Custom AI role saved (history reset)"
+                                                    },
+                                                    durationMs = 2000
+                                                )
+                                            }
+                                        }
+                                    }) {
+                                        Text("Save")
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }.show()
+            }
+        }
+    }
+
     private fun injectIntoActionSheetItems(actionSheetItemsContainer: View, viewConsumer: ((View) -> Unit)) {
         val friendFeedMenuOptions by context.config.userInterface.friendFeedMenuButtons
         if (friendFeedMenuOptions.isEmpty()) return
@@ -620,6 +723,8 @@ class FriendFeedInfoMenu : AbstractMenu() {
                 val showMarkSnaps = friendFeedMenuOptions.contains("mark_snaps_as_seen")
                 val showMarkChat = friendFeedMenuOptions.contains("mark_chat_as_read")
                 val showMarkStories = targetUser != null && friendFeedMenuOptions.contains("mark_stories_as_seen_locally")
+                val showAiControls = context.config.messaging.autoReply.globalState == true &&
+                    context.config.messaging.autoReply.aiConfig.enableAiReplies.get()
 
                 if (showPreview) {
                     ListButton(
@@ -703,7 +808,7 @@ class FriendFeedInfoMenu : AbstractMenu() {
                     ListButton(
                         Icons.Outlined.RemoveRedEye,
                         label,
-                        showDivider = false,
+                        showDivider = showAiControls,
                         onClick = {
                             context.apply {
                                 closeMenu()
@@ -724,6 +829,37 @@ class FriendFeedInfoMenu : AbstractMenu() {
                                     else markAsSeenTranslation["already_unseen_toast"],
                                     durationMs = 2500
                                 )
+                            }
+                        }
+                    )
+                }
+
+                if (showAiControls) {
+                    ListButton(
+                        Icons.Outlined.AutoAwesome,
+                        translation.getOrNull("ai_set_role") ?: "Set AI Role",
+                        showDivider = true,
+                        onClick = {
+                            closeMenu()
+                            showAiRoleDialog(conversationId)
+                        }
+                    )
+                    ListButton(
+                        Icons.Outlined.DeleteSweep,
+                        translation.getOrNull("ai_clear_history") ?: "Clear AI History",
+                        showDivider = false,
+                        onClick = {
+                            closeMenu()
+                            context.coroutineScope.launch(Dispatchers.IO) {
+                                context.feature(AutoReply::class).clearConversationHistory(conversationId)
+                                withContext(Dispatchers.Main) {
+                                    context.inAppOverlay.showStatusToast(
+                                        Icons.Default.Info,
+                                        translation.getOrNull("ai_history_cleared_toast")
+                                            ?: "AI chat history cleared",
+                                        durationMs = 1800
+                                    )
+                                }
                             }
                         }
                     )

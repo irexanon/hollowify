@@ -79,14 +79,33 @@ class MessagingTweaks : ConfigContainer() {
             val aiSystemPrompt = string("ai_system_prompt", defaultValue = "You are a helpful and friendly assistant responding to messages on Snapchat. Keep responses natural, casual, and conversational. Avoid being overly formal or robotic. Respond as if you're a real person having a normal conversation.") {
                 inputCheck = { it.isNotBlank() }
             }
-            val aiMaxTokens = integer("ai_max_tokens", defaultValue = 150) {
-                inputCheck = { it.toIntOrNull()?.coerceIn(10, 1000) != null }
+            val aiEnableMediaVision = boolean("ai_enable_media_vision", false)
+            val aiKeyRpmLimit = integer("ai_key_rpm_limit", defaultValue = 10) {
+                inputCheck = { it.toIntOrNull()?.coerceIn(1, 60) != null }
+            }
+            val aiMinDelaySeconds = integer("ai_min_delay_seconds", defaultValue = 6) {
+                inputCheck = { it.toIntOrNull()?.coerceIn(0, 60) != null }
+            }
+            val aiMaxDelaySeconds = integer("ai_max_delay_seconds", defaultValue = 12) {
+                inputCheck = { it.toIntOrNull()?.coerceIn(0, 120) != null }
+            }
+            val aiSendTypingIndicator = boolean("ai_send_typing_indicator", true)
+            val aiMarkAsRead = boolean("ai_mark_as_read", false)
+            val aiMaxResponseChars = integer("ai_max_response_chars", defaultValue = 200) {
+                inputCheck = { it.toIntOrNull()?.coerceIn(0, 2000) != null }
+            }
+            val aiTimezone = string("ai_timezone", defaultValue = "") {
+                inputCheck = { true }
+            }
+            val aiNotifyErrors = boolean("ai_notify_errors", true)
+            val aiMaxTokens = integer("ai_max_tokens", defaultValue = 512) {
+                inputCheck = { it.toIntOrNull()?.coerceIn(32, 4096) != null }
             }
             val aiTemperature = string("ai_temperature", defaultValue = "0.7") {
                 inputCheck = { it.toDoubleOrNull()?.coerceIn(0.0, 2.0) != null }
             }
-            val aiContextLength = integer("ai_context_length", defaultValue = 5) {
-                inputCheck = { it.toIntOrNull()?.coerceIn(1, 20) != null }
+            val aiContextLength = integer("ai_context_length", defaultValue = 15) {
+                inputCheck = { it.toIntOrNull()?.coerceIn(1, 50) != null }
             }
             val aiPersonalityTraits = string("ai_personality_traits", defaultValue = "friendly, casual, helpful, empathetic") {
                 inputCheck = { it.isNotBlank() }
@@ -97,7 +116,7 @@ class MessagingTweaks : ConfigContainer() {
             val aiUseConversationHistory = boolean("ai_use_conversation_history", true)
             val aiIncludeFriendInfo = boolean("ai_include_friend_info", true)
             val aiFallbackToTemplate = boolean("ai_fallback_to_template", true)
-            val aiRequestTimeout = integer("ai_request_timeout", defaultValue = 10) {
+            val aiRequestTimeout = integer("ai_request_timeout", defaultValue = 20) {
                 inputCheck = { it.toIntOrNull()?.coerceIn(5, 60) != null }
             }
             val aiRetryAttempts = integer("ai_retry_attempts", defaultValue = 2) {

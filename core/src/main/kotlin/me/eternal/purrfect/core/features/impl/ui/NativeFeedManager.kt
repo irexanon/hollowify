@@ -1,11 +1,13 @@
 package me.eternal.purrfect.core.features.impl.ui
 
 import android.graphics.Canvas
+import android.graphics.ColorFilter
 import android.graphics.Paint
+import android.graphics.Path
+import android.graphics.PixelFormat
+import android.graphics.Rect
 import android.graphics.RectF
-import android.graphics.Typeface
-import android.graphics.drawable.ShapeDrawable
-import android.graphics.drawable.shapes.Shape
+import android.graphics.drawable.Drawable
 import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.ViewGroup
@@ -29,6 +31,7 @@ import androidx.compose.material.icons.filled.DoneAll
 import androidx.compose.material.icons.filled.PersonRemove
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Whatshot
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -73,6 +76,7 @@ import java.lang.reflect.Proxy
 import java.util.Collections
 import java.util.WeakHashMap
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.CopyOnWriteArrayList
 import kotlin.coroutines.resume
 
 class NativeFeedManager : Feature("NativeFeedManager") {
@@ -100,6 +104,12 @@ class NativeFeedManager : Feature("NativeFeedManager") {
         val subjectField: Field,
         val getValueMethod: Method,
         val onNextMethod: Method,
+    )
+
+    private data class FeedObserverEntry(
+        val observerRef: WeakReference<Any>,
+        val onNextMethod: Method,
+        val lock: Any = Any(),
     )
 
     private enum class ConfirmActionType {
@@ -171,6 +181,17 @@ class NativeFeedManager : Feature("NativeFeedManager") {
 
     @Volatile
     private var recyclerAdapterBinding: AdapterSubjectBinding? = null
+
+    @Volatile
+    private var feedRecyclerViewRef: WeakReference<ViewGroup>? = null
+
+    @Volatile
+    private var lastRawFeedWrapper: Any? = null
+
+    @Volatile
+    private var lastSortMatchCount: Int = 0
+
+    private val activeFeedObservers = CopyOnWriteArrayList<FeedObserverEntry>()
 
     @Volatile
     private var localFriendRelationshipChangerRef: WeakReference<Any>? = null
@@ -253,28 +274,84 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                 val obsSourceClass = runCatching {
                     classLoader.loadClass("io.reactivex.rxjava3.core.ObservableSource")
                 }.getOrNull() ?: return@useMapper
+                val rxObserverClass = runCatching {
+                    classLoader.loadClass("io.reactivex.rxjava3.core.Observer")
+                }.getOrNull() ?: return@useMapper
                 val rxFunctionClass = runCatching {
                     classLoader.loadClass("io.reactivex.rxjava3.functions.Function")
                 }.getOrNull() ?: return@useMapper
                 val obsMapCtor = runCatching {
                     obsMapClass.getConstructor(obsSourceClass, rxFunctionClass)
                 }.getOrNull() ?: return@useMapper
+                val subscribeMethod = obsSourceClass.declaredMethods.firstOrNull {
+                    it.parameterCount == 1
+                } ?: return@useMapper
+                val observerOnNextMethod = rxObserverClass.methods.firstOrNull {
+                    it.name == "onNext" && it.parameterCount == 1
+                } ?: return@useMapper
 
                 sectionClass.hook(obsMethodName, HookStage.AFTER) { param ->
                     val originalObservable = param.getResult() ?: return@hook
+
+                    // Wrap ObservableSource so we capture downstream MapObserver + latest raw feed list
+                    val sourceProxy = Proxy.newProxyInstance(
+                        classLoader,
+                        arrayOf(obsSourceClass)
+                    ) { _, method, args ->
+                        if (method.name == subscribeMethod.name && args?.size == 1 && args[0] != null) {
+                            val downstreamObserver = args[0]
+                            val entry = FeedObserverEntry(
+                                observerRef = WeakReference(downstreamObserver),
+                                onNextMethod = observerOnNextMethod
+                            )
+                            activeFeedObservers.removeIf { it.observerRef.get() == null }
+                            activeFeedObservers.add(entry)
+
+                            val forwardingObserver = Proxy.newProxyInstance(
+                                classLoader,
+                                arrayOf(rxObserverClass)
+                            ) { _, obsMethod, obsArgs ->
+                                when (obsMethod.name) {
+                                    "onNext" -> {
+                                        val raw = obsArgs?.getOrNull(0)
+                                        if (raw != null) {
+                                            lastRawFeedWrapper = raw
+                                        }
+                                        synchronized(entry.lock) {
+                                            obsMethod.invoke(downstreamObserver, *(obsArgs ?: emptyArray()))
+                                        }
+                                    }
+                                    "onComplete", "onError" -> {
+                                        activeFeedObservers.remove(entry)
+                                        synchronized(entry.lock) {
+                                            obsMethod.invoke(downstreamObserver, *(obsArgs ?: emptyArray()))
+                                        }
+                                    }
+                                    else -> obsMethod.invoke(downstreamObserver, *(obsArgs ?: emptyArray()))
+                                }
+                            }
+                            subscribeMethod.invoke(originalObservable, forwardingObserver)
+                        } else {
+                            method.invoke(originalObservable, *(args ?: emptyArray()))
+                        }
+                    }
+
                     val proxyFunction = Proxy.newProxyInstance(
                         classLoader,
                         arrayOf(rxFunctionClass)
                     ) { _, method, args ->
                         if (method.name == "apply") {
                             val rawWrapper = args?.getOrNull(0)
+                            if (rawWrapper != null) {
+                                lastRawFeedWrapper = rawWrapper
+                            }
                             applySortToWrapper(rawWrapper)
                         } else {
                             null
                         }
                     }
                     runCatching {
-                        param.setResult(obsMapCtor.newInstance(originalObservable, proxyFunction))
+                        param.setResult(obsMapCtor.newInstance(sourceProxy, proxyFunction))
                     }.onFailure {
                         context.log.error("Failed to wrap FriendsFeedSection observable", it)
                     }
@@ -342,13 +419,27 @@ class NativeFeedManager : Feature("NativeFeedManager") {
     }
 
     private fun switchSortMode(newMode: SortMode) {
-        if (sortMode == newMode) return
+        val changed = sortMode != newMode
         sortMode = newMode
         context.coroutineScope.launch(Dispatchers.IO) {
             if (newMode != SortMode.DEFAULT) {
                 precomputeSortStats()
             }
-            triggerFeedRefresh()
+            val emitted = triggerFeedRefresh(scrollToTop = true)
+            if (changed || emitted) {
+                val toastMsg = when (newMode) {
+                    SortMode.DEFAULT -> "Default chat order restored"
+                    SortMode.INACTIVE_FIRST -> {
+                        val n = lastSortMatchCount
+                        if (n > 0) "Sorted: Inactive chats on top ($n)" else "Sorted: Oldest chats on top"
+                    }
+                    SortMode.UNOPENED_STREAKS_FIRST -> {
+                        val n = lastSortMatchCount
+                        if (n > 0) "Sorted: 5-8+ Unopened streaks on top ($n)" else "Sorted: Unopened snaps on top"
+                    }
+                }
+                context.inAppOverlay.showStatusToast(Icons.Default.Info, toastMsg, durationMs = 1800)
+            }
         }
     }
 
@@ -366,6 +457,7 @@ class NativeFeedManager : Feature("NativeFeedManager") {
             if (current == null) return@repeat
             val clsName = current!!::class.java.name
             if (clsName.contains("RecyclerView") && current is ViewGroup) {
+                feedRecyclerViewRef = WeakReference(current as ViewGroup)
                 val getAdapterMethod = current!!::class.java.methods.firstOrNull {
                     it.name == "getAdapter" && it.parameterCount == 0
                 } ?: return
@@ -395,19 +487,72 @@ class NativeFeedManager : Feature("NativeFeedManager") {
         }
     }
 
-    private fun triggerFeedRefresh() {
-        val binding = recyclerAdapterBinding ?: return
-        val adapter = binding.adapterRef.get() ?: return
-        val mainActivity = context.mainActivity ?: return
-        mainActivity.runOnUiThread {
+    private fun scrollFeedToTop() {
+        val rv = feedRecyclerViewRef?.get() ?: return
+        rv.postDelayed({
             runCatching {
-                val subject = binding.subjectField.get(adapter) ?: return@runCatching
-                val currentValue = binding.getValueMethod.invoke(subject) ?: return@runCatching
-                binding.onNextMethod.invoke(subject, currentValue)
-            }.onFailure {
-                context.log.warn("NativeFeedManager could not re-trigger feed adapter: ${it.message}")
+                val scrollMethod = rv::class.java.methods.firstOrNull {
+                    it.name == "scrollToPosition" &&
+                        it.parameterCount == 1 &&
+                        it.parameterTypes[0] == Int::class.javaPrimitiveType
+                }
+                scrollMethod?.invoke(rv, 0)
+            }
+        }, 110L)
+    }
+
+    private fun triggerFeedRefresh(scrollToTop: Boolean = false): Boolean {
+        var emittedUpstream = false
+        val raw = lastRawFeedWrapper
+
+        // Primary path: Re-emit latest raw feed wrapper through our wrapped FriendsFeedSection ObservableMap
+        // so applySortToWrapper() re-runs with the updated SortMode and flows straight into Snapchat DiffUtil!
+        if (raw != null) {
+            activeFeedObservers.removeIf { it.observerRef.get() == null }
+            for (entry in activeFeedObservers) {
+                val observer = entry.observerRef.get() ?: continue
+                runCatching {
+                    synchronized(entry.lock) {
+                        entry.onNextMethod.invoke(observer, raw)
+                    }
+                    emittedUpstream = true
+                }.onFailure {
+                    context.log.warn("NativeFeedManager upstream re-emit error: ${it.message}")
+                }
             }
         }
+
+        // Fallback path: transform RecyclerView adapter BehaviorSubject directly if upstream observers were absent
+        if (!emittedUpstream) {
+            val binding = recyclerAdapterBinding
+            val adapter = binding?.adapterRef?.get()
+            val mainActivity = context.mainActivity
+            if (binding != null && adapter != null && mainActivity != null) {
+                mainActivity.runOnUiThread {
+                    runCatching {
+                        val subject = binding.subjectField.get(adapter) ?: return@runCatching
+                        val currentValue = binding.getValueMethod.invoke(subject) ?: return@runCatching
+                        val wrapperCls = sectionMapperListWrapperClass
+                        val toEmit = if (wrapperCls != null && wrapperCls.isInstance(currentValue)) {
+                            applySortToWrapper(raw ?: currentValue) ?: currentValue
+                        } else {
+                            currentValue
+                        }
+                        binding.onNextMethod.invoke(subject, toEmit)
+                    }.onFailure {
+                        context.log.warn("NativeFeedManager could not re-trigger feed adapter: ${it.message}")
+                    }
+                }
+                emittedUpstream = true
+            }
+        }
+
+        if (scrollToTop) {
+            context.mainActivity?.runOnUiThread {
+                scrollFeedToTop()
+            }
+        }
+        return emittedUpstream
     }
 
     private fun extractConversationIdFromViewModel(viewModel: Any): String? {
@@ -566,49 +711,145 @@ class NativeFeedManager : Feature("NativeFeedManager") {
         }
     }
 
+    private fun findBitmojiCircleInRow(rowView: View, density: Float): Triple<Float, Float, Float> {
+        val w = rowView.width.toFloat()
+        val h = rowView.height.toFloat()
+        val isRtl = rowView.layoutDirection == View.LAYOUT_DIRECTION_RTL
+
+        if (rowView is ViewGroup && w > 0f && h > 0f) {
+            val minAvatarPx = 32f * density
+            val maxAvatarPx = 76f * density
+            val edgeMarginPx = 44f * density
+            val tempRect = Rect()
+            var bestCandidate: Triple<Float, Float, Float>? = null
+
+            fun scan(group: ViewGroup, depth: Int) {
+                if (depth > 4) return
+                for (i in 0 until group.childCount) {
+                    val child = group.getChildAt(i)
+                    if (child.visibility != View.VISIBLE || child.width <= 0 || child.height <= 0) continue
+                    val cw = child.width.toFloat()
+                    val ch = child.height.toFloat()
+                    val isSquareish = cw in minAvatarPx..maxAvatarPx &&
+                        ch in minAvatarPx..maxAvatarPx &&
+                        kotlin.math.abs(cw - ch) <= 14f * density
+                    if (isSquareish) {
+                        tempRect.set(0, 0, child.width, child.height)
+                        val ok = runCatching {
+                            rowView.offsetDescendantRectToMyCoords(child, tempRect)
+                            true
+                        }.getOrDefault(false)
+                        if (ok) {
+                            val nearStartEdge = if (isRtl) {
+                                tempRect.right >= w - edgeMarginPx
+                            } else {
+                                tempRect.left <= edgeMarginPx
+                            }
+                            if (nearStartEdge) {
+                                val cx = tempRect.exactCenterX()
+                                val cy = tempRect.exactCenterY()
+                                val r = (maxOf(cw, ch) / 2f) + (1.5f * density)
+                                if (bestCandidate == null || r > bestCandidate!!.third) {
+                                    bestCandidate = Triple(cx, cy, r)
+                                }
+                            }
+                        }
+                    }
+                    if (child is ViewGroup) {
+                        scan(child, depth + 1)
+                    }
+                }
+            }
+            scan(rowView, 0)
+            if (bestCandidate != null) return bestCandidate!!
+        }
+
+        // Standard Snapchat Friend Feed Bitmoji position fallback (works even for canvas/Valdi rows)
+        val fallbackRadius = minOf(h * 0.36f, 25f * density).coerceAtLeast(18f * density)
+        val fallbackCx = if (isRtl) w - (38f * density) else (38f * density)
+        val fallbackCy = h / 2f
+        return Triple(fallbackCx, fallbackCy, fallbackRadius)
+    }
+
     private fun updateViewHighlight(view: View, selected: Boolean) {
         if (!selected) {
             view.removeForegroundDrawable(SELECTION_DRAWABLE_TAG)
+            view.invalidate()
             return
         }
         val density = context.resources.displayMetrics.density
-        view.addForegroundDrawable(SELECTION_DRAWABLE_TAG, ShapeDrawable(object : Shape() {
-            private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        val rowRef = WeakReference(view)
+        view.addForegroundDrawable(SELECTION_DRAWABLE_TAG, object : Drawable() {
+            private val rowTintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.FILL
-                color = 0x337C4DFF
+                color = 0x247C4DFF
             }
-            private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.STROKE
-                strokeWidth = 2f * density
+            private val leftBarPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.FILL
                 color = 0xFF9E7BFF.toInt()
             }
-            private val badgePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+            private val bitmojiShadePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.FILL
-                color = 0xFF7C4DFF.toInt()
+                color = 0xB81B0F36.toInt()
             }
-            private val checkPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                style = Paint.Style.FILL
+            private val bitmojiRingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                strokeWidth = 2.6f * density
+                color = 0xFFB388FF.toInt()
+            }
+            private val checkStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE
+                strokeWidth = 3.0f * density
+                strokeCap = Paint.Cap.ROUND
+                strokeJoin = Paint.Join.ROUND
                 color = 0xFFFFFFFF.toInt()
-                textSize = 12f * density
-                typeface = Typeface.DEFAULT_BOLD
-                textAlign = Paint.Align.CENTER
+            }
+            private val checkPath = Path()
+
+            override fun draw(canvas: Canvas) {
+                val target = rowRef.get() ?: return
+                val vw = target.width.toFloat()
+                val vh = target.height.toFloat()
+                if (vw <= 0f || vh <= 0f) return
+
+                val isRtl = target.layoutDirection == View.LAYOUT_DIRECTION_RTL
+
+                // 1. Subtle full-row selection wash + crisp start-edge accent bar
+                val inset = 2f * density
+                canvas.drawRoundRect(
+                    RectF(inset, inset, vw - inset, vh - inset),
+                    12f * density,
+                    12f * density,
+                    rowTintPaint
+                )
+                val barW = 3.5f * density
+                val barRect = if (isRtl) {
+                    RectF(vw - barW - inset, 8f * density, vw - inset, vh - 8f * density)
+                } else {
+                    RectF(inset, 8f * density, inset + barW, vh - 8f * density)
+                }
+                canvas.drawRoundRect(barRect, barW, barW, leftBarPaint)
+
+                // 2. Prominent dark-purple shade + glowing ring + bold checkmark directly over the Bitmoji avatar
+                val (cx, cy, radius) = findBitmojiCircleInRow(target, density)
+                canvas.drawCircle(cx, cy, radius, bitmojiShadePaint)
+                canvas.drawCircle(cx, cy, radius, bitmojiRingPaint)
+
+                // Draw crisp vector checkmark centered on the shaded Bitmoji
+                checkPath.reset()
+                val s = radius * 0.48f
+                checkPath.moveTo(cx - s * 0.85f, cy + s * 0.05f)
+                checkPath.lineTo(cx - s * 0.18f, cy + s * 0.72f)
+                checkPath.lineTo(cx + s * 0.92f, cy - s * 0.62f)
+                canvas.drawPath(checkPath, checkStrokePaint)
             }
 
-            override fun draw(canvas: Canvas, paint: Paint) {
-                val inset = 3f * density
-                val rect = RectF(inset, inset, width - inset, height - inset)
-                val radius = 12f * density
-                canvas.drawRoundRect(rect, radius, radius, fillPaint)
-                canvas.drawRoundRect(rect, radius, radius, strokePaint)
-
-                val badgeRadius = 10f * density
-                val cx = width - (16f * density)
-                val cy = height / 2f
-                canvas.drawCircle(cx, cy, badgeRadius, badgePaint)
-                val textY = cy - ((checkPaint.descent() + checkPaint.ascent()) / 2f)
-                canvas.drawText("\u2713", cx, textY, checkPaint)
-            }
-        }))
+            override fun setAlpha(alpha: Int) {}
+            override fun setColorFilter(colorFilter: ColorFilter?) {}
+            @Deprecated("Deprecated in Java")
+            override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
+        })
+        view.invalidate()
     }
 
     @Suppress("UNCHECKED_CAST")
@@ -694,6 +935,14 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                     activityTimestamp = lastActivity
                 )
             )
+        }
+
+        lastSortMatchCount = when (mode) {
+            SortMode.INACTIVE_FIRST -> feedItems.count {
+                it.activityTimestamp > 0L && (nowMs - it.activityTimestamp >= INACTIVE_THRESHOLD_MS)
+            }
+            SortMode.UNOPENED_STREAKS_FIRST -> feedItems.count { it.tier >= 4 }
+            SortMode.DEFAULT -> 0
         }
 
         feedItems.sortWith { a, b ->

@@ -37,6 +37,7 @@ class ConversationManager(
     private val getOneOnOneConversationIds by lazy { findMethodByName("getOneOnOneConversationIds") }
     private val dismissStreakRestore by lazy { findMethodByName("dismissStreakRestore") }
     private val reactToMessageMethod by lazy { findMethodByName("reactToMessage") }
+    private val sendTypingNotificationMethod by lazy { runCatching { findMethodByName("sendTypingNotification") }.getOrNull() }
 
 
     private fun getCallbackClass(name: String): Class<*> {
@@ -254,5 +255,28 @@ class ConversationManager(
             .override("onSuccess") { onSuccess() }
             .override("onError") { onError(it.arg<Any>(0).toString()) }.build()
         )
+    }
+
+    fun sendTypingNotification(conversationId: String, onResult: CallbackResult = {}) {
+        val method = sendTypingNotificationMethod ?: return
+        runCatching {
+            val uuidObj = conversationId.toSnapUUID().instanceNonNull()
+            val callback = CallbackBuilder(getCallbackClass("Callback"))
+                .override("onSuccess") { onResult(null) }
+                .override("onError") { onResult(it.arg<Any>(0).toString()) }
+                .build()
+            val args = method.parameterTypes.map { paramType ->
+                when {
+                    paramType.isInstance(uuidObj) -> uuidObj
+                    paramType.isInstance(callback) -> callback
+                    paramType == Boolean::class.javaPrimitiveType || paramType == Boolean::class.javaObjectType -> true
+                    paramType.isEnum -> paramType.enumConstants?.firstOrNull()
+                    else -> null
+                }
+            }.toTypedArray()
+            method.invoke(instanceNonNull(), *args)
+        }.onFailure {
+            onResult(it.message)
+        }
     }
 }

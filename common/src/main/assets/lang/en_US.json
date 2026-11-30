@@ -2926,7 +2926,7 @@
                   },
                   "ai_api_key": {
                     "name": "AI API Key",
-                    "description": "API key for authenticating with the AI service"
+                    "description": "API key(s) for the AI service. Supports multiple keys (comma or newline separated) for automatic rotation on quota/RPM limits"
                   },
                   "ai_system_prompt": {
                     "name": "AI System Prompt",
@@ -2975,6 +2975,42 @@
                   "ai_retry_attempts": {
                     "name": "AI Retry Attempts",
                     "description": "Number of times to retry AI requests if they fail"
+                  },
+                  "ai_enable_media_vision": {
+                    "name": "Incoming Photo/Snap Vision",
+                    "description": "Allow Gemini to see incoming photo snaps and gallery photos (OFF = text only)"
+                  },
+                  "ai_key_rpm_limit": {
+                    "name": "Per-Key RPM Limit",
+                    "description": "Maximum requests per minute allowed per API key before rotating or waiting"
+                  },
+                  "ai_min_delay_seconds": {
+                    "name": "Min Reply Delay (s)",
+                    "description": "Minimum wait before replying so multiple quick messages get batched together"
+                  },
+                  "ai_max_delay_seconds": {
+                    "name": "Max Reply Delay (s)",
+                    "description": "Maximum random wait before replying (simulates natural human response timing)"
+                  },
+                  "ai_send_typing_indicator": {
+                    "name": "Show Typing While Replying",
+                    "description": "Send a typing notification during the response delay (respects Hide Typing Indicator)"
+                  },
+                  "ai_mark_as_read": {
+                    "name": "Mark Chat as Read After Reply",
+                    "description": "Automatically mark the incoming message as read after the AI sends its reply"
+                  },
+                  "ai_max_response_chars": {
+                    "name": "Max Reply Characters",
+                    "description": "Trim AI responses longer than this character limit (0 = unlimited)"
+                  },
+                  "ai_timezone": {
+                    "name": "Prompt Timezone",
+                    "description": "Optional IANA timezone for current time in AI prompt (e.g. America/Phoenix, Asia/Karachi; blank = device local)"
+                  },
+                  "ai_notify_errors": {
+                    "name": "Show AI Key/Error Alerts",
+                    "description": "Show in-app toast alerts when an API key is invalid, rate-limited, or exhausted"
                   }
                 }
               },
@@ -4857,7 +4893,12 @@
     "preview": "Preview",
     "stealth_mode": "Stealth Mode",
     "auto_download_blacklist": "Auto Download Blacklist",
-    "anti_auto_save": "Anti Auto Save"
+    "anti_auto_save": "Anti Auto Save",
+    "ai_set_role": "Set AI Role",
+    "ai_clear_history": "Clear AI History",
+    "ai_history_cleared_toast": "AI chat history cleared",
+    "ai_role_saved_toast": "Custom AI role saved (history reset)",
+    "ai_role_reset_toast": "AI role reset to global default"
   },
   "content_type": {
     "CHAT": "Chat",
