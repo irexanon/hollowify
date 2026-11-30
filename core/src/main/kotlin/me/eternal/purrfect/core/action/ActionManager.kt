@@ -8,6 +8,7 @@ import me.eternal.purrfect.core.action.impl.CleanCache
 import me.eternal.purrfect.core.action.impl.ExportChatMessages
 import me.eternal.purrfect.core.action.impl.ExportMemories
 import me.eternal.purrfect.core.action.impl.ManageFriendList
+import me.eternal.purrfect.core.action.impl.NativeFeedManagerAction
 
 class ActionManager(
     private val modContext: ModContext,
@@ -20,6 +21,7 @@ class ActionManager(
             EnumAction.BULK_MESSAGING_ACTION to BulkMessagingAction(),
             EnumAction.MANAGE_FRIEND_LIST to ManageFriendList(),
             EnumAction.EXPORT_MEMORIES to ExportMemories(),
+            EnumAction.NATIVE_FEED_MANAGER to NativeFeedManagerAction(),
         ).map {
             it.key to it.value.apply {
                 this.context = modContext

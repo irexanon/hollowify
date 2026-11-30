@@ -309,6 +309,8 @@ class RemoteSideContext(
             shortToast(translation["toast_snapchat_not_installed"])
             return
         }
+        remoteOverlay.close()
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         intent.putExtra(EnumAction.ACTION_PARAMETER, action.key)
         androidContext.startActivity(intent)
     }

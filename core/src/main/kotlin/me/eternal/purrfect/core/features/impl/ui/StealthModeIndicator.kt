@@ -4,7 +4,6 @@ import android.graphics.Canvas
 import android.graphics.Paint
 import android.graphics.drawable.ShapeDrawable
 import android.graphics.drawable.shapes.Shape
-import androidx.core.content.res.use
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -16,8 +15,6 @@ import me.eternal.purrfect.core.ui.addForegroundDrawable
 import me.eternal.purrfect.core.ui.randomTag
 import me.eternal.purrfect.core.ui.removeForegroundDrawable
 import me.eternal.purrfect.core.util.EvictingMap
-import me.eternal.purrfect.core.util.ktx.getDimens
-import me.eternal.purrfect.core.util.ktx.getIdentifier
 
 class StealthModeIndicator : Feature("StealthModeIndicator") {
     private val stealthMode by lazy { context.feature(StealthMode::class) }
@@ -25,21 +22,30 @@ class StealthModeIndicator : Feature("StealthModeIndicator") {
 
     inner class UpdateHandler {
         private var fetchJob: Job? = null
+        private var currentConversationId: String? = null
         private var listener = { _: Boolean -> }
 
         private fun requestUpdate(conversationId: String) {
             fetchJob?.cancel()
-            fetchJob = context.coroutineScope.launch {
+            fetchJob = context.coroutineScope.launch(Dispatchers.IO) {
                 val isStealth = stealthMode.isAnyStealthEnabled(conversationId)
                 withContext(Dispatchers.Main) {
-                    listener(isStealth)
+                    if (currentConversationId == conversationId) {
+                        listener(isStealth)
+                    }
                 }
             }
         }
 
         fun subscribe(conversationId: String, onStateChange: (Boolean) -> Unit) {
-            listener = onStateChange.also {
-                listeners[conversationId] = it
+            currentConversationId = conversationId
+            listener = onStateChange
+            synchronized(listeners) {
+                listeners[conversationId] = { isStealth ->
+                    if (currentConversationId == conversationId) {
+                        onStateChange(isStealth)
+                    }
+                }
             }
             requestUpdate(conversationId)
         }
@@ -79,6 +85,11 @@ class StealthModeIndicator : Feature("StealthModeIndicator") {
                 }
 
                 event.friendFeedItem { conversationId ->
+                    if (!stealthMode.hasAnyConfiguredStealthRules()) {
+                        event.view.removeForegroundDrawable("stealthModeIndicator")
+                        return@subscribe
+                    }
+
                     val updateHandler = event.view.getTag(stealthModeIndicatorTag) as? UpdateHandler ?: run {
                         val handler = UpdateHandler()
                         event.view.setTag(stealthModeIndicatorTag, handler)
@@ -86,10 +97,8 @@ class StealthModeIndicator : Feature("StealthModeIndicator") {
                     }
 
                     event.view.post {
-                        synchronized(listeners) {
-                            updateHandler.subscribe(conversationId) { isStealth ->
-                                updateStealthIndicator(isStealth)
-                            }
+                        updateHandler.subscribe(conversationId) { isStealth ->
+                            updateStealthIndicator(isStealth)
                         }
                     }
                     return@subscribe

@@ -17,20 +17,36 @@ class EventBus(
     val context: ModContext
 ) {
     private val subscribers = ConcurrentHashMap<KClass<out Event>, MutableMap<Int, IListener<out Event>>>()
+    private val subscriberSnapshots = ConcurrentHashMap<KClass<out Event>, Array<IListener<out Event>>>()
+
+    private fun rebuildSnapshot(event: KClass<out Event>) {
+        val map = subscribers[event]
+        if (map.isNullOrEmpty()) {
+            subscriberSnapshots.remove(event)
+            return
+        }
+        val sorted = map.toSortedMap().values.toTypedArray()
+        subscriberSnapshots[event] = sorted
+    }
 
     fun <T : Event> subscribe(event: KClass<T>, listener: IListener<T>, priority: Int? = null) {
         synchronized(subscribers) {
-            if (!subscribers.containsKey(event)) {
-                subscribers[event] = sortedMapOf()
-            }
-            val lastSubscriber = subscribers[event]?.keys?.lastOrNull() ?: 0
-            subscribers[event]?.put(priority ?: (lastSubscriber + 1), listener)
+            val map = subscribers.getOrPut(event) { sortedMapOf() }
+            val lastSubscriber = map.keys.lastOrNull() ?: 0
+            map[priority ?: (lastSubscriber + 1)] = listener
+            rebuildSnapshot(event)
         }
     }
 
-    fun <T : Event> subscribe(event: KClass<T>, priority: Int? = null, listener: (T) -> Unit) = subscribe(event, { true }, priority, listener)
+    fun <T : Event> subscribe(event: KClass<T>, priority: Int? = null, listener: (T) -> Unit) =
+        subscribe(event, { true }, priority, listener)
 
-    fun <T : Event> subscribe(event: KClass<T>,  filter: (T) -> Boolean, priority: Int? = null, listener: (T) -> Unit): () -> Unit {
+    fun <T : Event> subscribe(
+        event: KClass<T>,
+        filter: (T) -> Boolean,
+        priority: Int? = null,
+        listener: (T) -> Unit
+    ): () -> Unit {
         val obj = object : IListener<T> {
             override fun handle(event: T) {
                 if (!filter(event)) return
@@ -48,17 +64,14 @@ class EventBus(
     fun <T : Event> unsubscribe(event: KClass<T>, listener: IListener<T>) {
         synchronized(subscribers) {
             subscribers[event]?.values?.remove(listener)
+            rebuildSnapshot(event)
         }
     }
 
     fun <T : Event> post(event: T, afterBlock: T.() -> Unit = {}): T? {
-        if (!subscribers.containsKey(event::class)) {
-            return null
-        }
-
+        val listeners = subscriberSnapshots[event::class] ?: return null
         event.context = context
-
-        subscribers[event::class]?.toSortedMap()?.forEach { (_, listener) ->
+        for (listener in listeners) {
             @Suppress("UNCHECKED_CAST")
             runCatching {
                 (listener as IListener<T>).handle(event)
@@ -71,6 +84,9 @@ class EventBus(
     }
 
     fun clear() {
-        subscribers.clear()
+        synchronized(subscribers) {
+            subscribers.clear()
+            subscriberSnapshots.clear()
+        }
     }
 }

@@ -212,7 +212,7 @@ class MappingsWrapper(
     fun hasMapper(type: KClass<out AbstractClassMapper>): Boolean = mappers.containsKey(type)
 
     private companion object {
-        private const val MAPPINGS_SCHEMA_VERSION = 4L
+        private const val MAPPINGS_SCHEMA_VERSION = 5L
         private const val FNV_64_OFFSET_BASIS = -3750763034362895579L
         private const val FNV_64_PRIME = 1099511628211L
     }

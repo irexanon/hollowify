@@ -24,12 +24,15 @@ import me.eternal.purrfect.mapper.impl.CallbackMapper
 import me.eternal.purrfect.mapper.impl.ViewBinderMapper
 import java.nio.ByteBuffer
 
+import java.lang.reflect.Method
+import java.util.Optional
 import java.util.concurrent.ConcurrentHashMap
 
 class EventDispatcher(
     private val context: ModContext
 ) {
     private val hookCache = ConcurrentHashMap<String, Boolean>()
+    private val viewMethodCache = ConcurrentHashMap<Class<*>, Optional<Method>>()
 
     private fun hookViewBinder() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
@@ -37,24 +40,39 @@ class EventDispatcher(
             return
         }
         context.mappings.useMapper(ViewBinderMapper::class) {
+            val bindMethodName = bindMethod.get()?.toString() ?: return@useMapper
+            val getViewMethodName = getViewMethod.get()?.toString() ?: return@useMapper
+
             fun cacheHook(clazz: Class<*>, block: Class<*>.() -> Unit) {
                 hookCache.computeIfAbsent(clazz.name) {
-                    runCatching { clazz.block() }.onFailure { 
-                        context.log.error("Failed to apply UI hook to ${clazz.name}", it) 
+                    runCatching { clazz.block() }.onFailure {
+                        context.log.error("Failed to apply UI hook to ${clazz.name}", it)
                     }
                     true
                 }
+            }
+
+            fun resolveViewMethod(clazz: Class<*>): Method? {
+                return viewMethodCache.computeIfAbsent(clazz) { targetClass ->
+                    val method = runCatching {
+                        targetClass.getMethod(getViewMethodName)
+                    }.getOrNull() ?: targetClass.methods.firstOrNull {
+                        it.name == getViewMethodName && it.parameterCount == 0
+                    } ?: targetClass.declaredMethods.firstOrNull {
+                        it.name == getViewMethodName && it.parameterCount == 0
+                    }?.apply { isAccessible = true }
+                    Optional.ofNullable(method)
+                }.orElse(null)
             }
 
             classReference.get()?.hookConstructor(HookStage.AFTER) { methodParam ->
                 cacheHook(
                     methodParam.thisObject<Any>()::class.java
                 ) {
-                    hook(bindMethod.get().toString(), HookStage.AFTER) bindViewMethod@{ param ->
+                    hook(bindMethodName, HookStage.AFTER) bindViewMethod@{ param ->
                         val instance = param.thisObject<Any>()
-                        val view = instance::class.java.methods.firstOrNull {
-                            it.name == getViewMethod.get().toString()
-                        }?.invoke(instance) as? View ?: return@bindViewMethod
+                        val view = resolveViewMethod(instance::class.java)?.invoke(instance) as? View
+                            ?: return@bindViewMethod
 
                         context.event.post(
                             BindViewEvent(
@@ -67,7 +85,6 @@ class EventDispatcher(
                 }
             }
         }
-
     }
 
     fun init() {

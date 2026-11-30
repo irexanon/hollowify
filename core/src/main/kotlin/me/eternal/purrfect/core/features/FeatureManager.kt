@@ -173,6 +173,7 @@ class FeatureManager(
             HideTypingIndicator(),
             FakeSnapScore(),
             NativeFriendShortcuts(),
+            NativeFeedManager(),
         )
 
         features.values.toList().forEach { feature ->

@@ -129,8 +129,10 @@ class HideFriendFeedEntry : MessagingRuleFeature("HideFriendFeedEntry", ruleType
         if (!context.config.userInterface.hideFriendFeedEntry.get()) return
 
         context.event.subscribe(BindViewEvent::class) { event ->
+            val ruleIds = getRuleIdsSnapshot()
+            if (ruleIds.isEmpty()) return@subscribe
             event.friendFeedItem { conversationId ->
-                if (shouldHideConversation(conversationId, getRuleIdsSnapshot(), getRuleState())) {
+                if (shouldHideConversation(conversationId, ruleIds, getRuleState())) {
                     hideBoundChatFeedRow(event.view)
                 }
             }

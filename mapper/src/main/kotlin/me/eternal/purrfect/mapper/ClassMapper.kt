@@ -37,6 +37,7 @@ class ClassMapper(
             PlusSubscriptionMapper(),
             StoryBoostStateMapper(),
             FriendsFeedEventDispatcherMapper(),
+            FriendsFeedSectionMapper(),
             ChatEventDispatcherMapper(),
             CompositeConfigurationProviderMapper(),
             ScoreUpdateMapper(),
