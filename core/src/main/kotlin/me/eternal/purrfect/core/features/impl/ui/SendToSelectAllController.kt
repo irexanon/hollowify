@@ -358,6 +358,9 @@ internal class SendToSelectAllController(
         activeFragmentRef?.get()?.let { resolveFragmentHandles(it) }
 
         val rv = findSendToRecyclerView(anchorView)
+        if (rv != null && (activePresenterRef?.get() == null || activeSelectionManagerRef?.get() == null)) {
+            rv.adapter?.let { discoverHandlesFromObject(it) }
+        }
         val presenter = activePresenterRef?.get()
         val manager = resolveManager()
         val eligible = collectAllEligibleRecipients(rv)
@@ -450,6 +453,10 @@ internal class SendToSelectAllController(
         val liveSelectedCount = getSelectionMapSize(manager)?.takeIf { it > 0 }
             ?: synchronized(selectedByUs) { selectedByUs.size }
                 .coerceAtLeast(if (dispatched) eligible.size else alreadySelectedItems.size)
+
+        if (dispatched && rv != null) {
+            forceRefreshSendToRecyclerView(rv)
+        }
 
         context.log.info(
             "SendToSelectAllController: SELECT dispatched=$dispatched requested=${unselectedItems.size} " +
@@ -548,6 +555,10 @@ internal class SendToSelectAllController(
         synchronized(selectedByUs) { selectedByUs.clear() }
         val finalCount = remaining ?: 0
 
+        if (dispatched && rv != null) {
+            forceRefreshSendToRecyclerView(rv)
+        }
+
         context.log.info(
             "SendToSelectAllController: DESELECT dispatched=$dispatched requested=${keysToDeselect.size} " +
                 "remaining=$finalCount managerFound=${manager != null}"
@@ -561,6 +572,76 @@ internal class SendToSelectAllController(
             foundRecyclerView = rv != null,
             usedNativeEvent = dispatched
         )
+    }
+
+    private fun forceRefreshSendToRecyclerView(rv: RecyclerView) {
+        fun refreshNow(allowMicroNudge: Boolean) {
+            if (!rv.isAttachedToWindow) return
+            if (rv.isComputingLayout) {
+                rv.post { refreshNow(allowMicroNudge) }
+                return
+            }
+            val adapter = rv.adapter
+            if (adapter != null) {
+                val count = runCatching { adapter.itemCount }.getOrDefault(0)
+                if (count > 0) {
+                    runCatching { adapter.notifyItemRangeChanged(0, count) }
+                }
+            }
+            runCatching { rv.invalidateItemDecorations() }
+            runCatching { rv.requestLayout() }
+            runCatching { rv.invalidate() }
+            if (allowMicroNudge && rv.childCount > 0) {
+                runCatching {
+                    when {
+                        rv.canScrollVertically(1) -> {
+                            rv.scrollBy(0, 1)
+                            rv.scrollBy(0, -1)
+                        }
+                        rv.canScrollVertically(-1) -> {
+                            rv.scrollBy(0, -1)
+                            rv.scrollBy(0, 1)
+                        }
+                    }
+                }
+            }
+        }
+        rv.post { refreshNow(allowMicroNudge = true) }
+        rv.postDelayed({ refreshNow(allowMicroNudge = false) }, 80L)
+    }
+
+    private fun discoverHandlesFromObject(root: Any, maxDepth: Int = 2) {
+        val visited = HashSet<Int>()
+        val queue = ArrayDeque<Pair<Any, Int>>()
+        queue.add(root to 0)
+        while (queue.isNotEmpty() && visited.size < 400) {
+            val (cur, depth) = queue.removeFirst()
+            if (!visited.add(System.identityHashCode(cur))) continue
+
+            if (activePresenterRef?.get() == null) {
+                val selEventMethod = findOnSelectionEventMethod(cur.javaClass)
+                if (selEventMethod != null) {
+                    activePresenterRef = WeakReference(cur)
+                    onSelectionEventMethod = selEventMethod
+                    cacheSelectionEventConstructors(selEventMethod.parameterTypes[0])
+                    clearRecipientLimitFields(cur)
+                    activeFragmentRef?.get()?.let { frag ->
+                        installPresenterHooks(cur.javaClass, frag.javaClass)
+                    }
+                }
+            }
+            if (activeSelectionManagerRef?.get() == null) {
+                inspectSelectionManagerCandidate(cur)
+            }
+            if (activePresenterRef?.get() != null && activeSelectionManagerRef?.get() != null) return
+
+            if (depth >= maxDepth) continue
+            for (field in getAllInstanceFields(cur.javaClass)) {
+                val value = runCatching { field.get(cur) }.getOrNull() ?: continue
+                if (value is View || isSkippableStdClass(value.javaClass.name)) continue
+                queue.add(value to (depth + 1))
+            }
+        }
     }
 
     // =========================================================================
@@ -1149,6 +1230,22 @@ internal class SendToSelectAllController(
                         }
                     }
                 }
+            }
+
+            if (obj is Iterable<*>) {
+                var idx = 0
+                var foundIterableModel = false
+                runCatching {
+                    for (elem in obj) {
+                        if (idx++ >= MAX_ADAPTER_ITEMS) break
+                        if (elem == null) continue
+                        if (isCandidateRecipientModel(elem) || isStandaloneSelectionKey(elem)) {
+                            consumer(elem)
+                            foundIterableModel = true
+                        }
+                    }
+                }
+                if (foundIterableModel) return
             }
         }
 
@@ -2001,28 +2098,119 @@ internal class SendToSelectAllController(
         return getAllInstanceFields(obj.javaClass).any { it.type == String::class.java }
     }
 
-    private fun findSendToRecyclerView(anchorView: View?): RecyclerView? {
-        verifiedRecyclerViewRef?.get()?.let { verified ->
-            if (verified.isAttachedToWindow && verified.adapter != null) return verified
+    /**
+     * Classifies a RecyclerView before trusting it as the Send To list:
+     *  - `+1`: verified Send To RecyclerView (contains SendToBaseViewModel / SendToTargetIdentifier)
+     *  - `-1`: explicitly NOT Send To (e.g. background Friends Feed RecyclerView still attached in decorView)
+     *  - `0`: undetermined (empty or headers only so far)
+     */
+    private fun inspectRecyclerViewKind(rv: RecyclerView): Int {
+        var sawFriendFeed = false
+
+        fun classifyCandidate(obj: Any?): Int {
+            if (obj == null) return 0
+            if (isCandidateRecipientModel(obj) || isStandaloneSelectionKey(obj)) return 1
+            val clsName = obj.javaClass.name
+            if (clsName.contains("FriendFeed", ignoreCase = true) || clsName.contains("FeedItemViewModel", ignoreCase = true)) {
+                return -1
+            }
+            val str = runCatching { obj.toString() }.getOrNull() ?: return 0
+            if (str.startsWith("SendToBaseViewModel(") || str.contains("SendToTargetIdentifier(")) return 1
+            if (str.contains("FriendFeedItemViewModel") || str.contains("FriendFeed")) return -1
+            return 0
         }
 
-        val roots = ArrayList<View>(2)
-        anchorView?.rootView?.let { roots.add(it) }
-        context.mainActivity?.window?.decorView?.let { decor ->
-            if (roots.none { it === decor }) roots.add(decor)
+        // 1. Inspect currently attached child ViewHolders (fast, zero-scroll)
+        val childLimit = minOf(rv.childCount, 8)
+        for (i in 0 until childLimit) {
+            val child = rv.getChildAt(i) ?: continue
+            val vh = runCatching { rv.getChildViewHolder(child) }.getOrNull() ?: continue
+            for (f in getAllInstanceFields(vh.javaClass)) {
+                val v = runCatching { f.get(vh) }.getOrNull() ?: continue
+                if (v is View || isSkippableStdClass(v.javaClass.name)) continue
+                when (classifyCandidate(v)) {
+                    1 -> return 1
+                    -1 -> sawFriendFeed = true
+                }
+            }
         }
+
+        // 2. Inspect first few items directly from the adapter (works even before layout/scroll)
+        val adapter = rv.adapter
+        if (adapter != null) {
+            val adaptersToCheck = if (adapter is ConcatAdapter) adapter.adapters else listOf(adapter)
+            for (sub in adaptersToCheck) {
+                val count = runCatching { sub.itemCount }.getOrDefault(0)
+                if (count <= 0) continue
+                val sampleLimit = minOf(count, 6)
+                for (getter in findIndexedModelGetters(sub.javaClass)) {
+                    for (idx in 0 until sampleLimit) {
+                        val item = runCatching { getter.invoke(sub, idx) }.getOrNull() ?: continue
+                        when (classifyCandidate(item)) {
+                            1 -> return 1
+                            -1 -> sawFriendFeed = true
+                        }
+                    }
+                }
+            }
+        }
+
+        return if (sawFriendFeed) -1 else 0
+    }
+
+    private fun findSendToRecyclerView(anchorView: View?): RecyclerView? {
+        verifiedRecyclerViewRef?.get()?.let { verified ->
+            if (verified.isAttachedToWindow &&
+                verified.visibility == View.VISIBLE &&
+                verified.adapter != null &&
+                inspectRecyclerViewKind(verified) >= 0
+            ) {
+                return verified
+            }
+        }
+
+        // Search anchorView's own Send To container ancestors FIRST before falling back to decorView,
+        // so we never accidentally select the background Friends Feed RecyclerView before the first scroll.
+        val roots = ArrayList<Pair<View, Boolean>>(6)
+        val seenRoots = HashSet<Int>()
+        fun addRoot(v: View?, isLocalSubtree: Boolean) {
+            if (v != null && seenRoots.add(System.identityHashCode(v))) {
+                roots.add(v to isLocalSubtree)
+            }
+        }
+
+        var parent: View? = anchorView?.parent as? View
+        var hops = 0
+        while (parent != null && hops < 4) {
+            addRoot(parent, isLocalSubtree = true)
+            parent = parent.parent as? View
+            hops++
+        }
+        addRoot(anchorView?.rootView, isLocalSubtree = false)
+        addRoot(context.mainActivity?.window?.decorView, isLocalSubtree = false)
+
         var bestRv: RecyclerView? = null
-        var bestScore = -1
-        for (root in roots) {
+        var bestScore = Int.MIN_VALUE
+        var bestKind = 0
+        val visitedRvs = HashSet<Int>()
+
+        for ((root, isLocalSubtree) in roots) {
             val queue = ArrayDeque<View>()
             queue.add(root)
             while (queue.isNotEmpty()) {
                 val v = queue.removeFirst()
                 if (v is RecyclerView && v.visibility == View.VISIBLE && v.adapter != null) {
-                    val score = scoreRecyclerView(v)
-                    if (score > bestScore) {
-                        bestScore = score
-                        bestRv = v
+                    if (visitedRvs.add(System.identityHashCode(v))) {
+                        val kind = inspectRecyclerViewKind(v)
+                        if (kind < 0) continue // Skip Friends Feed RecyclerView behind Send To
+                        val kindBonus = if (kind > 0) 500_000 else 0
+                        val localBonus = if (isLocalSubtree) 200_000 else 0
+                        val score = kindBonus + localBonus + scoreRecyclerView(v)
+                        if (score > bestScore) {
+                            bestScore = score
+                            bestRv = v
+                            bestKind = kind
+                        }
                     }
                 }
                 if (v is ViewGroup && v.visibility == View.VISIBLE) {
@@ -2031,12 +2219,19 @@ internal class SendToSelectAllController(
                     }
                 }
             }
+            if (bestRv != null && bestKind > 0) break
         }
+
         if (bestRv != null) {
             activeRecyclerViewRef = WeakReference(bestRv)
+            if (bestKind > 0) {
+                verifiedRecyclerViewRef = WeakReference(bestRv)
+            }
             return bestRv
         }
-        return activeRecyclerViewRef?.get()?.takeIf { it.isAttachedToWindow && it.adapter != null }
+        return activeRecyclerViewRef?.get()?.takeIf {
+            it.isAttachedToWindow && it.adapter != null && inspectRecyclerViewKind(it) >= 0
+        }
     }
 
     private fun getAllInstanceFields(clazz: Class<*>): List<Field> {

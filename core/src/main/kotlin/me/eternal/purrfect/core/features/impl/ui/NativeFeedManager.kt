@@ -198,6 +198,8 @@ class NativeFeedManager : Feature("NativeFeedManager") {
     private val isRebuildingSortedWrapper = ThreadLocal.withInitial { false }
 
     private val activeFeedObservers = CopyOnWriteArrayList<FeedObserverEntry>()
+    private val activeFeedSections = CopyOnWriteArrayList<WeakReference<Any>>()
+    private var visibleRowsTick by mutableIntStateOf(0)
 
     @Volatile
     private var localFriendRelationshipChangerRef: WeakReference<Any>? = null
@@ -270,6 +272,9 @@ class NativeFeedManager : Feature("NativeFeedManager") {
 
                 val selected = isSelectionMode && selectedConversations.containsKey(conversationId)
                 updateViewHighlight(view, selected)
+                if (isSelectionMode) {
+                    visibleRowsTick++
+                }
             }
         }
     }
@@ -360,6 +365,13 @@ class NativeFeedManager : Feature("NativeFeedManager") {
             candidateMethodNames.forEach { methodName ->
                 runCatching {
                     sectionClass.hook(methodName, HookStage.AFTER) { param ->
+                        val sectionObj = param.nullableThisObject<Any>()
+                        if (sectionObj != null) {
+                            activeFeedSections.removeIf { it.get() == null }
+                            if (activeFeedSections.none { it.get() === sectionObj }) {
+                                activeFeedSections.add(WeakReference(sectionObj))
+                            }
+                        }
                         val originalObservable = param.getResult() ?: return@hook
                         if (!obsSourceClass.isInstance(originalObservable)) return@hook
 
@@ -443,13 +455,18 @@ class NativeFeedManager : Feature("NativeFeedManager") {
             isSelectionMode = true
             alsoClearFromFeed = false
             activeConfirmDialog = null
+            // Proactively discover the visible Friends Feed RecyclerView & its rows BEFORE any user scroll!
+            findFeedRecyclerView()?.let { rv ->
+                syncVisibleRowsFromRecyclerView(rv)
+            }
             attachOverlayIfNeeded()
             refreshAllTrackedHighlights()
+            visibleRowsTick++
         }
         context.coroutineScope.launch(Dispatchers.IO) {
             precomputeSortStats()
             if (sortMode != SortMode.DEFAULT) {
-                triggerFeedRefresh()
+                triggerFeedRefresh(scrollToTop = true)
             }
         }
     }
@@ -530,7 +547,17 @@ class NativeFeedManager : Feature("NativeFeedManager") {
         val fieldName = sectionMapperListWrapperField
         if (wrapperCls != null && fieldName != null && wrapperCls.isInstance(wrapper)) {
             @Suppress("UNCHECKED_CAST")
-            return wrapper.getObjectFieldOrNull(fieldName) as? List<Any?>
+            val direct = wrapper.getObjectFieldOrNull(fieldName) as? List<Any?>
+            if (direct != null) return direct
+        }
+        if (wrapper is Iterable<*>) {
+            val out = ArrayList<Any?>()
+            var count = 0
+            for (el in wrapper) {
+                out.add(el)
+                if (++count >= 3000) break
+            }
+            if (out.isNotEmpty()) return out
         }
         return null
     }
@@ -579,15 +606,19 @@ class NativeFeedManager : Feature("NativeFeedManager") {
         return null
     }
 
-    private fun collectFeedSubjectsFromAdapter(adapter: Any) {
+    private fun collectFeedSubjectsFromObject(root: Any, maxDepth: Int = 4): List<AdapterSubjectBinding> {
         val visited = java.util.IdentityHashMap<Any, Boolean>()
         val found = mutableListOf<AdapterSubjectBinding>()
+        var visitedCount = 0
 
         fun scan(obj: Any?, depth: Int) {
-            if (obj == null || depth > 2) return
+            if (obj == null || depth > maxDepth || visitedCount > 1500) return
             if (visited.put(obj, true) != null) return
+            visitedCount++
             val clsName = obj.javaClass.name
-            if (clsName.startsWith("android.") || clsName.startsWith("java.") || clsName.startsWith("kotlin.")) return
+            if (clsName.startsWith("android.") || clsName.startsWith("androidx.") ||
+                clsName.startsWith("java.") || clsName.startsWith("kotlin.")
+            ) return
 
             if (clsName.contains("BehaviorSubject") || clsName.contains("Subject")) {
                 val onNext = obj.javaClass.methods.firstOrNull { it.name == "onNext" && it.parameterCount == 1 }
@@ -604,9 +635,18 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                 return
             }
 
+            if (obj is Iterable<*> && depth > 0) {
+                var idx = 0
+                for (child in obj) {
+                    if (++idx > 32) break
+                    if (child != null && depth < maxDepth) scan(child, depth + 1)
+                }
+                return
+            }
+
             var c: Class<*>? = obj.javaClass
             while (c != null && c != Any::class.java) {
-                if (c.name.startsWith("android.") || c.name.startsWith("java.")) break
+                if (c.name.startsWith("android.") || c.name.startsWith("androidx.") || c.name.startsWith("java.")) break
                 for (f in c.declaredFields) {
                     if (ReflectModifier.isStatic(f.modifiers)) continue
                     val ft = f.type
@@ -614,9 +654,9 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                     runCatching {
                         f.isAccessible = true
                         val child = f.get(obj)
-                        if (child != null) {
+                        if (child != null && child !is View) {
                             val cn = child.javaClass.name
-                            if (cn.contains("Subject") || depth < 2) {
+                            if (cn.contains("Subject") || depth < maxDepth) {
                                 scan(child, depth + 1)
                             }
                         }
@@ -626,10 +666,135 @@ class NativeFeedManager : Feature("NativeFeedManager") {
             }
         }
 
-        scan(adapter, 0)
+        scan(root, 0)
+        return found
+    }
+
+    private fun collectFeedSubjectsFromAdapter(adapter: Any) {
+        val found = collectFeedSubjectsFromObject(adapter, maxDepth = 4)
         if (found.isNotEmpty()) {
             adapterSubjects.clear()
             adapterSubjects.addAll(found)
+        }
+    }
+
+    private fun extractViewModelFromViewHolder(vh: Any): Any? {
+        val vmClass = sectionMapperViewModelClass
+        val visited = java.util.IdentityHashMap<Any, Boolean>()
+        fun scan(obj: Any?, depth: Int): Any? {
+            if (obj == null || depth > 2 || visited.put(obj, true) != null) return null
+            if (vmClass != null && vmClass.isInstance(obj)) return obj
+            val cn = obj.javaClass.name
+            if (cn.startsWith("android.") || cn.startsWith("androidx.") || cn.startsWith("java.") || cn.startsWith("kotlin.")) return null
+            if (depth > 0 && extractConversationIdFromViewModel(obj) != null) return obj
+            var c: Class<*>? = obj.javaClass
+            while (c != null && c != Any::class.java) {
+                if (c.name.startsWith("android.") || c.name.startsWith("java.")) break
+                for (f in c.declaredFields) {
+                    if (ReflectModifier.isStatic(f.modifiers) || f.type.isPrimitive || f.type == String::class.java) continue
+                    val v = runCatching { f.isAccessible = true; f.get(obj) }.getOrNull() ?: continue
+                    if (v is View) continue
+                    if (vmClass != null && vmClass.isInstance(v)) return v
+                    if (depth < 2) {
+                        scan(v, depth + 1)?.let { return it }
+                    }
+                }
+                c = c.superclass
+            }
+            return null
+        }
+        return scan(vh, 0)
+    }
+
+    private fun findFeedRecyclerView(): ViewGroup? {
+        feedRecyclerViewRef?.get()?.let { existing ->
+            if (existing.isAttachedToWindow && existing.visibility == View.VISIBLE && existing.childCount > 0) {
+                return existing
+            }
+        }
+        val decor = context.mainActivity?.window?.decorView ?: return feedRecyclerViewRef?.get()
+        val queue = ArrayDeque<View>()
+        queue.add(decor)
+        var bestRv: ViewGroup? = null
+        var bestScore = -1
+
+        while (queue.isNotEmpty()) {
+            val v = queue.removeFirst()
+            if (v is ViewGroup && v.visibility == View.VISIBLE) {
+                if (v.javaClass.name.contains("RecyclerView") && v.childCount > 0) {
+                    val getChildVh = v.javaClass.methods.firstOrNull {
+                        it.name == "getChildViewHolder" && it.parameterCount == 1
+                    }
+                    val getAdapter = v.javaClass.methods.firstOrNull {
+                        it.name == "getAdapter" && it.parameterCount == 0
+                    }
+                    val adapter = runCatching { getAdapter?.invoke(v) }.getOrNull()
+                    if (adapter != null) {
+                        var hasFeedVm = false
+                        val checkLimit = minOf(v.childCount, 6)
+                        for (i in 0 until checkLimit) {
+                            val child = v.getChildAt(i) ?: continue
+                            if (child.getTag(boundConversationTag) is String) {
+                                hasFeedVm = true
+                                break
+                            }
+                            val vh = runCatching { getChildVh?.invoke(v, child) }.getOrNull()
+                            if (vh != null && extractViewModelFromViewHolder(vh) != null) {
+                                hasFeedVm = true
+                                break
+                            }
+                        }
+                        val canScrollV = v.canScrollVertically(1) || v.canScrollVertically(-1) || v.height > v.width
+                        val itemCount = runCatching {
+                            adapter.javaClass.getMethod("getItemCount").invoke(adapter) as? Int
+                        }.getOrNull() ?: 0
+                        val score = (if (hasFeedVm) 1_000_000 else 0) + (if (canScrollV) 10_000 else 0) + itemCount
+                        if (hasFeedVm && score > bestScore) {
+                            bestScore = score
+                            bestRv = v
+                        }
+                    }
+                }
+                for (i in 0 until v.childCount) {
+                    queue.add(v.getChildAt(i))
+                }
+            }
+        }
+
+        if (bestRv != null) {
+            feedRecyclerViewRef = WeakReference(bestRv)
+            if (adapterSubjects.isEmpty()) {
+                val getAdapter = bestRv.javaClass.methods.firstOrNull { it.name == "getAdapter" && it.parameterCount == 0 }
+                runCatching { getAdapter?.invoke(bestRv) }.getOrNull()?.let { collectFeedSubjectsFromAdapter(it) }
+            }
+            return bestRv
+        }
+        return feedRecyclerViewRef?.get()
+    }
+
+    private fun syncVisibleRowsFromRecyclerView(rv: ViewGroup) {
+        val getChildVh = rv.javaClass.methods.firstOrNull {
+            it.name == "getChildViewHolder" && it.parameterCount == 1
+        } ?: return
+        for (i in 0 until rv.childCount) {
+            val child = rv.getChildAt(i) ?: continue
+            if (!child.isAttachedToWindow || child.visibility != View.VISIBLE) continue
+            val existingTag = child.getTag(boundConversationTag) as? String
+            if (existingTag != null) {
+                synchronized(trackedRowViews) { trackedRowViews[child] = existingTag }
+                continue
+            }
+            val vh = runCatching { getChildVh.invoke(rv, child) }.getOrNull() ?: continue
+            val vm = extractViewModelFromViewHolder(vh) ?: continue
+            val convId = extractConversationIdFromViewModel(vm) ?: continue
+            captureInteractionStateFromViewModel(convId, vm)
+            child.setTag(boundConversationTag, convId)
+            synchronized(trackedRowViews) {
+                trackedRowViews[child] = convId
+            }
+            if (isSelectionMode) {
+                updateViewHighlight(child, selectedConversations.containsKey(convId))
+            }
         }
     }
 
@@ -651,18 +816,45 @@ class NativeFeedManager : Feature("NativeFeedManager") {
         }
     }
 
-    private fun scrollFeedToTop() {
-        val rv = feedRecyclerViewRef?.get() ?: return
-        rv.postDelayed({
-            runCatching {
-                val scrollMethod = rv::class.java.methods.firstOrNull {
-                    it.name == "scrollToPosition" &&
-                        it.parameterCount == 1 &&
-                        it.parameterTypes[0] == Int::class.javaPrimitiveType
+    private fun nudgeAndScrollFeedRecyclerView(scrollToTop: Boolean, forceMicroNudge: Boolean) {
+        val rv = findFeedRecyclerView() ?: return
+        val scrollToPosMethod = rv::class.java.methods.firstOrNull {
+            it.name == "scrollToPosition" &&
+                it.parameterCount == 1 &&
+                it.parameterTypes[0] == Int::class.javaPrimitiveType
+        }
+        val scrollByMethod = rv::class.java.methods.firstOrNull {
+            it.name == "scrollBy" &&
+                it.parameterCount == 2 &&
+                it.parameterTypes[0] == Int::class.javaPrimitiveType &&
+                it.parameterTypes[1] == Int::class.javaPrimitiveType
+        }
+
+        // Zero-net micro-nudge wakes scroll-reactive FriendsFeedSection when no stream observer fired yet
+        if (forceMicroNudge && scrollByMethod != null) {
+            rv.post {
+                runCatching {
+                    scrollByMethod.invoke(rv, 0, 2)
+                    scrollByMethod.invoke(rv, 0, -2)
                 }
-                scrollMethod?.invoke(rv, 0)
             }
-        }, 120L)
+        }
+
+        // Re-sync layout and snap to top after DiffUtil commits on main thread (no manual scroll required!)
+        for (delayMs in longArrayOf(60L, 190L)) {
+            rv.postDelayed({
+                runCatching {
+                    if (scrollToTop) {
+                        scrollToPosMethod?.invoke(rv, 0)
+                    }
+                    rv.requestLayout()
+                    rv.invalidate()
+                    syncVisibleRowsFromRecyclerView(rv)
+                    refreshAllTrackedHighlights()
+                    visibleRowsTick++
+                }
+            }, delayMs)
+        }
     }
 
     private fun triggerFeedRefresh(scrollToTop: Boolean = false): Boolean {
@@ -670,12 +862,38 @@ class NativeFeedManager : Feature("NativeFeedManager") {
         activeFeedObservers.removeIf { it.observerRef.get() == null }
         val streamObservers = activeFeedObservers.filter { it.isFeedListStream }
 
-        // Ensure adapter subjects are scanned if upstream observers weren't captured
+        // Ensure RecyclerView + adapter subjects are discovered even before the user ever scrolls!
+        val discoveredRv = if (mainActivity != null) {
+            var rvRef: ViewGroup? = feedRecyclerViewRef?.get()
+            if (rvRef == null || !rvRef.isAttachedToWindow) {
+                val latch = java.util.concurrent.CountDownLatch(1)
+                mainActivity.runOnUiThread {
+                    rvRef = findFeedRecyclerView()
+                    latch.countDown()
+                }
+                runCatching { latch.await(250L, java.util.concurrent.TimeUnit.MILLISECONDS) }
+            }
+            rvRef
+        } else {
+            feedRecyclerViewRef?.get()
+        }
+
         if (streamObservers.isEmpty() && adapterSubjects.isEmpty()) {
-            feedRecyclerViewRef?.get()?.let { rv ->
+            discoveredRv?.let { rv ->
                 val getAdapter = rv.javaClass.methods.firstOrNull { it.name == "getAdapter" && it.parameterCount == 0 }
                 val adapter = runCatching { getAdapter?.invoke(rv) }.getOrNull()
                 if (adapter != null) collectFeedSubjectsFromAdapter(adapter)
+            }
+            if (adapterSubjects.isEmpty()) {
+                activeFeedSections.removeIf { it.get() == null }
+                for (ref in activeFeedSections) {
+                    val sec = ref.get() ?: continue
+                    val found = collectFeedSubjectsFromObject(sec, maxDepth = 3)
+                    if (found.isNotEmpty()) {
+                        adapterSubjects.addAll(found)
+                        break
+                    }
+                }
             }
         }
 
@@ -701,7 +919,7 @@ class NativeFeedManager : Feature("NativeFeedManager") {
             usedPath = "observable_map(${streamObservers.size})"
         }
 
-        // Path 2: Direct BehaviorSubject emission into the captured Feed RecyclerView Adapter
+        // Path 2: Direct BehaviorSubject emission into the captured Feed RecyclerView Adapter or Section
         if (!emitted && mainActivity != null) {
             adapterSubjects.removeIf { it.subjectRef.get() == null }
             val targetWrapper = buildTargetWrapperForCurrentMode(rawBaseWrapper)
@@ -726,9 +944,12 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                 "matches=$lastSortMatchCount streamObs=${streamObservers.size} subjects=${adapterSubjects.size} path=$usedPath"
         )
 
-        if (scrollToTop && mainActivity != null) {
+        if (mainActivity != null) {
             mainActivity.runOnUiThread {
-                scrollFeedToTop()
+                nudgeAndScrollFeedRecyclerView(
+                    scrollToTop = scrollToTop,
+                    forceMicroNudge = !emitted
+                )
             }
         }
         return emitted
@@ -1162,7 +1383,19 @@ class NativeFeedManager : Feature("NativeFeedManager") {
         }
     }
 
-    private fun selectAllVisibleRows() {
+    private fun getCurrentlyVisibleConversationIds(): List<String> {
+        findFeedRecyclerView()?.let { syncVisibleRowsFromRecyclerView(it) }
+        return synchronized(trackedRowViews) {
+            trackedRowViews.entries.mapNotNull { (view, fallbackId) ->
+                if (!view.isAttachedToWindow || view.visibility != View.VISIBLE || view.width <= 0 || view.height <= 0) {
+                    return@mapNotNull null
+                }
+                (view.getTag(boundConversationTag) as? String) ?: fallbackId
+            }.distinct()
+        }
+    }
+
+    private fun areAllVisibleRowsSelected(): Boolean {
         val visibleIds = synchronized(trackedRowViews) {
             trackedRowViews.entries.mapNotNull { (view, fallbackId) ->
                 if (!view.isAttachedToWindow || view.visibility != View.VISIBLE || view.width <= 0 || view.height <= 0) {
@@ -1171,7 +1404,23 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                 (view.getTag(boundConversationTag) as? String) ?: fallbackId
             }.distinct()
         }
+        return visibleIds.isNotEmpty() && visibleIds.all { selectedConversations.containsKey(it) }
+    }
+
+    private fun toggleSelectAllVisibleRows() {
+        val visibleIds = getCurrentlyVisibleConversationIds()
         if (visibleIds.isEmpty()) return
+
+        val allAlreadySelected = visibleIds.all { selectedConversations.containsKey(it) }
+        if (allAlreadySelected) {
+            // Second tap -> unselect all visible rows (and clear highlights immediately)
+            visibleIds.forEach { convId ->
+                selectedConversations.remove(convId)
+            }
+            refreshAllTrackedHighlights()
+            visibleRowsTick++
+            return
+        }
 
         visibleIds.forEach { convId ->
             if (!selectedConversations.containsKey(convId)) {
@@ -1185,6 +1434,7 @@ class NativeFeedManager : Feature("NativeFeedManager") {
             }
         }
         refreshAllTrackedHighlights()
+        visibleRowsTick++
 
         context.coroutineScope.launch(Dispatchers.IO) {
             val resolved = visibleIds.associateWith { resolveConversationMeta(it, null) }
@@ -1511,9 +1761,13 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                                     )
                                 }
                             )
-                            AssistChip(
+                            val allVisibleSelected = remember(count, visibleRowsTick) {
+                                areAllVisibleRowsSelected()
+                            }
+                            FilterChip(
+                                selected = allVisibleSelected,
                                 enabled = !processing,
-                                onClick = { selectAllVisibleRows() },
+                                onClick = { toggleSelectAllVisibleRows() },
                                 leadingIcon = {
                                     Icon(
                                         imageVector = Icons.Default.DoneAll,
@@ -1523,7 +1777,11 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                                 },
                                 label = {
                                     Text(
-                                        text = tr.getOrNull("native_feed_manager.select_visible") ?: "Visible",
+                                        text = if (allVisibleSelected) {
+                                            tr.getOrNull("native_feed_manager.unselect_visible") ?: "Unselect All"
+                                        } else {
+                                            tr.getOrNull("native_feed_manager.select_visible") ?: "Select All"
+                                        },
                                         fontSize = 11.5.sp
                                     )
                                 }

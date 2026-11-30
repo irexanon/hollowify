@@ -72,10 +72,15 @@ class MessagingTweaks : ConfigContainer() {
         ) {
             inputCheck = { it.isNotBlank() }
         }
+        val aiTemperature = string("ai_temperature", defaultValue = "0.7") {
+            inputCheck = { it.toDoubleOrNull()?.coerceIn(0.0, 2.0) != null }
+        }
         val aiHistoryLimit = integer("ai_history_limit", defaultValue = 50) {
             inputCheck = { it.toIntOrNull()?.coerceIn(0, 50) != null }
         }
         val aiReplyToSnaps = boolean("ai_reply_to_snaps", false)
+        val aiReplyToMedia = boolean("ai_reply_to_media", false)
+        val aiReplyToVoiceNotes = boolean("ai_reply_to_voice_notes", false)
         val aiMinDelaySeconds = integer("ai_min_delay_seconds", defaultValue = 6) {
             inputCheck = { it.toIntOrNull()?.coerceIn(0, 60) != null }
         }
@@ -94,7 +99,7 @@ class MessagingTweaks : ConfigContainer() {
             inputCheck = { true }
         }
         val allowRunningInBackground = boolean("allow_running_in_background", false)
-        val aiNotifyErrors = boolean("ai_notify_errors", true)
+        val aiNotifyErrors = boolean("ai_notify_errors", false)
     }
 
     class AutoOpenSnapsConfig : ConfigContainer(hasGlobalState = true) {

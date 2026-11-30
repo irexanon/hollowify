@@ -135,13 +135,16 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
         val keysCount = store.parseApiKeys(cfg.aiApiKey.get()).size
         val provider = cfg.aiProvider.get().ifBlank { "gemini" }
         val model = resolveModelName(provider, cfg.aiModel.get())
+        val temp = resolveTemperature(cfg.aiTemperature.get())
         val ruleMode = getRuleState()?.name ?: "ALL (rule disabled)"
 
         aiLog(
             "INIT",
-            "AutoReply engine started | provider=$provider | model=$model | keys=$keysCount | " +
+            "AutoReply engine started | provider=$provider | model=$model | temp=$temp | keys=$keysCount | " +
                 "history=${cfg.aiHistoryLimit.get()} | delay=${cfg.aiMinDelaySeconds.get()}-${cfg.aiMaxDelaySeconds.get()}s | " +
-                "snaps=${if (cfg.aiReplyToSnaps.get()) "ON" else "OFF"} | rule=$ruleMode"
+                "snaps=${if (cfg.aiReplyToSnaps.get()) "ON" else "OFF"} | " +
+                "media=${if (cfg.aiReplyToMedia.get()) "ON" else "OFF"} | " +
+                "voice=${if (cfg.aiReplyToVoiceNotes.get()) "ON" else "OFF"} | rule=$ruleMode"
         )
         if (keysCount == 0) {
             aiLog("WARN", "No API keys configured yet! Add Gemini/AI keys in Settings -> Messaging -> AI Auto Reply -> API Keys", "WARN")
@@ -270,13 +273,35 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
         }
     }
 
-    private fun isSupportedContentType(contentType: ContentType?, replyToSnaps: Boolean): Boolean {
+    private fun isSupportedContentType(
+        contentType: ContentType?,
+        replyToSnaps: Boolean,
+        replyToMedia: Boolean,
+        replyToVoiceNotes: Boolean,
+    ): Boolean {
         return when (contentType) {
             ContentType.CHAT, ContentType.STORY_REPLY -> true
-            ContentType.SNAP, ContentType.EXTERNAL_MEDIA -> replyToSnaps
+            ContentType.SNAP, ContentType.TINY_SNAP -> replyToSnaps
+            ContentType.EXTERNAL_MEDIA, ContentType.SHARE -> replyToMedia
+            ContentType.NOTE -> replyToVoiceNotes
             ContentType.STATUS -> false
             else -> false
         }
+    }
+
+    private fun isMediaContentType(contentType: ContentType?): Boolean {
+        return when (contentType) {
+            ContentType.SNAP,
+            ContentType.TINY_SNAP,
+            ContentType.EXTERNAL_MEDIA,
+            ContentType.SHARE,
+            ContentType.NOTE -> true
+            else -> false
+        }
+    }
+
+    private fun resolveTemperature(raw: String): Double {
+        return raw.trim().toDoubleOrNull()?.coerceIn(0.0, 2.0) ?: 0.7
     }
 
     private suspend fun enqueueIfEligible(
@@ -301,7 +326,9 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
 
         val detectedType = detectEffectiveContentType(message.messageContent)
         val replyToSnaps = cfg.aiReplyToSnaps.get()
-        if (!isSupportedContentType(detectedType, replyToSnaps)) {
+        val replyToMedia = cfg.aiReplyToMedia.get()
+        val replyToVoiceNotes = cfg.aiReplyToVoiceNotes.get()
+        if (!isSupportedContentType(detectedType, replyToSnaps, replyToMedia, replyToVoiceNotes)) {
             if (detectedType != ContentType.STATUS && detectedType != null) {
                 val newlyMarked = messageProcessingMutex.withLock {
                     if (processedMessages.contains(messageId)) false
@@ -311,10 +338,11 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
                     }
                 }
                 if (newlyMarked) {
-                    val reason = if ((detectedType == ContentType.SNAP || detectedType == ContentType.EXTERNAL_MEDIA) && !replyToSnaps) {
-                        "snap_vision_disabled"
-                    } else {
-                        "unsupported_type_${detectedType.name}"
+                    val reason = when {
+                        (detectedType == ContentType.SNAP || detectedType == ContentType.TINY_SNAP) && !replyToSnaps -> "snaps_disabled"
+                        (detectedType == ContentType.EXTERNAL_MEDIA || detectedType == ContentType.SHARE) && !replyToMedia -> "chat_media_disabled"
+                        detectedType == ContentType.NOTE && !replyToVoiceNotes -> "voice_notes_disabled"
+                        else -> "unsupported_type_${detectedType.name}"
                     }
                     aiLog("SKIP", "conv=${shortConv(conversationId)} msg=#$messageId type=${detectedType.name} | reason=$reason")
                 }
@@ -490,29 +518,37 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
         val senderName = lastItem.senderName
         val provider = cfg.aiProvider.get().ifBlank { "gemini" }
 
-        // Optional Photo/Snap Vision (only when aiReplyToSnaps is ON and provider is Gemini)
-        var inlinePhoto: AutoReplyMediaHelper.InlineImageData? = null
-        if (cfg.aiReplyToSnaps.get() && provider == "gemini") {
-            val mediaItem = batch.lastOrNull {
-                it.contentType == ContentType.SNAP || it.contentType == ContentType.EXTERNAL_MEDIA
+        // Multimodal decoding for enabled Snaps, Chat Photos/Videos, and Voice Notes (Gemini)
+        var inlineMedia: AutoReplyMediaHelper.InlineMediaData? = null
+        var mediaItemRef: PendingIncomingMessage? = null
+        if (provider == "gemini") {
+            val mediaItem = batch.lastOrNull { item ->
+                when (item.contentType) {
+                    ContentType.SNAP, ContentType.TINY_SNAP -> cfg.aiReplyToSnaps.get()
+                    ContentType.EXTERNAL_MEDIA, ContentType.SHARE -> cfg.aiReplyToMedia.get()
+                    ContentType.NOTE -> cfg.aiReplyToVoiceNotes.get()
+                    else -> false
+                }
             }
             if (mediaItem != null) {
+                mediaItemRef = mediaItem
                 aiLog("VISION", "Decoding incoming ${mediaItem.contentType?.name} from $senderName...")
-                inlinePhoto = AutoReplyMediaHelper.extractInlinePhoto(context, mediaItem.message, mediaItem.contentType)
-                if (inlinePhoto != null) {
-                    val kb = (inlinePhoto.base64Data.length * 3) / 4096
-                    aiLog("VISION", "Extracted JPEG photo (~${kb}KB) for Gemini Vision")
+                inlineMedia = AutoReplyMediaHelper.extractInlineMedia(context, mediaItem.message, mediaItem.contentType)
+                if (inlineMedia != null) {
+                    val kb = (inlineMedia.base64Data.length * 3) / 4096
+                    aiLog("VISION", "Extracted ${inlineMedia.kind.name} (${inlineMedia.mimeType}, ~${kb}KB) for Gemini")
                 } else {
-                    aiLog("VISION", "Media was video/unavailable — falling back to text description", "WARN")
+                    aiLog("VISION", "Media payload unavailable — falling back to text description", "WARN")
                 }
             }
         }
 
         val combinedUserMessage = batch.joinToString("\n") { item ->
-            formatMessageForPrompt(item.extractedText, item.contentType, hasPhoto = inlinePhoto != null && item === lastItem)
+            val attachedKind = if (inlineMedia != null && item === mediaItemRef) inlineMedia.kind else null
+            formatMessageForPrompt(item.extractedText, item.contentType, attachedKind)
         }.trim()
 
-        if (combinedUserMessage.isBlank() && inlinePhoto == null) {
+        if (combinedUserMessage.isBlank() && inlineMedia == null) {
             aiLog("SKIP", "Empty batch payload for $senderName")
             return
         }
@@ -521,11 +557,17 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
             conversationId = conversationId,
             senderName = senderName,
             combinedUserMessage = combinedUserMessage,
-            inlinePhoto = inlinePhoto,
+            inlineMedia = inlineMedia,
         )
 
         if (replyText.isBlank()) {
-            aiLog("WARN", "No reply generated for $senderName (conv=${shortConv(conversationId)})", "WARN")
+            aiLog("WARN", "No reply generated for $senderName (conv=${shortConv(conversationId)}) — nothing sent to user", "WARN")
+            return
+        }
+
+        // Strict safety guard: NEVER send any API/system error string to a Snapchat user!
+        if (looksLikeErrorResponse(replyText)) {
+            aiLog("ERR", "Blocked error-like reply from being sent to $senderName: \"${previewText(replyText, 120)}\"", "ERROR")
             return
         }
 
@@ -536,7 +578,7 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
             replyText
         }
 
-        // Save turn to persistent history ONLY after successful AI reply (matches chat.py)
+        // Save turn to persistent history ONLY after successful AI reply
         if (cfg.aiHistoryLimit.get() > 0) {
             store.appendSuccessfulTurn(
                 conversationId = conversationId,
@@ -554,6 +596,18 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
             lastMessageId = lastItem.messageId,
             markAsRead = cfg.aiMarkAsRead.get(),
         )
+    }
+
+    private fun looksLikeErrorResponse(text: String): Boolean {
+        val trimmed = text.trim()
+        if (trimmed.isEmpty()) return true
+        val lower = trimmed.lowercase(Locale.ROOT)
+        if (lower.startsWith("<!doctype html") || lower.startsWith("<html")) return true
+        if (lower.startsWith("{\"error\"") || lower.startsWith("{ \"error\"")) return true
+        if (lower.startsWith("error:") || lower.startsWith("http 4") || lower.startsWith("http 5")) return true
+        if (lower.contains("resource_exhausted") || lower.contains("api_key_invalid") || lower.contains("quota exceeded")) return true
+        if (lower.contains("rate limit exceeded") && lower.contains("api")) return true
+        return false
     }
 
     private fun resolveModelName(provider: String, configuredModel: String): String {
@@ -575,11 +629,12 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
         conversationId: String,
         senderName: String,
         combinedUserMessage: String,
-        inlinePhoto: AutoReplyMediaHelper.InlineImageData?,
+        inlineMedia: AutoReplyMediaHelper.InlineMediaData?,
     ): String {
         val cfg = context.config.messaging.autoReply
         val provider = cfg.aiProvider.get().ifBlank { "gemini" }
         val model = resolveModelName(provider, cfg.aiModel.get())
+        val temperature = resolveTemperature(cfg.aiTemperature.get())
         val rpmLimit = cfg.aiKeyRpmLimit.get().coerceIn(1, 60)
 
         val allKeys = store.parseApiKeys(cfg.aiApiKey.get())
@@ -597,8 +652,8 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
         }
 
         var currentKeyIndex = store.getCurrentKeyIndex(availableKeys.size)
-        val isImageInput = inlinePhoto != null && provider == "gemini"
-        if (isImageInput) {
+        val hasInlineMedia = inlineMedia != null && provider == "gemini"
+        if (hasInlineMedia) {
             val pinned = availableKeys[currentKeyIndex]
             availableKeys.clear()
             availableKeys.add(pinned)
@@ -621,7 +676,7 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
             historyEntries = historyEntries,
             senderName = senderName,
             userMessage = combinedUserMessage,
-            hasInlinePhoto = isImageInput,
+            inlineMediaKind = if (hasInlineMedia) inlineMedia?.kind else null,
             timezoneId = cfg.aiTimezone.get().trim(),
         )
 
@@ -645,7 +700,7 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
             )
             aiLog(
                 "API",
-                "POST $provider/$model | to=$senderName | history=${historyEntries.size} | vision=$isImageInput"
+                "POST $provider/$model | temp=$temperature | to=$senderName | history=${historyEntries.size} | media=${inlineMedia?.kind?.name ?: "TEXT"}"
             )
 
             val result = runCatching {
@@ -655,7 +710,8 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
                     apiKey = activeKey,
                     rolePrompt = rolePrompt,
                     structuredPrompt = structuredPrompt,
-                    inlinePhoto = if (isImageInput) inlinePhoto else null,
+                    temperature = temperature,
+                    inlineMedia = if (hasInlineMedia) inlineMedia else null,
                 )
             }
 
@@ -684,7 +740,7 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
             ) {
                 prohibitedTries++
                 aiLog("WARN", "Safety block on key #$keyNum (${elapsedSec}s) [$prohibitedTries/3]: ${previewText(rawError, 120)}", "WARN")
-                if (!isImageInput && availableKeys.size > 1) {
+                if (!hasInlineMedia && availableKeys.size > 1) {
                     currentKeyIndex = (currentKeyIndex + 1) % availableKeys.size
                 }
                 if (prohibitedTries >= 3) {
@@ -724,7 +780,7 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
                 } else {
                     aiLog("KEY", "Key #$keyNum (${maskKey(activeKey)}) hit 429 RPM -> cooling down 60s, rotating", "WARN")
                     store.blockKeyRpm(activeKey, seconds = 60L)
-                    if (!isImageInput && availableKeys.size > 1) {
+                    if (!hasInlineMedia && availableKeys.size > 1) {
                         currentKeyIndex = (currentKeyIndex + 1) % availableKeys.size
                     }
                     delay(4_000L)
@@ -741,7 +797,7 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
 
             // Case 5: Transient network/server error -> rotate & retry
             aiLog("WARN", "Request failed (${elapsedSec}s) on key #$keyNum: ${previewText(rawError, 160)}", "WARN")
-            if (!isImageInput && availableKeys.size > 1) {
+            if (!hasInlineMedia && availableKeys.size > 1) {
                 currentKeyIndex = (currentKeyIndex + 1) % availableKeys.size
             }
             delay(2_000L)
@@ -756,7 +812,7 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
         historyEntries: List<AutoReplyStore.StoredChatEntry>,
         senderName: String,
         userMessage: String,
-        hasInlinePhoto: Boolean,
+        inlineMediaKind: AutoReplyMediaHelper.MediaKind?,
         timezoneId: String,
     ): String {
         val tz = if (timezoneId.isNotBlank()) TimeZone.getTimeZone(timezoneId) else TimeZone.getDefault()
@@ -777,8 +833,14 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
         sb.append("Role:\n").append(role).append("\n\n")
         sb.append("Chat History:\n").append(historyText).append("\n\n")
         sb.append("User Current Message ($senderName):\n").append(userMessage)
-        if (hasInlinePhoto) {
-            sb.append("\n\n[Attached photo/snap from $senderName is included above. React naturally to what you see in the image.]")
+        when (inlineMediaKind) {
+            AutoReplyMediaHelper.MediaKind.IMAGE ->
+                sb.append("\n\n[Attached photo/snap from $senderName is included above. React naturally to what you see in the image.]")
+            AutoReplyMediaHelper.MediaKind.VIDEO ->
+                sb.append("\n\n[Attached video snap/clip from $senderName is included above. React naturally to what happens in the video.]")
+            AutoReplyMediaHelper.MediaKind.AUDIO ->
+                sb.append("\n\n[Attached voice note from $senderName is included above. Listen carefully to what they said and reply naturally in text.]")
+            null -> {}
         }
         return sb.toString()
     }
@@ -789,17 +851,19 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
         apiKey: String,
         rolePrompt: String,
         structuredPrompt: String,
-        inlinePhoto: AutoReplyMediaHelper.InlineImageData?,
+        temperature: Double,
+        inlineMedia: AutoReplyMediaHelper.InlineMediaData?,
     ): String = withTimeout(API_TIMEOUT_SECONDS * 1000L) {
         withContext(Dispatchers.IO) {
             when (provider) {
-                "gemini" -> performGeminiRequest(model, apiKey, structuredPrompt, inlinePhoto)
+                "gemini" -> performGeminiRequest(model, apiKey, structuredPrompt, temperature, inlineMedia)
                 "openai", "deepseek", "openrouter" -> performOpenAiCompatRequest(
                     provider = provider,
                     model = model,
                     apiKey = apiKey,
                     rolePrompt = rolePrompt,
                     structuredPrompt = structuredPrompt,
+                    temperature = temperature,
                 )
                 else -> throw IllegalArgumentException("Unsupported AI provider: $provider")
             }
@@ -810,14 +874,15 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
         model: String,
         apiKey: String,
         structuredPrompt: String,
-        inlinePhoto: AutoReplyMediaHelper.InlineImageData?,
+        temperature: Double,
+        inlineMedia: AutoReplyMediaHelper.InlineMediaData?,
     ): String {
         val parts = JsonArray()
-        if (inlinePhoto != null) {
+        if (inlineMedia != null) {
             parts.add(JsonObject().apply {
                 add("inline_data", JsonObject().apply {
-                    addProperty("mime_type", inlinePhoto.mimeType)
-                    addProperty("data", inlinePhoto.base64Data)
+                    addProperty("mime_type", inlineMedia.mimeType)
+                    addProperty("data", inlineMedia.base64Data)
                 })
             })
         }
@@ -839,7 +904,7 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
                 }
             })
             add("generationConfig", JsonObject().apply {
-                addProperty("temperature", 0.75)
+                addProperty("temperature", temperature)
                 addProperty("maxOutputTokens", 512)
             })
         }
@@ -894,6 +959,7 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
         apiKey: String,
         rolePrompt: String,
         structuredPrompt: String,
+        temperature: Double,
     ): String {
         val payload = JsonObject().apply {
             addProperty("model", model)
@@ -908,7 +974,7 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
                 })
             })
             addProperty("max_tokens", 512)
-            addProperty("temperature", 0.75)
+            addProperty("temperature", temperature)
         }
 
         val apiUrl = when (provider) {
@@ -966,8 +1032,9 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
             }
 
             when (contentType) {
-                ContentType.SNAP -> "[Photo/Snap]"
-                ContentType.EXTERNAL_MEDIA -> "[Gallery Photo/Media]"
+                ContentType.SNAP, ContentType.TINY_SNAP -> "[Snap]"
+                ContentType.EXTERNAL_MEDIA, ContentType.SHARE -> "[Chat Photo/Video]"
+                ContentType.NOTE -> "[Voice Note]"
                 ContentType.STORY_REPLY -> "[Story Reply]"
                 else -> ""
             }
@@ -977,10 +1044,27 @@ class AutoReply : MessagingRuleFeature("Auto Reply", MessagingRuleType.AUTO_REPL
         }
     }
 
-    private fun formatMessageForPrompt(content: String, contentType: ContentType?, hasPhoto: Boolean): String {
+    private fun formatMessageForPrompt(
+        content: String,
+        contentType: ContentType?,
+        attachedKind: AutoReplyMediaHelper.MediaKind?,
+    ): String {
         return when (contentType) {
-            ContentType.SNAP -> if (hasPhoto) "sent a photo snap" else "sent a snap ($content)"
-            ContentType.EXTERNAL_MEDIA -> if (hasPhoto) "shared a photo from gallery" else "shared media ($content)"
+            ContentType.SNAP, ContentType.TINY_SNAP -> when (attachedKind) {
+                AutoReplyMediaHelper.MediaKind.IMAGE -> "sent a photo snap"
+                AutoReplyMediaHelper.MediaKind.VIDEO -> "sent a video snap"
+                else -> "sent a snap ($content)"
+            }
+            ContentType.EXTERNAL_MEDIA, ContentType.SHARE -> when (attachedKind) {
+                AutoReplyMediaHelper.MediaKind.IMAGE -> "shared a photo in chat"
+                AutoReplyMediaHelper.MediaKind.VIDEO -> "shared a video in chat"
+                else -> "shared chat media ($content)"
+            }
+            ContentType.NOTE -> if (attachedKind == AutoReplyMediaHelper.MediaKind.AUDIO) {
+                "sent a voice note"
+            } else {
+                "sent a voice note ($content)"
+            }
             ContentType.STORY_REPLY -> "replied to your story: $content"
             else -> content
         }

@@ -1139,6 +1139,10 @@
       "name": "Repatch Reddit",
       "description": "Patch and update Reddit without uninstalling the current app first"
     },
+    "ai_auto_reply": {
+      "name": "AI Config",
+      "description": "Quickly open AI Auto Reply settings, API keys, model, and temperature"
+    },
     "file_imports": {
       "name": "File Imports",
       "description": "Import files for use in Snapchat"
@@ -2909,13 +2913,25 @@
                 "name": "Global Role / Persona",
                 "description": "Default persona prompt used for all chats unless a custom per-chat role is set from a friend's menu"
               },
+              "ai_temperature": {
+                "name": "Temperature",
+                "description": "Controls AI creativity & randomness (0.0 = strict/focused, 0.7 = balanced, 1.5-2.0 = very creative)"
+              },
               "ai_history_limit": {
                 "name": "Chat History Limit",
                 "description": "Number of recent messages remembered per chat (0 = disabled, max 50)"
               },
               "ai_reply_to_snaps": {
-                "name": "Reply to Photo Snaps (Vision)",
-                "description": "OFF = reply to text chats only. ON = also reply to incoming photo snaps & gallery images with Gemini Vision"
+                "name": "Reply to Snaps",
+                "description": "Reply to incoming camera photo & video snaps (analyzes snaps with Gemini Vision when enabled)"
+              },
+              "ai_reply_to_media": {
+                "name": "Reply to Chat Photos & Videos",
+                "description": "Reply to gallery photos, videos, and shared media sent inside chat"
+              },
+              "ai_reply_to_voice_notes": {
+                "name": "Reply to Voice Notes",
+                "description": "Listen to incoming audio voice notes with Gemini and reply naturally in chat"
               },
               "ai_min_delay_seconds": {
                 "name": "Min Reply Delay (s)",
@@ -2950,8 +2966,8 @@
                 "description": "Keep Snapchat duplex connection active in background so Auto Reply can trigger while screen is off"
               },
               "ai_notify_errors": {
-                "name": "Show Key/Error Alerts",
-                "description": "Show in-app toast alerts when an API key is invalid, rate-limited, or exhausted"
+                "name": "Local Error Toasts (Only You)",
+                "description": "Optional local toast alerts for API key/rate errors (errors are logged in AI Logging and NEVER sent to friends)"
               }
             }
           },
@@ -5824,7 +5840,8 @@
     "sort_default": "Default",
     "sort_inactive": "Inactive",
     "sort_unopened_streaks": "5-8+ Unopened",
-    "select_visible": "Select Visible",
+    "select_visible": "Select All",
+    "unselect_visible": "Unselect All",
     "clear_selection": "Clear",
     "clear_messages": "Clear Msgs",
     "remove_friends": "Remove Friends",
