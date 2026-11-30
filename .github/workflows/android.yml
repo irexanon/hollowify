@@ -1,0 +1,79 @@
+name: Build Debug APK (Manual)
+
+# Auto-build on push/PR is intentionally disabled. Run manually from the Actions tab.
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install TypeScript globally (for valdi)
+        run: npm install -g typescript
+
+      - name: Set up Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi
+
+      - name: Set up Android NDK 28.2.13676358
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME}}"
+          if [ ! -d "${SDK_ROOT}/ndk/28.2.13676358" ]; then
+            yes | "${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager" --install "ndk;28.2.13676358" >/dev/null
+          fi
+          echo "ANDROID_NDK_HOME=${SDK_ROOT}/ndk/28.2.13676358" >> "$GITHUB_ENV"
+
+      - name: Set up Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Prepare ephemeral debug keystore
+        run: |
+          if [ ! -f debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore debug.keystore \
+              -storepass android \
+              -alias androiddebugkey \
+              -keypass android \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Hollowify Debug,O=Hollowify,C=US"
+          fi
+          DEBUG_CERT_SHA256=$(keytool -exportcert -keystore debug.keystore -storepass android -alias androiddebugkey 2>/dev/null \
+            | python3 -c 'import sys, hashlib; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())')
+          echo "DEBUG_CERT_SHA256=$DEBUG_CERT_SHA256" >> "$GITHUB_ENV"
+          chmod +x native/build-native.sh gradlew 2>/dev/null || true
+
+      - name: Build Debug APK (armv8)
+        env:
+          USE_OMVLL: "false"
+        run: gradle :app:assembleArmv8Debug -PnativeAbis=arm64-v8a -PEXPECTED_CERT_SHA256="${DEBUG_CERT_SHA256}" --no-daemon
+
+      - name: Verify Native Library Packaged in APK
+        run: |
+          APK_FILE=$(ls app/build/outputs/apk/armv8/debug/*.apk | head -n 1)
+          echo "Inspecting packaged native libraries in $APK_FILE:"
+          unzip -l "$APK_FILE" | grep -E "lib/.*\.so"
+
+      - name: Upload Debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: hollowify-debug-apk
+          path: app/build/outputs/apk/armv8/debug/*.apk

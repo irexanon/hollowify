@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp"
+    android:height="32dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Left vertical pill pillar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M5.75,2.5 A2.6,2.6 0 0,1 8.35,5.1 L8.35,18.9 A2.6,2.6 0 0,1 5.75,21.5 A2.6,2.6 0 0,1 3.15,18.9 L3.15,5.1 A2.6,2.6 0 0,1 5.75,2.5 Z" />
+
+    <!-- Right vertical pill pillar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M18.25,2.5 A2.6,2.6 0 0,1 20.85,5.1 L20.85,18.9 A2.6,2.6 0 0,1 18.25,21.5 A2.6,2.6 0 0,1 15.65,18.9 L15.65,5.1 A2.6,2.6 0 0,1 18.25,2.5 Z" />
+
+    <!-- Center overlapping horizontal pill crossbar -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.62"
+        android:pathData="M8.6,9.4 L15.4,9.4 A2.6,2.6 0 0,1 18,12 A2.6,2.6 0 0,1 15.4,14.6 L8.6,14.6 A2.6,2.6 0 0,1 6,12 A2.6,2.6 0 0,1 8.6,9.4 Z" />
+</vector>
