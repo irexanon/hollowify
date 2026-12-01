@@ -70,6 +70,7 @@ class EventDispatcher(
                     methodParam.thisObject<Any>()::class.java
                 ) {
                     hook(bindMethodName, HookStage.AFTER) bindViewMethod@{ param ->
+                        if (!context.event.hasSubscribers(BindViewEvent::class)) return@bindViewMethod
                         val instance = param.thisObject<Any>()
                         val view = resolveViewMethod(instance::class.java)?.invoke(instance) as? View
                             ?: return@bindViewMethod
@@ -137,37 +138,47 @@ class EventDispatcher(
         ViewGroup::class.java.findRestrictedMethod {
             it.name == "addViewInner"
         }!!.hook(HookStage.BEFORE) { param ->
+            if (!context.event.hasSubscribers(AddViewEvent::class)) return@hook
+            val origView = param.arg<View>(0)
+            val origIndex = param.arg<Int>(1)
+            val origLayoutParams = param.arg<ViewGroup.LayoutParams>(2)
             context.event.post(
                 AddViewEvent(
                     parent = param.thisObject(),
-                    view = param.arg(0),
-                    index = param.arg(1),
-                    layoutParams = param.arg(2)
+                    view = origView,
+                    index = origIndex,
+                    layoutParams = origLayoutParams
                 ).apply {
-            adapter = param
-        }
-    ) {
-        val normalizedIndex = when {
-            index < 0 -> -1
-            index > parent.childCount -> parent.childCount
-            else -> index
-        }
-        index = normalizedIndex
-        with(param) {
-            setArg(0, view)
-            setArg(1, normalizedIndex)
-            setArg(2, layoutParams)
-        }
-        postHookEvent()
+                    adapter = param
+                }
+            ) {
+                if (view !== origView) {
+                    param.setArg(0, view)
+                }
+                if (index != origIndex) {
+                    val normalizedIndex = when {
+                        index < 0 -> -1
+                        index > parent.childCount -> parent.childCount
+                        else -> index
+                    }
+                    index = normalizedIndex
+                    param.setArg(1, normalizedIndex)
+                }
+                if (layoutParams !== origLayoutParams) {
+                    param.setArg(2, layoutParams)
+                }
+                postHookEvent()
             }
         }
 
         context.classCache.networkApi.hook("submit", HookStage.BEFORE) { param ->
+            if (!context.event.hasSubscribers(NetworkApiRequestEvent::class)) return@hook
             val request = param.arg<Any>(0)
+            val origUrl = request.getObjectField("mUrl") as String
 
             context.event.post(
                 NetworkApiRequestEvent(
-                    url = request.getObjectField("mUrl") as String,
+                    url = origUrl,
                     callback = param.arg(4),
                     uploadDataProvider = param.argNullable(5),
                     request = request,
@@ -176,12 +187,13 @@ class EventDispatcher(
                 }
             ) {
                 if (canceled) param.setResult(null)
-                request.setObjectField("mUrl", url)
+                if (url != origUrl) request.setObjectField("mUrl", url)
                 postHookEvent()
             }
         }
 
         context.classCache.message.hookConstructor(HookStage.AFTER) { param ->
+            if (!context.event.hasSubscribers(BuildMessageEvent::class)) return@hookConstructor
             context.event.post(
                 BuildMessageEvent(
                     message = Message(param.thisObject())
@@ -190,6 +202,7 @@ class EventDispatcher(
         }
 
         context.classCache.unifiedGrpcService.hook("unaryCall", HookStage.BEFORE) { param ->
+            if (!context.event.hasSubscribers(UnaryCallEvent::class)) return@hook
             val uri = param.arg<String>(0)
             val buffer = param.argNullable<ByteBuffer>(1)?.run {
                 val array = ByteArray(limit())

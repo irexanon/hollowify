@@ -20,6 +20,7 @@ import me.eternal.purrfect.core.util.hook.HookStage
 import me.eternal.purrfect.core.util.hook.Hooker
 import me.eternal.purrfect.core.util.hook.hook
 import me.eternal.purrfect.core.util.ktx.getIdentifier
+import java.util.concurrent.ConcurrentHashMap
 
 fun getChatInputBar(event: AddViewEvent): Lazy<ViewGroup?>? {
     if (!event.parent.javaClass.name.endsWith("ChatInputLayout")) return null
@@ -41,7 +42,7 @@ fun getChatInputBar(event: AddViewEvent): Lazy<ViewGroup?>? {
 }
 
 class UITweaks : Feature("UITweaks") {
-    private val identifierCache = mutableMapOf<String, Int>()
+    private val identifierCache = ConcurrentHashMap<String, Int>()
     private var loggedUnreadHintFallback = false
     private val uiElementHider by lazy { SnapchatUiElementHider(context) }
 
@@ -83,18 +84,14 @@ class UITweaks : Feature("UITweaks") {
         event: AddViewEvent,
         spotlightNavIds: Set<Int>
     ): View? {
-        val viewChain = buildList {
-            var current: View? = event.view
-            repeat(5) {
-                current ?: return@repeat
-                add(current!!)
-                current = current?.parent as? View
-            }
+        if (spotlightNavIds.isEmpty()) return null
+        var current: View? = event.view
+        repeat(5) {
+            val v = current ?: return null
+            if (v.id in spotlightNavIds) return v
+            current = v.parent as? View
         }
-
-        // Only check strictly numeric IDs to avoid expensive getResourceEntryName() calls
-        // which flood the system with 'Invalid resource ID' exceptions on obfuscated views.
-        return viewChain.firstOrNull { it.id in spotlightNavIds }
+        return null
     }
 
     private fun collectTextLabels(current: View, depth: Int = 0, maxDepth: Int = 2): List<String> {
@@ -241,55 +238,44 @@ class UITweaks : Feature("UITweaks") {
             ).filter { it != 0 }.toSet()
         }
 
+        val capriCornerRadiusDimen by lazy { getId("capri_viewfinder_default_corner_radius", "dimen") }
+        val largerCameraBtnDimen by lazy { getId("ngs_hova_nav_larger_camera_button_size", "dimen") }
+        val promotedStoryId by lazy { getId("df_promoted_story", "id") }
+        val editsContainerId by lazy { getId("edits_container", "id") }
+        val fullScreenSurfaceViewId by lazy { getId("full_screen_surface_view", "id") }
+        val sendBtnId by lazy { getId("send_btn", "id") }
+
         Resources::class.java.methods.first { it.name == "getDimensionPixelSize" }.hook(
             HookStage.AFTER,
             { isImmersiveCamera }
         ) { param ->
             val id = param.arg<Int>(0)
-            if (
-                id == getId("capri_viewfinder_default_corner_radius", "dimen") ||
-                id == getId("ngs_hova_nav_larger_camera_button_size", "dimen")
-            ) {
+            if (id != 0 && (id == capriCornerRadiusDimen || id == largerCameraBtnDimen)) {
                 param.setResult(0)
             }
         }
 
         context.event.subscribe(BindViewEvent::class, { hideStorySuggestions.isNotEmpty() }) { event ->
-            if (event.view is FrameLayout) {
-                fun removeView() {
-                    event.view.layoutParams = event.view.layoutParams?.apply {
-                        width = 0
-                        height = 0
-                    } ?: return
-                    event.view.visibility = View.GONE
-                }
+            if (event.view !is FrameLayout) return@subscribe
+            val hideSuggested = hideStorySuggestions.contains("hide_suggested_friend_stories")
+            val hideMy = hideStorySuggestions.contains("hide_my_stories")
+            if (!hideSuggested && !hideMy) return@subscribe
 
-                val viewModelString = event.prevModel.toString()
-                
-                // 1. Precise Story Suggestion Hiding (O(1) UI String Match)
-                // This replaces the dangerous SQL injection in RequerySqlite.
-                if (hideStorySuggestions.contains("hide_suggested_friend_stories")) {
-                    val isSuggestedStory = viewModelString.let {
-                        it.startsWith("StoryCarouselItemViewModel") && 
-                        (it.contains("suggested") || it.contains("mutual") || it.contains("friendOfFriend"))
-                    }
-                    if (isSuggestedStory) {
-                        removeView()
-                        return@subscribe
-                    }
-                }
+            val viewModelString = event.prevModel.toString()
+            if (!viewModelString.startsWith("StoryCarouselItemViewModel")) return@subscribe
 
-                // 2. Hide My Stories
-                val isMyStory by lazy {
-                    viewModelString.let {
-                        it.startsWith("StoryCarouselItemViewModel") && it.contains("storyId=")
-                    }
-                }
+            val shouldHide = (hideSuggested && (
+                viewModelString.contains("suggested") ||
+                viewModelString.contains("mutual") ||
+                viewModelString.contains("friendOfFriend")
+            )) || (hideMy && viewModelString.contains("storyId="))
 
-                if (hideStorySuggestions.contains("hide_my_stories") && isMyStory) {
-                    removeView()
-                    return@subscribe
-                }
+            if (shouldHide) {
+                event.view.layoutParams = event.view.layoutParams?.apply {
+                    width = 0
+                    height = 0
+                } ?: return@subscribe
+                event.view.visibility = View.GONE
             }
         }
 
@@ -298,12 +284,12 @@ class UITweaks : Feature("UITweaks") {
         }
 
         context.event.subscribe(AddViewEvent::class, {
-            blockAds || disableSpotlight || isImmersiveCamera || hiddenElements.contains("hide_unread_chat_hint")
+            blockAds || disableSpotlight || isImmersiveCamera || hiddenElements.isNotEmpty()
         }) { event ->
             val viewId = event.view.id
             val view = event.view
 
-            if (blockAds && viewId == getId("df_promoted_story", "id")) {
+            if (blockAds && viewId != View.NO_ID && viewId == promotedStoryId) {
                 hideStorySection(event)
             }
 
@@ -318,15 +304,15 @@ class UITweaks : Feature("UITweaks") {
                 }
             }
 
-            if (isImmersiveCamera) {
-                if (view.id == getId("edits_container", "id")) {
+            if (isImmersiveCamera && viewId != View.NO_ID) {
+                if (viewId == editsContainerId) {
                     Hooker.hookObjectMethod(View::class.java, view, "layout", HookStage.BEFORE) {
                         val width = it.arg(2) as Int
                         val realHeight = (width / deviceAspectRatio).toInt()
                         it.setArg(3, realHeight)
                     }
                 }
-                if (view.id == getId("full_screen_surface_view", "id")) {
+                if (viewId == fullScreenSurfaceViewId) {
                     Hooker.hookObjectMethod(View::class.java, view, "layout", HookStage.BEFORE) {
                         it.setArg(1, 1)
                         it.setArg(3, displayMetrics.heightPixels)
@@ -370,7 +356,7 @@ class UITweaks : Feature("UITweaks") {
                 }
             }
 
-            if (viewId == getId("send_btn", "id") && hiddenElements.contains("hide_post_to_story_buttons")) {
+            if (viewId != View.NO_ID && viewId == sendBtnId && hiddenElements.contains("hide_post_to_story_buttons")) {
                 // hide previous view
                 if (event.parent.childCount > 0) {
                     val lastChild = event.parent.getChildAt(event.parent.childCount - 1)

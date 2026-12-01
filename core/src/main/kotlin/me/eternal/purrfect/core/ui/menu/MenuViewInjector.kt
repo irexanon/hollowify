@@ -37,50 +37,39 @@ class MenuViewInjector : Feature("MenuViewInjector") {
 
     override fun init() {
         onNextActivityCreate(defer = true) {
-            menuMap.forEach { it.value.init() }
-
-            val hasV2ActionMenu = { true }
+            menuMap.values.forEach { it.init() }
+            val newChatActionMenu = menuMap[NewChatActionMenu::class] as NewChatActionMenu
+            val viewAddedMenus: Array<AbstractMenu> = listOfNotNull(
+                menuMap[FriendFeedInfoMenu::class],
+                menuMap[OperaContextActionMenu::class],
+                menuMap[OperaViewerIcons::class],
+            ).toTypedArray()
 
             context.event.subscribe(AddViewEvent::class) { event ->
-                menuMap.forEach { it.value.onViewAdded(event) }
-            }
-
-            context.event.subscribe(AddViewEvent::class) { event ->
-                val originalAddView: (View) -> Unit = {
-                    event.adapter.invokeOriginal(arrayOf(it, -1,
-                        FrameLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT,
-                            ViewGroup.LayoutParams.MATCH_PARENT
-                        ))
-                    )
+                for (menu in viewAddedMenus) {
+                    menu.onViewAdded(event)
                 }
 
-                val viewGroup: ViewGroup = event.parent
                 val childView: View = event.view
+                val childClassName = childView.javaClass.name
 
-                if (childView.javaClass.name.endsWith("ActionMenuChatItemContainer") && context.isDeveloper) {
+                if (context.isDeveloper && childClassName.endsWith("ActionMenuChatItemContainer")) {
                     childView.post {
-                        (event.parent.parent as ViewGroup).addView(
-                            (menuMap[NewChatActionMenu::class] as NewChatActionMenu).createDebugInfoView(context.mainActivity!!).apply {
+                        (event.parent.parent as? ViewGroup)?.addView(
+                            newChatActionMenu.createDebugInfoView(context.mainActivity ?: return@post).apply {
                                 layoutParams = FrameLayout.LayoutParams(
                                     ViewGroup.LayoutParams.MATCH_PARENT,
                                     ViewGroup.LayoutParams.WRAP_CONTENT
                                 ).apply {
                                     gravity = Gravity.TOP or Gravity.START
                                 }
-                            }, 0)
+                            }, 0
+                        )
                     }
                 }
 
-                if (childView.javaClass.name.endsWith("ChatActionMenuComponent") && hasV2ActionMenu()) {
-                    (menuMap[NewChatActionMenu::class]!! as NewChatActionMenu).handle(event)
-                    return@subscribe
-                }
-
-                if (viewGroup.javaClass.name.endsWith("ActionMenuChatItemContainer") && !hasV2ActionMenu()) {
-                    if (viewGroup.parent == null || viewGroup.parent.parent == null) return@subscribe
-                    menuMap[ChatActionMenu::class]!!.inject(viewGroup, childView, originalAddView)
-                    return@subscribe
+                if (childClassName.endsWith("ChatActionMenuComponent")) {
+                    newChatActionMenu.handle(event)
                 }
             }
         }

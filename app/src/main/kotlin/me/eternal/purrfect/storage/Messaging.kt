@@ -222,6 +222,25 @@ fun AppDatabase.getFriendInfo(userId: String): MessagingFriendInfo? {
     }
 }
 
+fun AppDatabase.getFriendsByUserIds(userIds: Collection<String>): Map<String, MessagingFriendInfo> {
+    val distinctIds = userIds.asSequence().filter { it.isNotBlank() }.distinct().toList()
+    if (distinctIds.isEmpty()) return emptyMap()
+    val result = HashMap<String, MessagingFriendInfo>(distinctIds.size)
+    distinctIds.chunked(500).forEach { chunk ->
+        val placeholders = chunk.joinToString(",") { "?" }
+        database.rawQuery(
+            "SELECT * FROM friends LEFT OUTER JOIN streaks ON friends.userId = streaks.id WHERE userId IN ($placeholders)",
+            chunk.toTypedArray()
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                val info = MessagingFriendInfo.fromCursor(cursor)
+                result[info.userId] = info
+            }
+        }
+    }
+    return result
+}
+
 fun AppDatabase.findFriend(conversationId: String): MessagingFriendInfo? {
     return database.rawQuery(
         "SELECT * FROM friends WHERE dmConversationId = ?", arrayOf(conversationId)

@@ -79,8 +79,12 @@ import java.util.*
 
 @OptIn(ExperimentalFoundationApi::class)
 class FriendFeedInfoMenu : AbstractMenu() {
+    private val dateFormatter = object : ThreadLocal<SimpleDateFormat>() {
+        override fun initialValue(): SimpleDateFormat = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ENGLISH)
+    }
+
     private fun formatDate(timestamp: Long): String? {
-        return SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.ENGLISH).format(Date(timestamp))
+        return dateFormatter.get()?.format(Date(timestamp))
     }
 
     private fun showProfileInfo(profile: FriendInfo) {

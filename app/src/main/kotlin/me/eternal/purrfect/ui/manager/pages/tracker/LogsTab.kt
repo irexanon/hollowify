@@ -45,6 +45,7 @@ import me.eternal.purrfect.common.data.MessagingFriendInfo
 import me.eternal.purrfect.common.data.TrackerEventType
 import me.eternal.purrfect.common.util.snap.BitmojiSelfie
 import me.eternal.purrfect.storage.getFriendInfo
+import me.eternal.purrfect.storage.getFriendsByUserIds
 import me.eternal.purrfect.ui.manager.components.AestheticDialog
 import me.eternal.purrfect.ui.util.ActivityLauncherHelper
 import me.eternal.purrfect.ui.util.coil.BitmojiImage
@@ -67,6 +68,7 @@ fun LogsTab(
     val coroutineScope = rememberCoroutineScope()
 
     val logs = remember { mutableStateListOf<TrackerLog>() }
+    val friendInfoCache = remember { mutableStateMapOf<String, MessagingFriendInfo?>() }
     var isLoading by remember { mutableStateOf(false) }
     var pageIndex by remember { mutableIntStateOf(0) }
     var filterType by remember { mutableStateOf(FriendTrackerManagerRoot.FilterType.USERNAME) }
@@ -131,11 +133,22 @@ fun LogsTab(
 
     suspend fun loadNewLogs() {
         withContext(Dispatchers.IO) {
-            getPaginatedLogs(pageIndex).let {
-                withContext(Dispatchers.Main) {
-                    logs.addAll(it)
-                    pageIndex += 1
+            val newLogs = getPaginatedLogs(pageIndex)
+            val missingUserIds = newLogs
+                .mapNotNull { it.userId.takeIf(String::isNotBlank) }
+                .distinct()
+                .filter { !friendInfoCache.containsKey(it) }
+            val fetchedFriends = if (missingUserIds.isNotEmpty()) {
+                context.database.getFriendsByUserIds(missingUserIds)
+            } else {
+                emptyMap()
+            }
+            withContext(Dispatchers.Main) {
+                missingUserIds.forEach { uid ->
+                    friendInfoCache[uid] = fetchedFriends[uid]
                 }
+                logs.addAll(newLogs)
+                pageIndex += 1
             }
         }
     }
@@ -718,12 +731,7 @@ fun LogsTab(
                 }
             }
             items(logs, key = { it.userId + it.id }) { log ->
-                var databaseFriend by remember { mutableStateOf<MessagingFriendInfo?>(null) }
-                LaunchedEffect(Unit) {
-                    launch(Dispatchers.IO) {
-                        databaseFriend = context.database.getFriendInfo(log.userId)
-                    }
-                }
+                val databaseFriend = friendInfoCache[log.userId]
                 val cardShape = RoundedCornerShape(18.dp)
                 Surface(
                     modifier = Modifier

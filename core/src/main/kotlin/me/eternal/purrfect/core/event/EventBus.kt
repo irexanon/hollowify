@@ -68,6 +68,8 @@ class EventBus(
         }
     }
 
+    fun hasSubscribers(event: KClass<out Event>): Boolean = subscriberSnapshots.containsKey(event)
+
     fun <T : Event> post(event: T, afterBlock: T.() -> Unit = {}): T? {
         val listeners = subscriberSnapshots[event::class] ?: return null
         event.context = context

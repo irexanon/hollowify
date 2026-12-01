@@ -43,8 +43,30 @@ enum class DatabaseType(
 class DatabaseAccess(
     private val context: ModContext
 ) {
-    private val openedDatabases = mutableMapOf<DatabaseType, SQLiteDatabase>()
-    private val openedWriteDatabases = mutableMapOf<DatabaseType, SQLiteDatabase>()
+    private val openedDatabases = ConcurrentHashMap<DatabaseType, SQLiteDatabase>()
+    private val openedWriteDatabases = ConcurrentHashMap<DatabaseType, SQLiteDatabase>()
+    private val dbOpenLock = Any()
+
+    private data class CachedEntry<T>(val value: T?, val timestampMs: Long)
+    private val friendInfoCache = ConcurrentHashMap<String, CachedEntry<FriendInfo>>()
+    private val conversationTypeCache = ConcurrentHashMap<String, CachedEntry<Int>>()
+
+    private fun <T> getOrLoadCached(
+        cache: ConcurrentHashMap<String, CachedEntry<T>>,
+        key: String,
+        ttlMs: Long,
+        maxEntries: Int = 512,
+        loader: () -> T?
+    ): T? {
+        val now = System.currentTimeMillis()
+        cache[key]?.takeIf { now - it.timestampMs < ttlMs }?.let { return it.value }
+        val loaded = loader()
+        if (cache.size >= maxEntries) {
+            cache.clear()
+        }
+        cache[key] = CachedEntry(loaded, now)
+        return loaded
+    }
 
     private val hasArroyoConversationTable by lazy {
         useDatabase(DatabaseType.ARROYO)?.performOperation {
@@ -72,29 +94,32 @@ class DatabaseAccess(
 
     private fun useDatabase(database: DatabaseType, writeMode: Boolean = false): SQLiteDatabase? {
         val cache = if (writeMode) openedWriteDatabases else openedDatabases
-        if (cache.containsKey(database) && cache[database]?.isOpen == true) {
-            return cache[database]
-        }
+        cache[database]?.takeIf { it.isOpen }?.let { return it }
 
-        val dbPath = context.androidContext.getDatabasePath(database.fileName)
-        if (!dbPath.exists()) return null
-        return runCatching {
-            SQLiteDatabase.openDatabase(
-                dbPath,
-                OpenParams.Builder()
-                    .setOpenFlags(
-                        if (writeMode) SQLiteDatabase.OPEN_READWRITE or SQLiteDatabase.ENABLE_WRITE_AHEAD_LOGGING
-                        else SQLiteDatabase.OPEN_READONLY
-                    )
-                    .setErrorHandler {
-                        context.androidContext.deleteDatabase(dbPath.absolutePath)
-                        context.softRestartApp()
-                    }.build()
-            )
-        }.onFailure {
-            context.log.error("Failed to open database ${database.fileName}!", it)
-        }.getOrNull()?.also {
-            cache[database] = it
+        return synchronized(dbOpenLock) {
+            cache[database]?.takeIf { it.isOpen }?.let { return@synchronized it }
+
+            val dbPath = context.androidContext.getDatabasePath(database.fileName)
+            if (!dbPath.exists()) return@synchronized null
+
+            runCatching {
+                SQLiteDatabase.openDatabase(
+                    dbPath,
+                    OpenParams.Builder()
+                        .setOpenFlags(
+                            if (writeMode) SQLiteDatabase.OPEN_READWRITE or SQLiteDatabase.ENABLE_WRITE_AHEAD_LOGGING
+                            else SQLiteDatabase.OPEN_READONLY
+                        )
+                        .setErrorHandler {
+                            context.androidContext.deleteDatabase(dbPath.absolutePath)
+                            context.softRestartApp()
+                        }.build()
+                )
+            }.onFailure {
+                context.log.error("Failed to open database ${database.fileName}!", it)
+            }.getOrNull()?.also {
+                cache[database] = it
+            }
         }
     }
 
@@ -164,8 +189,12 @@ class DatabaseAccess(
     }
 
     fun finalize() {
-        openedDatabases.values.forEach { it.close() }
-        openedWriteDatabases.values.forEach { it.close() }
+        friendInfoCache.clear()
+        conversationTypeCache.clear()
+        openedDatabases.values.forEach { runCatching { it.close() } }
+        openedWriteDatabases.values.forEach { runCatching { it.close() } }
+        openedDatabases.clear()
+        openedWriteDatabases.clear()
     }
 
     private fun <T : DatabaseObject> SQLiteDatabase.readDatabaseObject(
@@ -220,13 +249,15 @@ class DatabaseAccess(
     }
 
     fun getFriendInfo(userId: String): FriendInfo? {
-        return useDatabase(DatabaseType.MAIN)?.performOperation {
-            readDatabaseObject(
-                FriendInfo(),
-                "FriendWithUsername",
-                "userId = ?",
-                arrayOf(userId)
-            )
+        return getOrLoadCached(friendInfoCache, userId, ttlMs = 5_000L) {
+            useDatabase(DatabaseType.MAIN)?.performOperation {
+                readDatabaseObject(
+                    FriendInfo(),
+                    "FriendWithUsername",
+                    "userId = ?",
+                    arrayOf(userId)
+                )
+            }
         }
     }
 
@@ -330,19 +361,21 @@ class DatabaseAccess(
     }
 
     fun getConversationType(conversationId: String): Int? {
-        if (hasArroyoConversationTable || !hasArroyoUserConversationTable) {
-            return getFeedEntryByConversationId(conversationId)?.conversationType
-        }
-
-        return useDatabase(DatabaseType.ARROYO)?.performOperation {
-            safeRawQuery(
-                "SELECT conversation_type FROM user_conversation WHERE client_conversation_id = ?",
-                arrayOf(conversationId)
-            )?.use { query ->
-                if (!query.moveToFirst()) {
-                    return@performOperation null
+        return getOrLoadCached(conversationTypeCache, conversationId, ttlMs = 10_000L) {
+            if (hasArroyoConversationTable || !hasArroyoUserConversationTable) {
+                getFeedEntryByConversationId(conversationId)?.conversationType
+            } else {
+                useDatabase(DatabaseType.ARROYO)?.performOperation {
+                    safeRawQuery(
+                        "SELECT conversation_type FROM user_conversation WHERE client_conversation_id = ?",
+                        arrayOf(conversationId)
+                    )?.use { query ->
+                        if (!query.moveToFirst()) {
+                            return@performOperation null
+                        }
+                        query.getInteger("conversation_type")
+                    }
                 }
-                query.getInteger("conversation_type")
             }
         }
     }
@@ -571,42 +604,49 @@ class DatabaseAccess(
     }
 
     fun updatePinnedBestFriendStatus(userId: String, friendmoji: String) {
+        friendInfoCache.clear()
         useDatabase(DatabaseType.MAIN, writeMode = true)?.apply {
             val numberOneBestFriends = getBestFriends().filter { friend ->
                 friend.friendmojiCategories?.split(",")?.any { it.startsWith("number_one") } == true
             }
-
-            numberOneBestFriends.forEach { friendInfo ->
-                performOperation {
-                    update(
-                        "Friend",
-                        ContentValues().apply {
-                            put("friendmojiCategories", friendInfo.friendmojiCategories?.split(",")?.filter {
-                                it == "on_fire" || it == "birthday"
-                            }?.joinToString(",") ?: "")
-                            put("isPinnedBestFriend", 0)
-                        },
-                        "userId = ?",
-                        arrayOf(friendInfo.userId)
-                    )
+            val friend = getFriendInfo(userId)
+            performOperation {
+                beginTransaction()
+                try {
+                    numberOneBestFriends.forEach { friendInfo ->
+                        update(
+                            "Friend",
+                            ContentValues().apply {
+                                put("friendmojiCategories", friendInfo.friendmojiCategories?.split(",")?.filter {
+                                    it == "on_fire" || it == "birthday"
+                                }?.joinToString(",") ?: "")
+                                put("isPinnedBestFriend", 0)
+                            },
+                            "userId = ?",
+                            arrayOf(friendInfo.userId)
+                        )
+                    }
+                    if (friend != null) {
+                        update(
+                            "Friend",
+                            ContentValues().apply {
+                                put("friendmojiCategories", (friend.friendmojiCategories?.split(",") ?: listOf()).toMutableList().apply {
+                                    add(friendmoji)
+                                }.joinToString(","))
+                                put("isPinnedBestFriend", 1)
+                            },
+                            "userId = ?",
+                            arrayOf(userId)
+                        )
+                    }
+                    setTransactionSuccessful()
+                } finally {
+                    endTransaction()
                 }
             }
-
-            val friend = getFriendInfo(userId) ?: return@apply
-            performOperation {
-                update(
-                    "Friend",
-                    ContentValues().apply {
-                        put("friendmojiCategories", (friend.friendmojiCategories?.split(",") ?: listOf()).toMutableList().apply {
-                            add(friendmoji)
-                        }.joinToString(","))
-                        put("isPinnedBestFriend", 1)
-                    },
-                    "userId = ?",
-                    arrayOf(userId)
-                )
-            }
-        }?.close()
+            close()
+        }
+        friendInfoCache.clear()
     }
 
     fun getStorySnapEntry(rawSnapId: String): StorySnapEntry? {
