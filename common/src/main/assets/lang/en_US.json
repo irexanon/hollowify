@@ -1157,7 +1157,7 @@
     },
     "native_feed_manager": {
       "name": "Native Feed Manager",
-      "description": "Select users natively on the feed to clear messages, remove friends, or sort inactive streaks"
+      "description": "Select users natively on the feed to clear messages or remove friends"
     }
   },
   "features": {
@@ -5837,12 +5837,7 @@
   "native_feed_manager": {
     "title": "Native Manage",
     "selected_count": "{count} selected",
-    "sort_default": "Default",
-    "sort_inactive": "Inactive",
-    "sort_unopened_streaks": "5-8+ Unopened",
-    "select_visible": "Select All",
-    "unselect_visible": "Unselect All",
-    "clear_selection": "Clear",
+    "clear_selection": "Clear All",
     "clear_messages": "Clear Msgs",
     "remove_friends": "Remove Friends",
     "close": "Done",
