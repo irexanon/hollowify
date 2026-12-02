@@ -1,0 +1,68 @@
+name: Build & Release Debug APK (ig branch)
+
+on:
+  push:
+    branches:
+      - ig
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-debug:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Prepare debug keystore
+        run: |
+          if [ ! -f debug.keystore ] && [ -f debug.keystore.base64 ]; then
+            base64 -d debug.keystore.base64 > debug.keystore
+          fi
+
+      - name: Build Debug APK
+        run: gradle :app:assembleDebug --no-daemon
+
+      - name: Package Debug APK
+        run: |
+          RAW_APK=$(ls app/build/outputs/apk/debug/*.apk | head -n 1)
+          OUT_DIR="$RUNNER_TEMP/ig-debug-out"
+          mkdir -p "$OUT_DIR"
+          cp "$RAW_APK" "$OUT_DIR/InstaEnhancer-ig-debug.apk"
+          (cd "$OUT_DIR" && sha256sum InstaEnhancer-ig-debug.apk > SHA256SUMS.txt)
+          cat "$OUT_DIR/SHA256SUMS.txt"
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: instaenhancer-debug-apk
+          path: ${{ runner.temp }}/ig-debug-out/InstaEnhancer-ig-debug.apk
+
+      - name: Publish ig-debug Prerelease (keeps main untouched)
+        if: github.ref == 'refs/heads/ig' || github.event_name == 'workflow_dispatch'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ig-debug
+          target_commitish: ${{ github.ref_name }}
+          name: InstaEnhancer Debug (ig branch)
+          prerelease: true
+          make_latest: false
+          body: |
+            Standalone **InstaEnhancer** (`rex.insta.enhancer`) Debug APK built from branch `${{ github.ref_name }}`.
+            - Marked as prerelease (`make_latest: false`) so `main` and its release remain untouched.
+          files: |
+            ${{ runner.temp }}/ig-debug-out/InstaEnhancer-ig-debug.apk
+            ${{ runner.temp }}/ig-debug-out/SHA256SUMS.txt

@@ -1,0 +1,139 @@
+name: Release InstaEnhancer
+
+# Manual release pipeline only (auto-build on push is disabled).
+on:
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: true
+        default: 'v1.0.0'
+      version_name:
+        description: 'App versionName (e.g. 1.0.0)'
+        required: true
+        default: '1.0.0'
+      version_code:
+        description: 'App versionCode (integer, e.g. 100)'
+        required: true
+        default: '100'
+      prerelease:
+        description: 'Mark as pre-release'
+        required: false
+        type: boolean
+        default: false
+      release_notes:
+        description: 'Custom release notes (optional)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Set up Gradle 9.3.1
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.3.1'
+
+      - name: Prepare Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 -d > "$RUNNER_TEMP/release.jks"
+          fi
+          if [ ! -f debug.keystore ] && [ -f debug.keystore.base64 ]; then
+            base64 -d debug.keystore.base64 > debug.keystore
+          fi
+
+      - name: Build Release APK
+        run: |
+          gradle :app:assembleRelease \
+            -PAPP_VERSION_NAME="${{ inputs.version_name }}" \
+            -PAPP_VERSION_CODE="${{ inputs.version_code }}" \
+            --no-daemon
+
+      - name: Sign & Package APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-${ANDROID_HOME}}"
+          BUILD_TOOLS=$(ls -1 "${SDK_ROOT}/build-tools" | sort -V | tail -n 1)
+          ZIPALIGN="${SDK_ROOT}/build-tools/${BUILD_TOOLS}/zipalign"
+          APKSIGNER="${SDK_ROOT}/build-tools/${BUILD_TOOLS}/apksigner"
+
+          RAW_APK=$(ls app/build/outputs/apk/release/*.apk | head -n 1)
+          OUT_DIR="$RUNNER_TEMP/release-out"
+          mkdir -p "$OUT_DIR"
+          FINAL_APK="$OUT_DIR/InstaEnhancer-${{ inputs.tag_name }}.apk"
+
+          if [ -f "$RUNNER_TEMP/release.jks" ] && [ -n "$KEYSTORE_PASSWORD" ]; then
+            ALIGNED_APK="$RUNNER_TEMP/aligned.apk"
+            "$ZIPALIGN" -p -f 4 "$RAW_APK" "$ALIGNED_APK"
+            "$APKSIGNER" sign \
+              --ks "$RUNNER_TEMP/release.jks" \
+              --ks-key-alias "$KEY_ALIAS" \
+              --ks-pass env:KEYSTORE_PASSWORD \
+              --key-pass env:KEY_PASSWORD \
+              --v1-signing-enabled true \
+              --v2-signing-enabled true \
+              --v3-signing-enabled true \
+              --out "$FINAL_APK" \
+              "$ALIGNED_APK"
+            "$APKSIGNER" verify --verbose --print-certs "$FINAL_APK"
+            rm -f "$RUNNER_TEMP/release.jks" "$ALIGNED_APK"
+          else
+            cp "$RAW_APK" "$FINAL_APK"
+          fi
+
+          (cd "$OUT_DIR" && sha256sum "$(basename "$FINAL_APK")" > SHA256SUMS.txt)
+          cat "$OUT_DIR/SHA256SUMS.txt"
+
+      - name: Prepare Release Notes
+        env:
+          CUSTOM_NOTES: ${{ inputs.release_notes }}
+          TAG_NAME: ${{ inputs.tag_name }}
+          VERSION_NAME: ${{ inputs.version_name }}
+          VERSION_CODE: ${{ inputs.version_code }}
+        run: |
+          APK_NAME="InstaEnhancer-${TAG_NAME}.apk"
+          if [ -n "$CUSTOM_NOTES" ]; then
+            printf '%s\n' "$CUSTOM_NOTES" > "$RUNNER_TEMP/release_body.md"
+          else
+            cat <<EOF > "$RUNNER_TEMP/release_body.md"
+          ## InstaEnhancer ${TAG_NAME}
+
+          ### Highlights
+          - Standalone Instagram LSPosed module (`rex.insta.enhancer`) — version `${VERSION_NAME}` (code `${VERSION_CODE}`).
+          - Includes all Ghost Mode, Downloader, Clean Feed, Distraction-Free, Hidden UI Elements, Developer Tools, and HushGram features.
+
+          ### Installation Notes
+          1. Install `${APK_NAME}`.
+          2. Enable **InstaEnhancer** in LSPosed for Instagram, then force-stop and reopen Instagram.
+          EOF
+          fi
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag_name }}
+          name: InstaEnhancer ${{ inputs.tag_name }}
+          prerelease: ${{ inputs.prerelease }}
+          body_path: ${{ runner.temp }}/release_body.md
+          files: |
+            ${{ runner.temp }}/release-out/InstaEnhancer-${{ inputs.tag_name }}.apk
+            ${{ runner.temp }}/release-out/SHA256SUMS.txt

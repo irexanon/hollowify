@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission
+        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="29" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <queries>
+        <package android:name="com.instagram.android" />
+        <package android:name="com.instagold.android" />
+        <package android:name="com.instaflux.app" />
+        <package android:name="com.myinsta.android" />
+        <package android:name="cc.honista.app" />
+        <package android:name="com.instaprime.android" />
+        <package android:name="com.instafel.android" />
+        <package android:name="com.instadm.android" />
+        <package android:name="com.dfistagram.android" />
+        <package android:name="com.Instander.android" />
+        <package android:name="com.aero.instagram" />
+        <package android:name="com.instapro.android" />
+        <package android:name="com.instaflow.android" />
+        <package android:name="com.instagram1.android" />
+        <package android:name="com.instagram2.android" />
+        <package android:name="com.instagramclone.android" />
+        <package android:name="com.instaclone.android" />
+    </queries>
+
+    <application
+        android:usesCleartextTraffic="true"
+        android:label="@string/app_name"
+        tools:targetApi="34"
+        android:allowBackup="false"
+        android:hasFragileUserData="false"
+        android:enableOnBackInvokedCallback="true"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round">
+
+        <meta-data
+            android:name="xposedmodule"
+            android:value="true" />
+        <meta-data
+            android:name="xposeddescription"
+            android:value="InstaEnhancer — Instagram Enhancement Module" />
+        <meta-data
+            android:name="xposedminversion"
+            android:value="93" />
+        <meta-data
+            android:name="xposedsharedprefs"
+            android:value="true" />
+        <meta-data
+            android:name="xposedscope"
+            android:value="com.instagram.android,com.instagold.android,com.instaflux.app,com.myinsta.android,cc.honista.app,com.instaprime.android,com.instafel.android,com.instadm.android,com.dfistagram.android,com.Instander.android,com.aero.instagram,com.instapro.android,com.instaflow.android,com.instagram1.android,com.instagram2.android,com.instagramclone.android,com.instaclone.android" />
+
+        <activity
+            android:name=".ui.manager.MainActivity"
+            android:theme="@style/AppTheme"
+            android:launchMode="singleTask"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".instagram.InstagramJsonImportActivity"
+            android:theme="@style/AppTheme"
+            android:exported="true" />
+
+        <activity
+            android:name=".instagram.InstagramJsonExportActivity"
+            android:theme="@style/AppTheme"
+            android:exported="true" />
+
+        <service
+            android:name=".instagram.InstagramDownloadSaveService"
+            android:exported="true"
+            android:foregroundServiceType="dataSync">
+            <intent-filter>
+                <action android:name="${applicationId}.action.INSTAGRAM_DOWNLOAD_SAVE" />
+            </intent-filter>
+        </service>
+
+        <receiver
+            android:name=".instagram.InstagramDexKitScanReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="${applicationId}.action.INSTAGRAM_DEXKIT_SCAN" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".instagram.InstagramConfigBroadcastReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="${applicationId}.action.INSTAGRAM_CONFIG_REQUEST" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".instagram.InstagramFeatureUpdateReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="${applicationId}.action.INSTAGRAM_FEATURE_PREF_UPDATE" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".instagram.InstagramUiElementCaptureReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="${applicationId}.action.INSTAGRAM_UI_ELEMENT_CAPTURED" />
+            </intent-filter>
+        </receiver>
+
+        <receiver
+            android:name=".bridge.InstagramLogReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="${applicationId}.INSTAGRAM_LOG" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/provider_paths" />
+        </provider>
+
+        <provider
+            android:name=".instagram.InstagramConfigProvider"
+            android:authorities="${applicationId}.instagram.config"
+            android:exported="true" />
+
+        <provider
+            android:name=".instagram.InstagramEmojiFontProvider"
+            android:authorities="${applicationId}.instagram.emoji"
+            android:exported="true"
+            android:grantUriPermissions="true" />
+    </application>
+</manifest>
