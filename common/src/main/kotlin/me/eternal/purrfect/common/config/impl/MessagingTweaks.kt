@@ -241,6 +241,24 @@ class MessagingTweaks : ConfigContainer() {
 
     val unsaveableMessages = container("unsaveable_messages", UnsaveableMessagesConfig()) { requireRestart() }
 
+    class LockRetentionModeConfig : ConfigContainer() {
+        val targetMode = unique("target_mode", "after_viewing", "24_hours", "7_days") {
+            customOptionTranslationPath = "features.options.lock_retention_target_mode"
+            addFlags(ConfigFlag.NO_DISABLE_KEY)
+        }.apply { set("after_viewing") }
+        val snapViewingPolicy = unique("snap_viewing_policy", "disabled", "envelope", "media") {
+            customOptionTranslationPath = "features.options.lock_snap_viewing_policy"
+            addFlags(ConfigFlag.NO_DISABLE_KEY)
+        }.apply { set("disabled") }
+        val enforceOnOpen = boolean("enforce_on_open", defaultValue = true)
+        val enforceBeforeSending = boolean("enforce_before_sending", defaultValue = true)
+        val enforceOnNewFriend = boolean("enforce_on_new_friend", defaultValue = true)
+        val blockLocalChanges = boolean("block_local_changes", defaultValue = true)
+        val suppressLocalNotifications = boolean("suppress_local_notifications", defaultValue = false)
+    }
+
+    val lockRetentionMode = container("lock_retention_mode", LockRetentionModeConfig()) { requireRestart() }
+
     val preventMessageSending = multiple("prevent_message_sending", *NotificationType.getOutgoingValues().map { it.key }.toTypedArray()) {
         customOptionTranslationPath = "features.options.notifications"
     }

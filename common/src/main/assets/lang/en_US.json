@@ -1103,6 +1103,14 @@
           "blacklist": "Exclude from Hide Typing Indicator",
           "whitelist": "Hide typing indicator"
         }
+      },
+      "lock_retention_mode": {
+        "name": "Lock Disappear Rule",
+        "description": "Automatically reverts the Delete Chats rule whenever it is changed in a conversation",
+        "options": {
+          "blacklist": "Exclude from Lock Disappear Rule",
+          "whitelist": "Lock Disappear Rule"
+        }
       }
     }
   },
@@ -3137,6 +3145,40 @@
           "scheduled_send_allow_running_in_background": {
             "name": "Allow Scheduled Send to Run in Background",
             "description": "Keep scheduled messages processing while Snapchat is in the background"
+          },
+          "lock_retention_mode": {
+            "name": "Lock Disappear Rule",
+            "description": "Automatically reverts Delete Chats to your selected rule if someone changes it",
+            "properties": {
+              "target_mode": {
+                "name": "Locked Rule",
+                "description": "The Delete Chats rule to enforce automatically"
+              },
+              "snap_viewing_policy": {
+                "name": "Snap Viewing Policy",
+                "description": "Optionally lock the post-open Snap viewing mode (Envelope vs Keep/Media) alongside Delete Chats"
+              },
+              "enforce_on_open": {
+                "name": "Enforce When Opening Chat",
+                "description": "Check and revert the Delete Chats rule whenever a locked conversation is opened or synced"
+              },
+              "enforce_before_sending": {
+                "name": "Enforce Before Sending",
+                "description": "Verify and revert the rule before any message or Snap is sent if the other person changed it"
+              },
+              "enforce_on_new_friend": {
+                "name": "Auto-Apply on New Friends",
+                "description": "Automatically enforce the locked rule when a new friend or conversation is added"
+              },
+              "block_local_changes": {
+                "name": "Block Local Changes",
+                "description": "Prevent manually changing the Delete Chats or Snap viewing rule from this device in locked conversations"
+              },
+              "suppress_local_notifications": {
+                "name": "Suppress Local Notifications",
+                "description": "Hide local retention-change notifications on this device (does not suppress server status messages on the other person's device)"
+              }
+            }
           }
         }
       },
@@ -3368,6 +3410,9 @@
           },
           "unsaveable_messages": {
             "name": "Unsaveable Messages"
+          },
+          "lock_retention_mode": {
+            "name": "Lock Disappear Rule"
           }
         }
       },
@@ -4203,7 +4248,8 @@
         "e2e_encryption": "🔒 Use E2E Encryption",
         "message_logger": "📝 Message Logger",
         "auto_read": "✅ Auto Read",
-        "hide_typing_indicator": "🙈 Hide Typing Indicator"
+        "hide_typing_indicator": "🙈 Hide Typing Indicator",
+        "lock_retention_mode": "⏱️ Lock Disappear Rule"
       },
       "schedule_scheduled_for": "Scheduled for {name} in {time}",
       "schedule_sending_in": "Sending in {time}",
@@ -4776,6 +4822,21 @@
       },
       "target_language": {
         "en": "English"
+      },
+      "lock_retention_mode": {
+        "blacklist": "Blacklist mode",
+        "whitelist": "Whitelist mode",
+        "null": "Disabled"
+      },
+      "lock_retention_target_mode": {
+        "after_viewing": "After Viewing",
+        "24_hours": "24 Hours After Viewing",
+        "7_days": "7 Days After Viewing"
+      },
+      "lock_snap_viewing_policy": {
+        "disabled": "Don't Lock",
+        "envelope": "After Viewing (Envelope)",
+        "media": "Keep / Extended (Media)"
       }
     },
     "friend_notes": {

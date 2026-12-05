@@ -448,10 +448,13 @@ class DatabaseAccess(
     fun getDMOtherParticipant(conversationId: String): String? {
         dmOtherParticipantCache[conversationId]?.let { return it.orElse(null) }
 
-        val other = getConversationParticipantsRaw(conversationId)?.takeIf { it.size == 2 }?.firstOrNull { it != myUserId }
-        dmOtherParticipantCache[conversationId] = Optional.ofNullable(other)
-        if (other != null) {
-            friendDMsCache[other] = Optional.of(conversationId)
+        val rawParticipants = getConversationParticipantsRaw(conversationId) ?: return null
+        val other = rawParticipants.takeIf { it.size == 2 }?.firstOrNull { it != myUserId }
+        if (rawParticipants.isNotEmpty()) {
+            dmOtherParticipantCache[conversationId] = Optional.ofNullable(other)
+            if (other != null) {
+                friendDMsCache[other] = Optional.of(conversationId)
+            }
         }
         return other
     }

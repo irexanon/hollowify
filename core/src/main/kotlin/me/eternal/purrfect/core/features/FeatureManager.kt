@@ -97,6 +97,7 @@ class FeatureManager(
             ConfigurationOverride(),
             COFOverride(),
             UnsaveableMessages(),
+            LockRetentionMode(),
             SendOverride(),
             UnlimitedSnapViewTime(),
             BypassVideoLengthRestriction(),

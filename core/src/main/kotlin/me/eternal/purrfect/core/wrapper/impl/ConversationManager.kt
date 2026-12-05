@@ -15,7 +15,7 @@ class ConversationManager(
     val context: ModContext,
     obj: Any
 ) : AbstractWrapper(obj) {
-    private fun findMethodByName(name: String) = sequence {
+    private fun findMethodByNameOrNull(name: String) = sequence {
         var current: Class<*>? = context.classCache.conversationManager
         while (current != null && current != Any::class.java && current != Object::class.java) {
             yield(current)
@@ -23,6 +23,8 @@ class ConversationManager(
         }
     }.flatMap { clazz -> clazz.declaredMethods.asSequence() }
         .firstOrNull { it.name == name }
+
+    private fun findMethodByName(name: String) = findMethodByNameOrNull(name)
         ?: throw RuntimeException("Could not find method $name")
 
     private val updateMessageMethod by lazy { findMethodByName("updateMessage") }
@@ -38,6 +40,9 @@ class ConversationManager(
     private val dismissStreakRestore by lazy { findMethodByName("dismissStreakRestore") }
     private val reactToMessageMethod by lazy { findMethodByName("reactToMessage") }
     private val sendTypingNotificationMethod by lazy { runCatching { findMethodByName("sendTypingNotification") }.getOrNull() }
+    private val updateConversationRetentionModeMethod by lazy { findMethodByNameOrNull("updateConversationRetentionMode") }
+    private val updateConversationRetentionPolicyMethod by lazy { findMethodByNameOrNull("updateConversationRetentionPolicy") }
+    private val setSnapPostOpenViewingPolicyMethod by lazy { findMethodByNameOrNull("setSnapPostOpenViewingPolicy") }
 
 
     private fun getCallbackClass(name: String): Class<*> {
@@ -80,6 +85,21 @@ class ConversationManager(
             CallbackBuilder(getCallbackClass("FetchConversationWithMessagesCallback"))
                 .override("onFetchConversationWithMessagesComplete") { param ->
                     onSuccess(param.arg<List<*>>(1).map { Message(it) })
+                }
+                .override("onServerRequest", shouldUnhook = false) {}
+                .override("onError") {
+                    onError(it.arg<Any>(0).toString())
+                }.build()
+        )
+    }
+
+    fun fetchConversation(conversationId: String, onSuccess: (Any?) -> Unit, onError: (error: String) -> Unit) {
+        fetchConversationWithMessagesMethod.invoke(
+            instanceNonNull(),
+            conversationId.toSnapUUID().instanceNonNull(),
+            CallbackBuilder(getCallbackClass("FetchConversationWithMessagesCallback"))
+                .override("onFetchConversationWithMessagesComplete") { param ->
+                    onSuccess(param.argNullable(0))
                 }
                 .override("onServerRequest", shouldUnhook = false) {}
                 .override("onError") {
@@ -278,5 +298,136 @@ class ConversationManager(
         }.onFailure {
             onResult(it.message)
         }
+    }
+
+    fun updateConversationRetentionMode(
+        conversationId: String,
+        modeKey: String,
+        preferredUpdateSource: Any? = null,
+        currentRetentionPolicy: Any? = null,
+        onResult: CallbackResult = {}
+    ) {
+        val targetMethod = updateConversationRetentionModeMethod
+            ?: updateConversationRetentionPolicyMethod
+            ?: run {
+                onResult("Conversation retention update method not found")
+                return
+            }
+
+        val conversationUuid = conversationId.toSnapUUID().instanceNonNull()
+        val callback = CallbackBuilder(getCallbackClass("Callback"))
+            .override("onSuccess") { onResult(null) }
+            .override("onError") { onResult(it.arg<Any>(0).toString()) }
+            .build()
+
+        val desiredModeNames = when (modeKey) {
+            "24_hours" -> listOf("TWENTYFOURHOURS", "TWENTYFOURHOURSAFTERVIEWING", "24HOURS")
+            "7_days" -> listOf("SEVENDAYS", "SEVENDAYSAFTERVIEWING", "7DAYS")
+            else -> listOf("IMMEDIATE", "AFTERVIEWING", "DELETEAFTERVIEWING", "VIEWONCE")
+        }
+        val desiredReadSeconds = when (modeKey) {
+            "24_hours" -> 86_400L
+            "7_days" -> 604_800L
+            else -> 0L
+        }
+
+        val args = targetMethod.parameterTypes.mapIndexed { index, parameterType ->
+            when {
+                parameterType.isInstance(conversationUuid) -> conversationUuid
+                parameterType.isInstance(callback) -> callback
+                parameterType.name.endsWith("ConversationRetentionMode") && parameterType.isEnum -> {
+                    val constants = parameterType.enumConstants ?: emptyArray()
+                    desiredModeNames.firstNotNullOfOrNull { candidate ->
+                        constants.firstOrNull {
+                            it.toString().uppercase().replace("_", "") == candidate
+                        }
+                    } ?: throw IllegalStateException(
+                        "ConversationRetentionMode constant not found for '$modeKey' in ${constants.joinToString()}"
+                    )
+                }
+                parameterType.name.endsWith("ConversationRetentionPolicyUpdateSource") && parameterType.isEnum -> {
+                    if (preferredUpdateSource != null && parameterType.isInstance(preferredUpdateSource)) {
+                        preferredUpdateSource
+                    } else {
+                        val constants = parameterType.enumConstants ?: emptyArray()
+                        listOf("TOGGLE", "CONVERSATION_SETTINGS", "CHAT", "DEFAULT", "UNKNOWN")
+                            .firstNotNullOfOrNull { candidate ->
+                                constants.firstOrNull { it.toString().equals(candidate, ignoreCase = true) }
+                            } ?: constants.firstOrNull()
+                            ?: throw IllegalStateException("No ConversationRetentionPolicyUpdateSource enum constants")
+                    }
+                }
+                parameterType.name.endsWith("ConversationRetentionPolicy") -> {
+                    val unreadSeconds = (currentRetentionPolicy?.runCatching {
+                        getObjectField("mUnreadRetentionTimeSeconds")
+                    }?.getOrNull() as? Number)?.toLong() ?: 86_400L
+                    val sendRead = currentRetentionPolicy?.runCatching {
+                        getObjectField("mSendReadMessage")
+                    }?.getOrNull() as? Boolean ?: true
+                    val sendRelease = currentRetentionPolicy?.runCatching {
+                        getObjectField("mSendReleaseMessages")
+                    }?.getOrNull() as? Boolean ?: true
+
+                    parameterType.dataBuilder {
+                        set("mInfiniteMode", false)
+                        set("mReadRetentionTimeSeconds", desiredReadSeconds)
+                        set("mUnreadRetentionTimeSeconds", unreadSeconds)
+                        set("mSendReadMessage", sendRead)
+                        set("mSendReleaseMessages", sendRelease)
+                    } ?: throw IllegalStateException("Failed to build ConversationRetentionPolicy")
+                }
+                parameterType == Boolean::class.javaPrimitiveType || parameterType == Boolean::class.javaObjectType -> false
+                else -> throw IllegalStateException(
+                    "Unsupported ${targetMethod.name} parameter at index $index: ${parameterType.name}"
+                )
+            }
+        }.toTypedArray()
+
+        targetMethod.invoke(instanceNonNull(), *args)
+    }
+
+    fun setSnapPostOpenViewingPolicy(
+        conversationId: String,
+        policyKey: String,
+        onResult: CallbackResult = {}
+    ) {
+        val targetMethod = setSnapPostOpenViewingPolicyMethod ?: run {
+            onResult("setSnapPostOpenViewingPolicy method not found")
+            return
+        }
+
+        val conversationUuid = conversationId.toSnapUUID().instanceNonNull()
+        val callback = CallbackBuilder(getCallbackClass("Callback"))
+            .override("onSuccess") { onResult(null) }
+            .override("onError") { onResult(it.arg<Any>(0).toString()) }
+            .build()
+
+        val desiredPolicyNames = when (policyKey) {
+            "media" -> listOf("MEDIA", "KEEPINCHAT", "UNLIMITED")
+            else -> listOf("ENVELOPE", "STANDARD", "AFTERVIEWING")
+        }
+
+        val args = targetMethod.parameterTypes.mapIndexed { index, parameterType ->
+            when {
+                parameterType.isInstance(conversationUuid) -> conversationUuid
+                parameterType.isInstance(callback) -> callback
+                parameterType.name.endsWith("SnapPostOpenViewingPolicy") && parameterType.isEnum -> {
+                    val constants = parameterType.enumConstants ?: emptyArray()
+                    desiredPolicyNames.firstNotNullOfOrNull { candidate ->
+                        constants.firstOrNull {
+                            it.toString().uppercase().replace("_", "") == candidate
+                        }
+                    } ?: throw IllegalStateException(
+                        "SnapPostOpenViewingPolicy constant not found for '$policyKey' in ${constants.joinToString()}"
+                    )
+                }
+                parameterType == Boolean::class.javaPrimitiveType || parameterType == Boolean::class.javaObjectType -> false
+                else -> throw IllegalStateException(
+                    "Unsupported ${targetMethod.name} parameter at index $index: ${parameterType.name}"
+                )
+            }
+        }.toTypedArray()
+
+        targetMethod.invoke(instanceNonNull(), *args)
     }
 }
