@@ -77,6 +77,11 @@ class LockRetentionMode : MessagingRuleFeature(
 
     private val config get() = context.config.messaging.lockRetentionMode
 
+    override fun canUseRule(conversationId: String): Boolean {
+        if (config.globalState != true) return false
+        return super.canUseRule(conversationId)
+    }
+
     private fun currentTargetMode(): String = config.targetMode.getNullable() ?: "after_viewing"
     private fun currentSnapViewingPolicy(): String = config.snapViewingPolicy.getNullable() ?: "disabled"
 
@@ -684,6 +689,7 @@ class LockRetentionMode : MessagingRuleFeature(
     }
 
     override fun init() {
+        if (config.globalState != true) return
         if (context.config.rules.getRuleState(MessagingRuleType.LOCK_RETENTION_MODE) == null) return
 
         context.event.subscribe(ConversationUpdateEvent::class) { event ->

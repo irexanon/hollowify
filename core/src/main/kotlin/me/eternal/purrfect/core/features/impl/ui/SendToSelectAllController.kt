@@ -83,7 +83,7 @@ internal class SendToSelectAllController(
     )
 
     companion object {
-        private val ALLOWED_TARGET_TYPES = setOf("FRIEND", "MISCHIEF")
+        private val ALLOWED_TARGET_TYPES = setOf("FRIEND")
 
         private val SYSTEM_BLACKLIST_IDS = setOf(
             "b42f1f70-5a8b-4c53-8c25-34e7ec9e6781", // My AI
@@ -196,6 +196,12 @@ internal class SendToSelectAllController(
 
     @Volatile
     private var dbGroupsSnapshot: List<CachedRecipientMeta> = emptyList()
+
+    @Volatile
+    private var mutualFriendIdsSnapshot: Set<String> = emptySet()
+
+    @Volatile
+    private var hasLoadedMutualFriendsFromDb = false
 
     @Volatile
     private var lastDbWarmMs = 0L
@@ -974,6 +980,7 @@ internal class SendToSelectAllController(
     // =========================================================================
 
     private fun collectAllEligibleRecipients(rv: RecyclerView?): List<EligibleRecipient> {
+        ensureDbSnapshotLoaded(forceRefresh = true)
         val result = LinkedHashMap<String, EligibleRecipient>()
 
         val consumer: (Any) -> Unit = { model ->
@@ -994,7 +1001,7 @@ internal class SendToSelectAllController(
         if (adapter != null) {
             extractLinearModelsFromAdapter(adapter, consumer)
             // Source 3a: Always walk Adapter's SectionDataSource / BehaviorSubject / List backing stores
-            // additively (with putIfAbsent) so multi-section adapters never miss off-screen groups/friends
+            // additively (with putIfAbsent) so multi-section adapters never miss off-screen friends
             walkObjectForModels(adapter, depth = 0, maxDepth = MAX_WALK_DEPTH, visited = visited, consumer = consumer)
         }
 
@@ -1012,13 +1019,14 @@ internal class SendToSelectAllController(
         // Source 4: Live BindViewEvent cache for the current Send To session
         synchronized(sessionRecipients) {
             for ((dedupKey, recipient) in sessionRecipients) {
+                if (!isMutualFriendAllowed(recipient.targetType, recipient.targetId)) continue
                 result.putIfAbsent(dedupKey, recipient)
             }
         }
 
-        // Source 5: Local cache + Snapchat database (FriendWithUsername + Arroyo feed_entry groups)
-        // Synthesizes genuine Lbkk/Lhuc SendToSelectionKey instances for off-screen recipients
-        // so tapping Select All selects every friend and group immediately without scrolling.
+        // Source 5: Local cache + Snapchat database (FriendWithUsername mutual friends only)
+        // Synthesizes genuine Lbkk SendToSelectionKey instances for off-screen friends
+        // so tapping Select All selects every mutual friend immediately without scrolling.
         appendDatabaseAndCachedRecipients(result)
 
         return result.values.toList()
@@ -1425,6 +1433,7 @@ internal class SendToSelectAllController(
         if (displayName.lowercase(Locale.US) in SYSTEM_BLACKLIST_NAMES) return null
 
         val dedupKey = "$typeName:$idStr"
+        val isAllowed = isMutualFriendAllowed(typeName, idStr)
         captureLiveExemplar(
             dedupKey = dedupKey,
             targetType = typeName,
@@ -1434,8 +1443,10 @@ internal class SendToSelectAllController(
             targetIdentifier = targetIdentifier,
             enumObj = enumObj,
             enumField = enumField,
-            strField = strField
+            strField = strField,
+            recordRecipientInHistory = isAllowed
         )
+        if (!isAllowed) return null
 
         return EligibleRecipient(
             dedupKey = dedupKey,
@@ -1444,6 +1455,12 @@ internal class SendToSelectAllController(
             targetId = idStr,
             displayName = displayName
         )
+    }
+
+    private fun isMutualFriendAllowed(targetType: String, targetId: String): Boolean {
+        if (targetType != "FRIEND") return false
+        if (!hasLoadedMutualFriendsFromDb) return false
+        return targetId in mutualFriendIdsSnapshot
     }
 
     // =========================================================================
@@ -1461,10 +1478,10 @@ internal class SendToSelectAllController(
         }
     }
 
-    private fun ensureDbSnapshotLoaded() {
+    private fun ensureDbSnapshotLoaded(forceRefresh: Boolean = false) {
         loadPersistedCacheIfNeeded()
-        if (dbFriendsSnapshot.isEmpty() && dbGroupsSnapshot.isEmpty()) {
-            refreshDatabaseSnapshotIfStale(force = true)
+        if (forceRefresh || !hasLoadedMutualFriendsFromDb || dbFriendsSnapshot.isEmpty()) {
+            refreshDatabaseSnapshotIfStale(force = forceRefresh || !hasLoadedMutualFriendsFromDb)
         }
     }
 
@@ -1532,58 +1549,54 @@ internal class SendToSelectAllController(
 
     private fun refreshDatabaseSnapshotIfStale(force: Boolean) {
         val now = System.currentTimeMillis()
-        if (!force && now - lastDbWarmMs < DB_REFRESH_INTERVAL_MS && dbFriendsSnapshot.isNotEmpty()) return
+        if (!force && now - lastDbWarmMs < DB_REFRESH_INTERVAL_MS && hasLoadedMutualFriendsFromDb) return
 
         synchronized(dbLock) {
             val nowInner = System.currentTimeMillis()
-            if (!force && nowInner - lastDbWarmMs < DB_REFRESH_INTERVAL_MS && dbFriendsSnapshot.isNotEmpty()) return
+            if (!force && nowInner - lastDbWarmMs < DB_REFRESH_INTERVAL_MS && hasLoadedMutualFriendsFromDb) return
 
             val myId = runCatching { context.database.myUserId }.getOrNull()?.trim()
 
+            var friendsQuerySucceeded = false
             val friends = runCatching {
-                context.database.getAllFriends()
-                    .asSequence()
-                    .filter { f ->
-                        val uid = f.userId?.trim().orEmpty()
-                        uid.isNotEmpty() &&
-                            uid != myId &&
-                            uid.lowercase(Locale.US) !in SYSTEM_BLACKLIST_IDS &&
-                            f.friendLinkType == FriendLinkType.MUTUAL.value &&
-                            (f.addedTimestamp > 0L || f.reverseAddedTimestamp > 0L)
-                    }
-                    .mapNotNull { f ->
-                        val uid = f.userId?.trim() ?: return@mapNotNull null
-                        val name = (f.displayName?.takeIf { it.isNotBlank() }
-                            ?: f.serverDisplayName?.takeIf { it.isNotBlank() }
-                            ?: f.mutableUsername?.takeIf { it.isNotBlank() }
-                            ?: "").trim()
-                        if (name.lowercase(Locale.US) in SYSTEM_BLACKLIST_NAMES) return@mapNotNull null
-                        CachedRecipientMeta("FRIEND:$uid", "FRIEND", uid, name)
-                    }
-                    .distinctBy { it.dedupKey }
-                    .toList()
+                if (!context.database.hasMain()) {
+                    emptyList()
+                } else {
+                    val rows = context.database.getAllFriends()
+                    friendsQuerySucceeded = true
+                    rows.asSequence()
+                        .filter { f ->
+                            val uid = f.userId?.trim().orEmpty()
+                            uid.isNotEmpty() &&
+                                uid != myId &&
+                                uid.lowercase(Locale.US) !in SYSTEM_BLACKLIST_IDS &&
+                                f.friendLinkType == FriendLinkType.MUTUAL.value &&
+                                (f.addedTimestamp > 0L || f.reverseAddedTimestamp > 0L)
+                        }
+                        .mapNotNull { f ->
+                            val uid = f.userId?.trim() ?: return@mapNotNull null
+                            val name = (f.displayName?.takeIf { it.isNotBlank() }
+                                ?: f.serverDisplayName?.takeIf { it.isNotBlank() }
+                                ?: f.mutableUsername?.takeIf { it.isNotBlank() }
+                                ?: "").trim()
+                            if (name.lowercase(Locale.US) in SYSTEM_BLACKLIST_NAMES) return@mapNotNull null
+                            CachedRecipientMeta("FRIEND:$uid", "FRIEND", uid, name)
+                        }
+                        .distinctBy { it.dedupKey }
+                        .toList()
+                }
             }.getOrElse { emptyList() }
 
-            val groups = runCatching {
-                context.database.getFeedEntries(Int.MAX_VALUE)
-                    .asSequence()
-                    .filter { entry ->
-                        entry.conversationType == 1 &&
-                            !entry.key.isNullOrBlank() &&
-                            entry.key!!.trim().lowercase(Locale.US) !in SYSTEM_BLACKLIST_IDS
-                    }
-                    .mapNotNull { entry ->
-                        val gid = entry.key?.trim() ?: return@mapNotNull null
-                        val name = entry.feedDisplayName?.trim().orEmpty()
-                        if (name.lowercase(Locale.US) in SYSTEM_BLACKLIST_NAMES) return@mapNotNull null
-                        CachedRecipientMeta("MISCHIEF:$gid", "MISCHIEF", gid, name)
-                    }
-                    .distinctBy { it.dedupKey }
-                    .toList()
-            }.getOrElse { emptyList() }
-
-            if (friends.isNotEmpty()) dbFriendsSnapshot = friends
-            if (groups.isNotEmpty()) dbGroupsSnapshot = groups
+            if (friendsQuerySucceeded) {
+                val validIds = friends.mapTo(HashSet(friends.size)) { it.targetId }
+                dbFriendsSnapshot = friends
+                dbGroupsSnapshot = emptyList()
+                mutualFriendIdsSnapshot = validIds
+                hasLoadedMutualFriendsFromDb = true
+                observedRecipientHistory.entries.removeIf { (_, meta) ->
+                    meta.targetType != "FRIEND" || meta.targetId !in validIds
+                }
+            }
             lastDbWarmMs = nowInner
         }
     }
@@ -1597,7 +1610,8 @@ internal class SendToSelectAllController(
         targetIdentifier: Any,
         enumObj: Enum<*>?,
         enumField: Field?,
-        strField: Field?
+        strField: Field?,
+        recordRecipientInHistory: Boolean
     ) {
         var changed = false
         if (cachedTargetIdentifierClass == null) {
@@ -1629,11 +1643,15 @@ internal class SendToSelectAllController(
             }
         }
 
-        val prev = observedRecipientHistory.put(
-            dedupKey,
-            CachedRecipientMeta(dedupKey, targetType, targetId, displayName)
-        )
-        if (prev == null || changed) {
+        if (recordRecipientInHistory) {
+            val prev = observedRecipientHistory.put(
+                dedupKey,
+                CachedRecipientMeta(dedupKey, targetType, targetId, displayName)
+            )
+            if (prev == null || changed) {
+                schedulePersistCache()
+            }
+        } else if (changed) {
             schedulePersistCache()
         }
     }
@@ -1671,10 +1689,9 @@ internal class SendToSelectAllController(
         ensureDbSnapshotLoaded()
 
         val candidates = ArrayList<CachedRecipientMeta>(
-            dbFriendsSnapshot.size + dbGroupsSnapshot.size + observedRecipientHistory.size
+            dbFriendsSnapshot.size + observedRecipientHistory.size
         )
         candidates.addAll(dbFriendsSnapshot)
-        candidates.addAll(dbGroupsSnapshot)
         candidates.addAll(observedRecipientHistory.values)
 
         if (candidates.isEmpty()) return
@@ -1682,6 +1699,7 @@ internal class SendToSelectAllController(
         val beforeBackfill = result.size
         var addedFromCache = 0
         for (meta in candidates) {
+            if (!isMutualFriendAllowed(meta.targetType, meta.targetId)) continue
             if (result.containsKey(meta.dedupKey)) continue
             val synthesizedKey = synthesizeSelectionKey(meta) ?: continue
             if (result.putIfAbsent(
@@ -1701,8 +1719,7 @@ internal class SendToSelectAllController(
         context.log.info(
             "SendToSelectAllController: recipient collection uiLoaded=$beforeBackfill " +
                 "cacheSynthesized=$addedFromCache total=${result.size} " +
-                "(dbFriends=${dbFriendsSnapshot.size}, dbGroups=${dbGroupsSnapshot.size}, " +
-                "friendTpl=${friendKeyTemplate != null}, groupTpl=${groupKeyTemplate != null}, groupCls=${groupSelectionKeyClass != null})"
+                "(dbFriends=${dbFriendsSnapshot.size}, friendTpl=${friendKeyTemplate != null})"
         )
     }
 

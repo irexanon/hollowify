@@ -241,7 +241,7 @@ class MessagingTweaks : ConfigContainer() {
 
     val unsaveableMessages = container("unsaveable_messages", UnsaveableMessagesConfig()) { requireRestart() }
 
-    class LockRetentionModeConfig : ConfigContainer() {
+    class LockRetentionModeConfig : ConfigContainer(hasGlobalState = true) {
         val targetMode = unique("target_mode", "after_viewing", "24_hours", "7_days") {
             customOptionTranslationPath = "features.options.lock_retention_target_mode"
             addFlags(ConfigFlag.NO_DISABLE_KEY)

@@ -36,6 +36,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
@@ -67,6 +68,7 @@ import java.util.Collections
 import java.util.WeakHashMap
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.resume
+import kotlin.random.Random
 
 class NativeFeedManager : Feature("NativeFeedManager") {
     data class SelectedConversation(
@@ -677,6 +679,7 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                 }.onFailure {
                     context.log.error("NativeFeedManager failed clearing ${target.conversationId}", it)
                 }
+                delay(Random.nextLong(10L, 40L))
             }
         } finally {
             withContext(Dispatchers.Main) {
@@ -746,6 +749,7 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                 }.onFailure {
                     context.log.error("NativeFeedManager failed removing $userId", it)
                 }
+                delay(Random.nextLong(500L, 1200L))
             }
         } finally {
             withContext(Dispatchers.Main) {
