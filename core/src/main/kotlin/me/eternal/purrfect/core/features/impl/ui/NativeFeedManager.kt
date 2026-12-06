@@ -12,11 +12,14 @@ import android.view.HapticFeedbackConstants
 import android.view.View
 import android.view.ViewGroup
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -30,11 +33,16 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -50,6 +58,7 @@ import me.eternal.purrfect.core.features.Feature
 import me.eternal.purrfect.core.features.impl.experiments.AddFriendSourceSpoof
 import me.eternal.purrfect.core.features.impl.messaging.Messaging
 import me.eternal.purrfect.core.ui.CustomComposable
+import me.eternal.purrfect.core.ui.PurrfectGlassCard
 import me.eternal.purrfect.core.ui.addForegroundDrawable
 import me.eternal.purrfect.core.ui.randomTag
 import me.eternal.purrfect.core.ui.removeForegroundDrawable
@@ -58,6 +67,7 @@ import me.eternal.purrfect.core.util.hook.HookStage
 import me.eternal.purrfect.core.util.hook.hook
 import me.eternal.purrfect.core.util.hook.hookConstructor
 import me.eternal.purrfect.core.util.ktx.getObjectFieldOrNull
+import me.eternal.purrfect.core.util.ktx.isDarkTheme
 import me.eternal.purrfect.mapper.impl.FriendRelationshipChangerMapper
 import me.eternal.purrfect.mapper.impl.FriendsFeedEventDispatcherMapper
 import me.eternal.purrfect.mapper.impl.FriendsFeedSectionMapper
@@ -572,24 +582,25 @@ class NativeFeedManager : Feature("NativeFeedManager") {
             return
         }
         val density = context.resources.displayMetrics.density
+        val isDark = runCatching { view.context.isDarkTheme() }.getOrDefault(true)
         val rowRef = WeakReference(view)
         view.addForegroundDrawable(SELECTION_DRAWABLE_TAG, object : Drawable() {
             private val rowTintPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.FILL
-                color = 0x247C4DFF
+                color = if (isDark) 0x16FFFFFF else 0x121B1B1B
             }
             private val leftBarPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.FILL
-                color = 0xFF9E7BFF.toInt()
+                color = if (isDark) 0xFFE2E2E2.toInt() else 0xFF1B1B1B.toInt()
             }
             private val bitmojiShadePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.FILL
-                color = 0xB81B0F36.toInt()
+                color = if (isDark) 0xCC121212.toInt() else 0xBB1B1B1B.toInt()
             }
             private val bitmojiRingPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.STROKE
-                strokeWidth = 2.6f * density
-                color = 0xFFB388FF.toInt()
+                strokeWidth = 2.4f * density
+                color = if (isDark) 0xFFE2E2E2.toInt() else 0xFF1B1B1B.toInt()
             }
             private val checkStrokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.STROKE
@@ -608,7 +619,7 @@ class NativeFeedManager : Feature("NativeFeedManager") {
 
                 val isRtl = target.layoutDirection == View.LAYOUT_DIRECTION_RTL
 
-                // 1. Subtle full-row selection wash + crisp start-edge accent bar
+                // 1. Subtle monochrome row selection wash + crisp start-edge accent bar
                 val inset = 2f * density
                 canvas.drawRoundRect(
                     RectF(inset, inset, vw - inset, vh - inset),
@@ -624,7 +635,7 @@ class NativeFeedManager : Feature("NativeFeedManager") {
                 }
                 canvas.drawRoundRect(barRect, barW, barW, leftBarPaint)
 
-                // 2. Prominent dark-purple shade + glowing ring + bold checkmark directly over the Bitmoji avatar
+                // 2. Monochrome obsidian shade + crisp ring + bold checkmark directly over the Bitmoji avatar
                 val (cx, cy, radius) = findBitmojiCircleInRow(target, density)
                 canvas.drawCircle(cx, cy, radius, bitmojiShadePaint)
                 canvas.drawCircle(cx, cy, radius, bitmojiRingPaint)
@@ -808,191 +819,236 @@ class NativeFeedManager : Feature("NativeFeedManager") {
             val progressText = actionProgressText
             val confirmType = activeConfirmDialog
 
+            val dangerColor = if (skin.isDark) Color(0xFFFF6B6B) else Color(0xFFC62828)
+
             AnimatedVisibility(
                 visible = isSelectionMode,
-                enter = slideInVertically { it / 2 } + fadeIn(),
+                enter = slideInVertically(animationSpec = spring(dampingRatio = 0.85f, stiffness = 420f)) { it / 2 } + fadeIn(),
                 exit = slideOutVertically { it / 2 } + fadeOut(),
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    .padding(horizontal = 10.dp, vertical = 12.dp)
+                    .padding(horizontal = 12.dp, vertical = 12.dp)
             ) {
+                val dockShape = RoundedCornerShape(24.dp)
                 Surface(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .widthIn(max = 520.dp),
-                    shape = RoundedCornerShape(22.dp),
+                        .widthIn(max = 520.dp)
+                        .shadow(
+                            elevation = 18.dp,
+                            shape = dockShape,
+                            spotColor = skin.glowPrimary.copy(alpha = 0.16f),
+                            ambientColor = skin.glowSecondary.copy(alpha = 0.12f)
+                        ),
+                    shape = dockShape,
                     color = skin.cardOverlayColor,
                     contentColor = skin.textPrimary,
-                    shadowElevation = 14.dp,
-                    border = BorderStroke(1.dp, skin.glassBorder.copy(alpha = 0.75f))
+                    tonalElevation = 0.dp,
+                    shadowElevation = 0.dp,
+                    border = BorderStroke(1.dp, skin.glassBorder.copy(alpha = 0.85f))
                 ) {
-                    Column(
+                    Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .padding(horizontal = 12.dp, vertical = 10.dp),
-                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                            .background(
+                                Brush.verticalGradient(
+                                    listOf(skin.glassSpecular, Color.Transparent)
+                                )
+                            )
                     ) {
-                        // Compact Header Row: Selected Count + Clear All + Close
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        Column(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 14.dp, vertical = 12.dp),
+                            verticalArrangement = Arrangement.spacedBy(10.dp)
                         ) {
+                            // Hollowify Header Row: Icon Badge + Count/Subtitle + Clear All Pill + Done
                             Row(
+                                modifier = Modifier.fillMaxWidth(),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                modifier = Modifier.weight(1f)
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
                             ) {
-                                Surface(
-                                    shape = CircleShape,
-                                    color = Color(0xFF7C4DFF).copy(alpha = 0.22f),
-                                    border = BorderStroke(1.dp, Color(0xFF9E7BFF).copy(alpha = 0.6f))
+                                Box(
+                                    modifier = Modifier
+                                        .size(34.dp)
+                                        .clip(RoundedCornerShape(11.dp))
+                                        .background(skin.glassSurface)
+                                        .border(1.dp, skin.glassBorder.copy(alpha = 0.85f), RoundedCornerShape(11.dp)),
+                                    contentAlignment = Alignment.Center
                                 ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(5.dp)
+                                    Icon(
+                                        imageVector = Icons.Default.Checklist,
+                                        contentDescription = null,
+                                        tint = skin.glowPrimary,
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
+
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "$count selected",
+                                        fontSize = 14.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = skin.textPrimary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                    val subtitleText = when {
+                                        processing && progressText.isNotBlank() -> progressText
+                                        count == 0 -> tr.getOrNull("native_feed_manager.shortcuts_hint")
+                                            ?: "Tap chats to select"
+                                        groupSelectedCount > 0 -> "$dmSelectedCount friend(s) • $groupSelectedCount group(s)"
+                                        else -> "$dmSelectedCount friend(s) ready"
+                                    }
+                                    Text(
+                                        text = subtitleText,
+                                        fontSize = 11.5.sp,
+                                        color = skin.textSecondary,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+
+                                if (count > 0) {
+                                    Surface(
+                                        onClick = { if (!processing) clearAllSelections() },
+                                        enabled = !processing,
+                                        shape = CircleShape,
+                                        color = skin.glassSurface,
+                                        border = BorderStroke(1.dp, skin.glassBorder.copy(alpha = 0.85f)),
+                                        modifier = Modifier
+                                            .heightIn(min = 36.dp)
+                                            .testTag("native_feed_manager_clear_all_button")
                                     ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Checklist,
-                                            contentDescription = null,
-                                            tint = Color(0xFFB39DDB),
-                                            modifier = Modifier.size(15.dp)
-                                        )
-                                        Text(
-                                            text = "$count selected",
-                                            fontSize = 12.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            color = skin.textPrimary
-                                        )
+                                        Box(
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                            contentAlignment = Alignment.Center
+                                        ) {
+                                            Text(
+                                                text = tr.getOrNull("native_feed_manager.clear_selection") ?: "Clear All",
+                                                fontSize = 11.5.sp,
+                                                fontWeight = FontWeight.SemiBold,
+                                                color = skin.textPrimary,
+                                                maxLines = 1
+                                            )
+                                        }
                                     }
                                 }
-                                if (processing && progressText.isNotBlank()) {
-                                    Text(
-                                        text = progressText,
-                                        fontSize = 11.sp,
-                                        color = skin.textSecondary,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                } else if (count == 0) {
-                                    Text(
-                                        text = tr.getOrNull("native_feed_manager.shortcuts_hint")
-                                            ?: "Tap chats to select",
-                                        fontSize = 11.sp,
-                                        color = skin.textSecondary,
-                                        maxLines = 1,
-                                        overflow = TextOverflow.Ellipsis
-                                    )
-                                }
-                            }
 
-                            if (count > 0) {
                                 Surface(
-                                    onClick = { if (!processing) clearAllSelections() },
+                                    onClick = { if (!processing) exitSelectionMode() },
                                     enabled = !processing,
                                     shape = CircleShape,
                                     color = skin.glassSurface,
-                                    border = BorderStroke(1.dp, skin.glassBorder.copy(alpha = 0.65f))
+                                    border = BorderStroke(1.dp, skin.glassBorder.copy(alpha = 0.85f)),
+                                    modifier = Modifier
+                                        .minimumInteractiveComponentSize()
+                                        .testTag("native_feed_manager_close_button")
                                 ) {
-                                    Text(
-                                        text = tr.getOrNull("native_feed_manager.clear_selection") ?: "Clear All",
-                                        fontSize = 11.5.sp,
-                                        fontWeight = FontWeight.SemiBold,
-                                        color = skin.textPrimary,
-                                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-                                    )
+                                    Box(
+                                        modifier = Modifier.size(36.dp),
+                                        contentAlignment = Alignment.Center
+                                    ) {
+                                        Icon(
+                                            imageVector = Icons.Default.Close,
+                                            contentDescription = tr.getOrNull("native_feed_manager.close") ?: "Done",
+                                            tint = skin.textPrimary,
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
                                 }
                             }
 
-                            IconButton(
-                                onClick = { if (!processing) exitSelectionMode() },
-                                modifier = Modifier.size(36.dp)
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Close,
-                                    contentDescription = tr.getOrNull("native_feed_manager.close") ?: "Done",
-                                    tint = skin.textPrimary,
-                                    modifier = Modifier.size(18.dp)
+                            if (processing) {
+                                LinearProgressIndicator(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .height(3.dp)
+                                        .clip(CircleShape),
+                                    color = skin.glowPrimary,
+                                    trackColor = skin.glassBorder.copy(alpha = 0.35f)
                                 )
                             }
-                        }
 
-                        if (processing) {
-                            LinearProgressIndicator(
+                            // Primary Action Buttons: Clear Messages & Remove Friends
+                            Row(
                                 modifier = Modifier.fillMaxWidth(),
-                                color = Color(0xFF9E7BFF),
-                                trackColor = skin.glassBorder.copy(alpha = 0.3f)
-                            )
-                        }
-
-                        // Primary Action Buttons: Clear Messages & Remove Friends
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            Button(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 44.dp),
-                                enabled = !processing && count > 0,
-                                onClick = { activeConfirmDialog = ConfirmActionType.CLEAR_MESSAGES },
-                                shape = RoundedCornerShape(14.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = skin.glassSurface,
-                                    contentColor = skin.textPrimary
-                                )
+                                horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
-                                Icon(
-                                    imageVector = Icons.Default.DeleteSweep,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(17.dp)
-                                )
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = tr.getOrNull("native_feed_manager.clear_messages") ?: "Clear Msgs",
-                                    fontSize = 12.5.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
-                            }
+                                Button(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .heightIn(min = 48.dp)
+                                        .testTag("native_feed_manager_clear_msgs_button"),
+                                    enabled = !processing && count > 0,
+                                    onClick = { activeConfirmDialog = ConfirmActionType.CLEAR_MESSAGES },
+                                    shape = RoundedCornerShape(14.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = skin.glowPrimary,
+                                        contentColor = skin.primaryButtonText,
+                                        disabledContainerColor = skin.glassSurface,
+                                        disabledContentColor = skin.textSecondary.copy(alpha = 0.45f)
+                                    )
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.DeleteSweep,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(17.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        text = tr.getOrNull("native_feed_manager.clear_messages") ?: "Clear Msgs",
+                                        fontSize = 12.5.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
 
-                            Button(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 44.dp),
-                                enabled = !processing && count > 0,
-                                onClick = {
-                                    if (dmSelectedCount == 0) {
-                                        context.shortToast(
-                                            tr.getOrNull("native_feed_manager.no_dm_selected_toast")
-                                                ?: "Only 1:1 friends can be removed (groups skipped)"
-                                        )
-                                    } else {
-                                        activeConfirmDialog = ConfirmActionType.REMOVE_FRIENDS
-                                    }
-                                },
-                                shape = RoundedCornerShape(14.dp),
-                                colors = ButtonDefaults.buttonColors(
-                                    containerColor = Color(0xFFB71C1C).copy(alpha = 0.85f),
-                                    contentColor = Color.White
-                                )
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.PersonRemove,
-                                    contentDescription = null,
-                                    modifier = Modifier.size(17.dp)
-                                )
-                                Spacer(modifier = Modifier.width(6.dp))
-                                Text(
-                                    text = tr.getOrNull("native_feed_manager.remove_friends") ?: "Remove Friends",
-                                    fontSize = 12.5.sp,
-                                    fontWeight = FontWeight.SemiBold,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis
-                                )
+                                val removeEnabled = !processing && count > 0
+                                OutlinedButton(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .heightIn(min = 48.dp)
+                                        .testTag("native_feed_manager_remove_friends_button"),
+                                    enabled = removeEnabled,
+                                    onClick = {
+                                        if (dmSelectedCount == 0) {
+                                            context.shortToast(
+                                                tr.getOrNull("native_feed_manager.no_dm_selected_toast")
+                                                    ?: "Only 1:1 friends can be removed (groups skipped)"
+                                            )
+                                        } else {
+                                            activeConfirmDialog = ConfirmActionType.REMOVE_FRIENDS
+                                        }
+                                    },
+                                    shape = RoundedCornerShape(14.dp),
+                                    border = BorderStroke(
+                                        1.dp,
+                                        if (removeEnabled) dangerColor.copy(alpha = 0.48f) else skin.glassBorder.copy(alpha = 0.45f)
+                                    ),
+                                    colors = ButtonDefaults.outlinedButtonColors(
+                                        containerColor = if (removeEnabled) dangerColor.copy(alpha = 0.14f) else skin.glassSurface,
+                                        contentColor = dangerColor,
+                                        disabledContainerColor = skin.glassSurface,
+                                        disabledContentColor = skin.textSecondary.copy(alpha = 0.45f)
+                                    )
+                                ) {
+                                    Icon(
+                                        imageVector = Icons.Default.PersonRemove,
+                                        contentDescription = null,
+                                        modifier = Modifier.size(17.dp)
+                                    )
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text(
+                                        text = tr.getOrNull("native_feed_manager.remove_friends") ?: "Remove Friends",
+                                        fontSize = 12.5.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
                             }
                         }
                     }
@@ -1000,87 +1056,139 @@ class NativeFeedManager : Feature("NativeFeedManager") {
             }
 
             if (confirmType != null) {
-                AlertDialog(
-                    onDismissRequest = { activeConfirmDialog = null },
-                    containerColor = skin.cardOverlayColor,
-                    titleContentColor = skin.textPrimary,
-                    textContentColor = skin.textSecondary,
-                    title = {
-                        Text(
-                            text = when (confirmType) {
-                                ConfirmActionType.CLEAR_MESSAGES ->
-                                    tr.getOrNull("native_feed_manager.confirm_clear_title") ?: "Clear Messages"
-                                ConfirmActionType.REMOVE_FRIENDS ->
-                                    tr.getOrNull("native_feed_manager.confirm_remove_title") ?: "Remove Friends"
-                            },
-                            fontWeight = FontWeight.Bold
-                        )
-                    },
-                    text = {
-                        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text(
-                                text = when (confirmType) {
-                                    ConfirmActionType.CLEAR_MESSAGES ->
-                                        "Clear your messages in $count selected chat(s)?"
-                                    ConfirmActionType.REMOVE_FRIENDS ->
-                                        "Remove $dmSelectedCount selected friend(s)?" +
-                                            if (groupSelectedCount > 0) " ($groupSelectedCount group(s) will be skipped)" else ""
-                                }
-                            )
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.SpaceBetween
+                val isRemoveAction = confirmType == ConfirmActionType.REMOVE_FRIENDS
+                Dialog(onDismissRequest = { activeConfirmDialog = null }) {
+                    PurrfectGlassCard(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .widthIn(max = 420.dp),
+                        title = when (confirmType) {
+                            ConfirmActionType.CLEAR_MESSAGES ->
+                                tr.getOrNull("native_feed_manager.confirm_clear_title") ?: "Clear Messages"
+                            ConfirmActionType.REMOVE_FRIENDS ->
+                                tr.getOrNull("native_feed_manager.confirm_remove_title") ?: "Remove Friends"
+                        },
+                        subtitle = if (isRemoveAction) {
+                            "$dmSelectedCount friend(s) selected"
+                        } else {
+                            "$count chat(s) selected"
+                        },
+                        icon = if (isRemoveAction) Icons.Default.PersonRemove else Icons.Default.DeleteSweep
+                    ) {
+                        Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = skin.glassSurface,
+                                border = BorderStroke(1.dp, skin.glassBorder.copy(alpha = 0.7f))
                             ) {
                                 Text(
-                                    text = tr.getOrNull("native_feed_manager.also_clear_from_feed")
-                                        ?: "Also clear from feed",
+                                    text = when (confirmType) {
+                                        ConfirmActionType.CLEAR_MESSAGES ->
+                                            "Clear your messages in $count selected chat(s)?"
+                                        ConfirmActionType.REMOVE_FRIENDS ->
+                                            "Remove $dmSelectedCount selected friend(s)?" +
+                                                if (groupSelectedCount > 0) " ($groupSelectedCount group(s) will be skipped)" else ""
+                                    },
                                     fontSize = 13.sp,
-                                    color = skin.textPrimary
-                                )
-                                Checkbox(
-                                    checked = alsoClearFromFeed,
-                                    onCheckedChange = { alsoClearFromFeed = it }
+                                    color = skin.textSecondary,
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .padding(horizontal = 12.dp, vertical = 10.dp)
                                 )
                             }
-                        }
-                    },
-                    confirmButton = {
-                        Button(
-                            onClick = {
-                                val targets = selectedConversations.values.toList()
-                                val clearFeed = alsoClearFromFeed
-                                val actionToRun = confirmType
-                                activeConfirmDialog = null
-                                context.coroutineScope.launch(Dispatchers.IO) {
-                                    when (actionToRun) {
-                                        ConfirmActionType.CLEAR_MESSAGES ->
-                                            executeClearMessages(targets, clearFeed)
-                                        ConfirmActionType.REMOVE_FRIENDS ->
-                                            executeRemoveFriends(targets)
-                                    }
+
+                            Surface(
+                                onClick = { alsoClearFromFeed = !alsoClearFromFeed },
+                                shape = RoundedCornerShape(14.dp),
+                                color = skin.glassSurface,
+                                border = BorderStroke(1.dp, skin.glassBorder.copy(alpha = 0.7f)),
+                                modifier = Modifier.testTag("native_feed_manager_also_clear_switch")
+                            ) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .heightIn(min = 48.dp)
+                                        .padding(horizontal = 12.dp, vertical = 6.dp),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween
+                                ) {
+                                    Text(
+                                        text = tr.getOrNull("native_feed_manager.also_clear_from_feed")
+                                            ?: "Also clear from feed",
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Medium,
+                                        color = skin.textPrimary
+                                    )
+                                    Switch(
+                                        checked = alsoClearFromFeed,
+                                        onCheckedChange = { alsoClearFromFeed = it },
+                                        colors = SwitchDefaults.colors(
+                                            checkedThumbColor = skin.primaryButtonText,
+                                            checkedTrackColor = skin.glowPrimary,
+                                            uncheckedThumbColor = skin.textSecondary,
+                                            uncheckedTrackColor = skin.cardOverlayColor,
+                                            uncheckedBorderColor = skin.glassBorder
+                                        )
+                                    )
                                 }
-                            },
-                            colors = ButtonDefaults.buttonColors(
-                                containerColor = if (confirmType == ConfirmActionType.REMOVE_FRIENDS) {
-                                    Color(0xFFD32F2F)
-                                } else {
-                                    Color(0xFF7C4DFF)
-                                },
-                                contentColor = Color.White
-                            )
-                        ) {
-                            Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
-                            Spacer(modifier = Modifier.width(4.dp))
-                            Text("Confirm")
-                        }
-                    },
-                    dismissButton = {
-                        TextButton(onClick = { activeConfirmDialog = null }) {
-                            Text("Cancel", color = skin.textPrimary)
+                            }
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp)
+                            ) {
+                                OutlinedButton(
+                                    onClick = { activeConfirmDialog = null },
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .heightIn(min = 48.dp)
+                                        .testTag("native_feed_manager_cancel_button"),
+                                    shape = RoundedCornerShape(14.dp),
+                                    border = BorderStroke(1.dp, skin.glassBorder.copy(alpha = 0.85f)),
+                                    colors = ButtonDefaults.outlinedButtonColors(
+                                        containerColor = skin.glassSurface,
+                                        contentColor = skin.textPrimary
+                                    )
+                                ) {
+                                    Text("Cancel", fontWeight = FontWeight.SemiBold)
+                                }
+
+                                Button(
+                                    onClick = {
+                                        val targets = selectedConversations.values.toList()
+                                        val clearFeed = alsoClearFromFeed
+                                        val actionToRun = confirmType
+                                        activeConfirmDialog = null
+                                        context.coroutineScope.launch(Dispatchers.IO) {
+                                            when (actionToRun) {
+                                                ConfirmActionType.CLEAR_MESSAGES ->
+                                                    executeClearMessages(targets, clearFeed)
+                                                ConfirmActionType.REMOVE_FRIENDS ->
+                                                    executeRemoveFriends(targets)
+                                            }
+                                        }
+                                    },
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .heightIn(min = 48.dp)
+                                        .testTag("native_feed_manager_confirm_button"),
+                                    shape = RoundedCornerShape(14.dp),
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = if (isRemoveAction) Color(0xFFD32F2F) else skin.glowPrimary,
+                                        contentColor = if (isRemoveAction) Color.White else skin.primaryButtonText
+                                    )
+                                ) {
+                                    Icon(Icons.Default.Check, contentDescription = null, modifier = Modifier.size(16.dp))
+                                    Spacer(modifier = Modifier.width(6.dp))
+                                    Text("Confirm", fontWeight = FontWeight.Bold)
+                                }
+                            }
                         }
                     }
-                )
+                }
             }
         }
 
