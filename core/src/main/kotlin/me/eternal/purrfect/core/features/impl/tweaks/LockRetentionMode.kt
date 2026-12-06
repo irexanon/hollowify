@@ -10,6 +10,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withTimeoutOrNull
 import me.eternal.purrfect.common.data.ContentType
+import me.eternal.purrfect.common.data.FriendLinkType
+import me.eternal.purrfect.common.data.MessageState
 import me.eternal.purrfect.common.data.MessagingRuleType
 import me.eternal.purrfect.core.event.events.impl.ConversationUpdateEvent
 import me.eternal.purrfect.core.event.events.impl.NetworkApiRequestEvent
@@ -22,10 +24,12 @@ import me.eternal.purrfect.core.util.hook.findRestrictedMethod
 import me.eternal.purrfect.core.util.hook.hook
 import me.eternal.purrfect.core.util.ktx.getObjectFieldOrNull
 import me.eternal.purrfect.core.wrapper.impl.ConversationManager
+import me.eternal.purrfect.core.wrapper.impl.Message
 import me.eternal.purrfect.core.wrapper.impl.SnapUUID
 import me.eternal.purrfect.mapper.impl.CallbackMapper
 import java.io.InputStreamReader
 import java.util.ArrayDeque
+import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.resume
 
@@ -40,6 +44,7 @@ class LockRetentionMode : MessagingRuleFeature(
 
         private const val REVERT_DEBOUNCE_DELAY_MS = 350L
         private const val PER_CONVERSATION_COOLDOWN_MS = 5_000L
+        private const val GLOBAL_REVERT_MIN_GAP_MS = 650L
         private const val BURST_WINDOW_MS = 60_000L
         private const val MAX_REVERTS_PER_WINDOW = 5
         private const val BURST_BACKOFF_MS = 60_000L
@@ -48,6 +53,15 @@ class LockRetentionMode : MessagingRuleFeature(
         private const val PRE_SEND_FETCH_TIMEOUT_MS = 1_800L
         private const val PRE_SEND_UPDATE_TIMEOUT_MS = 2_500L
         private const val NEW_FRIEND_CONV_DELAY_MS = 1_200L
+        private const val CLOCK_SKEW_GRACE_MS = 120_000L
+        private const val MAX_SEEN_TRIGGER_MESSAGE_IDS = 500
+
+        private val SYSTEM_BLACKLIST_IDS = setOf(
+            "b42f1f70-5a8b-4c53-8c25-34e7ec9e6781", // My AI
+            "84ee8839-3911-492d-8b94-72dd80f3713a", // Team Snapchat
+            "myai",
+            "teamsnapchat"
+        )
     }
 
     private data class ConversationPolicySnapshot(
@@ -64,6 +78,9 @@ class LockRetentionMode : MessagingRuleFeature(
     private val isInternalRevertCall = ThreadLocal.withInitial { false }
     @Volatile
     private var capturedUpdateSource: Any? = null
+    @Volatile
+    private var lastGlobalRevertAtMs: Long = 0L
+    private val sessionStartTimeMs: Long = System.currentTimeMillis()
 
     private val inFlightConversations = ConcurrentHashMap.newKeySet<String>()
     private val lastRevertAttemptMs = ConcurrentHashMap<String, Long>()
@@ -71,15 +88,110 @@ class LockRetentionMode : MessagingRuleFeature(
     private val backoffUntilMs = ConcurrentHashMap<String, Long>()
     private val knownConversationStates = ConcurrentHashMap<String, ConversationPolicySnapshot>()
 
-    private val knownFriendUserIds = ConcurrentHashMap.newKeySet<String>()
+    private val knownMutualFriendUserIds = ConcurrentHashMap.newKeySet<String>()
+    private val recentlyConfirmedMutualUserIds = ConcurrentHashMap.newKeySet<String>()
+    private val conversationToFriendUserIdCache = ConcurrentHashMap<String, String>()
+    private val seenIncomingMessageIds = LinkedHashSet<Long>()
     @Volatile
     private var friendBaselineInitialized = false
 
     private val config get() = context.config.messaging.lockRetentionMode
 
+    private fun resolveDMOtherUserId(conversationId: String): String? {
+        conversationToFriendUserIdCache[conversationId]?.let { cached ->
+            val convType = runCatching { context.database.getConversationType(conversationId) }.getOrNull()
+            if (convType == 1) {
+                conversationToFriendUserIdCache.remove(conversationId)
+                return null
+            }
+            return cached
+        }
+        val convType = runCatching { context.database.getConversationType(conversationId) }.getOrNull()
+        if (convType == 1) return null
+        val otherUserId = runCatching { context.database.getDMOtherParticipant(conversationId) }.getOrNull()
+            ?.trim()
+            ?.takeIf { it.isNotEmpty() }
+            ?: return null
+        conversationToFriendUserIdCache[conversationId] = otherUserId
+        return otherUserId
+    }
+
+    private fun isMutualFriendConversation(conversationId: String): Boolean {
+        val myId = runCatching { context.database.myUserId }.getOrNull()?.trim()
+        val otherUserId = resolveDMOtherUserId(conversationId) ?: return false
+        if (!myId.isNullOrEmpty() && otherUserId.equals(myId, ignoreCase = true)) return false
+        if (otherUserId.lowercase(Locale.US) in SYSTEM_BLACKLIST_IDS) return false
+
+        val friendInfo = runCatching { context.database.getFriendInfo(otherUserId) }.getOrNull()
+        if (friendInfo != null) {
+            val isMutual = friendInfo.friendLinkType == FriendLinkType.MUTUAL.value &&
+                (friendInfo.addedTimestamp > 0L || friendInfo.reverseAddedTimestamp > 0L)
+            if (isMutual) {
+                knownMutualFriendUserIds.add(otherUserId)
+                recentlyConfirmedMutualUserIds.remove(otherUserId)
+            } else {
+                knownMutualFriendUserIds.remove(otherUserId)
+                recentlyConfirmedMutualUserIds.remove(otherUserId)
+            }
+            return isMutual
+        }
+
+        return otherUserId in recentlyConfirmedMutualUserIds
+    }
+
+    private fun isConversationCurrentlyOpen(conversationId: String): Boolean {
+        return runCatching {
+            context.feature(Messaging::class).openedConversationUUID?.toString() == conversationId
+        }.getOrDefault(false)
+    }
+
+    private fun hasFreshIncomingMessageOrSnap(messages: List<Message>): Boolean {
+        if (messages.isEmpty()) return false
+        val myId = runCatching { context.database.myUserId }.getOrNull()?.trim()
+        var foundTrigger = false
+
+        for (message in messages) {
+            val senderId = message.senderId?.toString()?.trim() ?: continue
+            if (!myId.isNullOrEmpty() && senderId.equals(myId, ignoreCase = true)) continue
+            if (message.messageState != MessageState.COMMITTED) continue
+
+            val contentType = message.messageContent?.contentType
+            if (contentType == null || contentType == ContentType.STATUS) continue
+
+            val alreadyOpenedByMe = !myId.isNullOrEmpty() &&
+                message.messageMetadata?.openedBy?.any { it.toString().equals(myId, ignoreCase = true) } == true
+            if (alreadyOpenedByMe) continue
+
+            val createdAt = message.messageMetadata?.createdAt ?: 0L
+            if (createdAt > 0L && createdAt < sessionStartTimeMs - CLOCK_SKEW_GRACE_MS) continue
+
+            val messageId = message.messageDescriptor?.messageId
+            if (messageId != null) {
+                val isNewMessage = synchronized(seenIncomingMessageIds) {
+                    if (seenIncomingMessageIds.contains(messageId)) {
+                        false
+                    } else {
+                        if (seenIncomingMessageIds.size >= MAX_SEEN_TRIGGER_MESSAGE_IDS) {
+                            val oldest = seenIncomingMessageIds.firstOrNull()
+                            if (oldest != null) seenIncomingMessageIds.remove(oldest)
+                        }
+                        seenIncomingMessageIds.add(messageId)
+                        true
+                    }
+                }
+                if (!isNewMessage) continue
+            }
+
+            foundTrigger = true
+        }
+
+        return foundTrigger
+    }
+
     override fun canUseRule(conversationId: String): Boolean {
         if (config.globalState != true) return false
-        return super.canUseRule(conversationId)
+        if (!super.canUseRule(conversationId)) return false
+        return isMutualFriendConversation(conversationId)
     }
 
     private fun currentTargetMode(): String = config.targetMode.getNullable() ?: "after_viewing"
@@ -283,6 +395,8 @@ class LockRetentionMode : MessagingRuleFeature(
         source: String
     ) {
         if (!snapshot.unlocked) return
+        if (!canUseRule(conversationId)) return
+
         val targetMode = currentTargetMode()
         val targetViewingPolicy = currentSnapViewingPolicy()
         val fixRetention = !snapshot.retentionMatches
@@ -290,6 +404,12 @@ class LockRetentionMode : MessagingRuleFeature(
         if (!fixRetention && !fixViewing) return
         if (isInBurstBackoff(conversationId)) return
         if (!recordRevertAttemptOrBackoff(conversationId)) return
+
+        val elapsedSinceLastGlobal = System.currentTimeMillis() - lastGlobalRevertAtMs
+        if (elapsedSinceLastGlobal in 0 until GLOBAL_REVERT_MIN_GAP_MS) {
+            delay(GLOBAL_REVERT_MIN_GAP_MS - elapsedSinceLastGlobal)
+        }
+        lastGlobalRevertAtMs = System.currentTimeMillis()
 
         if (fixRetention) {
             val ok = suspendUpdateRetention(
@@ -321,7 +441,8 @@ class LockRetentionMode : MessagingRuleFeature(
     private fun inspectConversationAndEnforce(
         conversationId: String?,
         conversation: Any?,
-        source: String
+        source: String,
+        allowEnforce: Boolean = true
     ) {
         if (conversation == null) return
         val resolvedId = conversationId
@@ -330,6 +451,7 @@ class LockRetentionMode : MessagingRuleFeature(
 
         val snapshot = recordConversationSnapshot(resolvedId, conversation)
 
+        if (!allowEnforce) return
         if (!canUseRule(resolvedId)) return
         if (!snapshot.unlocked) return
         if (snapshot.retentionMatches && snapshot.snapViewingMatches) return
@@ -360,6 +482,56 @@ class LockRetentionMode : MessagingRuleFeature(
             } catch (t: Throwable) {
                 context.log.error(
                     "LockRetentionMode: Exception while reverting retention for $conversationId ($source)",
+                    t
+                )
+            } finally {
+                inFlightConversations.remove(conversationId)
+            }
+        }
+    }
+
+    private fun scheduleFetchAndEnforceOnOpen(conversationId: String, source: String) {
+        if (!canUseRule(conversationId)) return
+        val now = System.currentTimeMillis()
+        if (isInBurstBackoff(conversationId)) return
+        val lastAttempt = lastRevertAttemptMs[conversationId] ?: 0L
+        if (now - lastAttempt < PER_CONVERSATION_COOLDOWN_MS) return
+
+        val cached = knownConversationStates[conversationId]
+        val isFreshAndMatching = cached != null &&
+            (now - cached.observedAtMs < POLICY_FRESHNESS_MS) &&
+            (
+                !cached.unlocked || (
+                    cached.retentionMatches &&
+                        (currentSnapViewingPolicy() == "disabled" || cached.snapViewingMatches)
+                    )
+                )
+        if (isFreshAndMatching) return
+
+        if (!inFlightConversations.add(conversationId)) return
+
+        context.coroutineScope.launch(revertDispatcher) {
+            try {
+                delay(REVERT_DEBOUNCE_DELAY_MS)
+                if (!canUseRule(conversationId)) return@launch
+                if (!isConversationCurrentlyOpen(conversationId)) return@launch
+                val conversationManager = context.feature(Messaging::class).conversationManager ?: return@launch
+
+                var snapshot = knownConversationStates[conversationId]
+                val needsFetch = snapshot == null ||
+                    (System.currentTimeMillis() - snapshot.observedAtMs >= POLICY_FRESHNESS_MS)
+                if (needsFetch) {
+                    val conversation = suspendFetchConversation(conversationManager, conversationId)
+                    if (conversation != null) {
+                        snapshot = recordConversationSnapshot(conversationId, conversation)
+                    }
+                }
+                if (snapshot != null) {
+                    enforceSnapshotNow(conversationManager, conversationId, snapshot, source)
+                }
+            } catch (t: Throwable) {
+                context.log.error(
+                    "LockRetentionMode: Exception while enforcing on open for $conversationId ($source)",
                     t
                 )
             } finally {
@@ -490,7 +662,21 @@ class LockRetentionMode : MessagingRuleFeature(
                     if (!exists) return@forEach
                     runCatching {
                         hook(methodName, HookStage.AFTER) { param ->
-                            inspectConversationAndEnforce(null, param.argNullable(0), methodName)
+                            val conversation = param.argNullable<Any>(0) ?: return@hook
+                            val resolvedId = conversation.getObjectFieldOrNull("mConversationId")
+                                ?.let { SnapUUID(it).toString() }
+                                ?: return@hook
+                            val shouldEnforce = when (methodName) {
+                                "onConversationCreated" -> true
+                                "onConversationReset" -> config.enforceOnOpen.get() && isConversationCurrentlyOpen(resolvedId)
+                                else -> false
+                            }
+                            inspectConversationAndEnforce(
+                                conversationId = resolvedId,
+                                conversation = conversation,
+                                source = methodName,
+                                allowEnforce = shouldEnforce
+                            )
                         }
                     }.onFailure {
                         context.log.warn("LockRetentionMode: Failed to hook $methodName: ${it.message}")
@@ -502,10 +688,15 @@ class LockRetentionMode : MessagingRuleFeature(
                 callbacks.getClass("FetchConversationWithMessagesCallback")?.let { callbackClass ->
                     runCatching {
                         callbackClass.hook("onFetchConversationWithMessagesComplete", HookStage.AFTER) { param ->
+                            val conversation = param.argNullable<Any>(0) ?: return@hook
+                            val resolvedId = conversation.getObjectFieldOrNull("mConversationId")
+                                ?.let { SnapUUID(it).toString() }
+                                ?: return@hook
                             inspectConversationAndEnforce(
-                                null,
-                                param.argNullable(0),
-                                "onFetchConversationWithMessagesComplete"
+                                conversationId = resolvedId,
+                                conversation = conversation,
+                                source = "onFetchConversationWithMessagesComplete",
+                                allowEnforce = isConversationCurrentlyOpen(resolvedId)
                             )
                         }
                     }.onFailure {
@@ -514,6 +705,18 @@ class LockRetentionMode : MessagingRuleFeature(
                         )
                     }
                 }
+            }
+        }
+
+        if (config.enforceOnOpen.get()) {
+            runCatching {
+                context.classCache.conversationManager.hook("enterConversation", HookStage.AFTER) { param ->
+                    val uuidArg = param.argNullable<Any>(0) ?: return@hook
+                    val conversationId = SnapUUID(uuidArg).toString()
+                    scheduleFetchAndEnforceOnOpen(conversationId, "enterConversation")
+                }
+            }.onFailure {
+                context.log.warn("LockRetentionMode: Failed to hook enterConversation: ${it.message}")
             }
         }
     }
@@ -581,20 +784,22 @@ class LockRetentionMode : MessagingRuleFeature(
     private fun ensureFriendBaselineInitialized() {
         if (friendBaselineInitialized) return
         if (!context.database.hasMain()) return
-        val existingIds = runCatching {
-            context.database.getAllFriends().mapNotNull { it.userId }
+        val existingMutualIds = runCatching {
+            context.database.getAllFriends()
+                .filter {
+                    it.friendLinkType == FriendLinkType.MUTUAL.value &&
+                        (it.addedTimestamp > 0L || it.reverseAddedTimestamp > 0L)
+                }
+                .mapNotNull { it.userId?.trim()?.takeIf(String::isNotEmpty) }
         }.getOrNull().orEmpty()
-        if (existingIds.isNotEmpty()) {
-            knownFriendUserIds.addAll(existingIds)
-            friendBaselineInitialized = true
-        }
+        knownMutualFriendUserIds.addAll(existingMutualIds)
+        friendBaselineInitialized = true
     }
 
     private fun hookNewFriendEnforcement() {
         ensureFriendBaselineInitialized()
 
         context.event.subscribe(NetworkApiRequestEvent::class) { event ->
-            if (!config.enforceOnNewFriend.get()) return@subscribe
             if (!event.url.contains("ami/friends")) return@subscribe
 
             ensureFriendBaselineInitialized()
@@ -612,23 +817,32 @@ class LockRetentionMode : MessagingRuleFeature(
                     val newlyAddedMutualUserIds = mutableListOf<String>()
                     friendsArray.forEach { element ->
                         val friend = element.takeIf { it.isJsonObject }?.asJsonObject ?: return@forEach
-                        val userId = friend.get("user_id")?.asString ?: return@forEach
-                        if (userId == myUserId) return@forEach
+                        val userId = friend.get("user_id")?.asString?.trim()?.takeIf { it.isNotEmpty() }
+                            ?: return@forEach
+                        if (userId.equals(myUserId, ignoreCase = true)) return@forEach
+                        if (userId.lowercase(Locale.US) in SYSTEM_BLACKLIST_IDS) return@forEach
 
                         val direction = friend.get("direction")?.asString
                         val isDeactivated = friend.get("deactivated")?.takeIf { it.isJsonPrimitive }?.asBoolean == true ||
                             friend.has("deactivated_timestamp")
-                        val isNew = knownFriendUserIds.add(userId)
-                        if (wasBaselineReady && isNew && !isDeactivated && direction == "BOTH") {
-                            newlyAddedMutualUserIds.add(userId)
+
+                        if (!isDeactivated && direction == "BOTH") {
+                            recentlyConfirmedMutualUserIds.add(userId)
+                            val isNew = knownMutualFriendUserIds.add(userId)
+                            if (wasBaselineReady && isNew) {
+                                newlyAddedMutualUserIds.add(userId)
+                            }
+                        } else {
+                            knownMutualFriendUserIds.remove(userId)
+                            recentlyConfirmedMutualUserIds.remove(userId)
                         }
                     }
 
-                    if (!friendBaselineInitialized && knownFriendUserIds.isNotEmpty()) {
+                    if (!friendBaselineInitialized) {
                         friendBaselineInitialized = true
                     }
 
-                    if (newlyAddedMutualUserIds.isEmpty()) return@onSuccess
+                    if (!config.enforceOnNewFriend.get() || newlyAddedMutualUserIds.isEmpty()) return@onSuccess
 
                     context.coroutineScope.launch(revertDispatcher) {
                         delay(NEW_FRIEND_CONV_DELAY_MS)
@@ -647,7 +861,8 @@ class LockRetentionMode : MessagingRuleFeature(
                             }
                         }.orEmpty()
 
-                        convPairs.forEach { (_, conversationId) ->
+                        convPairs.forEach { (uid, conversationId) ->
+                            conversationToFriendUserIdCache[conversationId] = uid
                             if (!canUseRule(conversationId)) return@forEach
                             val conversation = suspendFetchConversation(conversationManager, conversationId)
                                 ?: return@forEach
@@ -693,10 +908,13 @@ class LockRetentionMode : MessagingRuleFeature(
         if (context.config.rules.getRuleState(MessagingRuleType.LOCK_RETENTION_MODE) == null) return
 
         context.event.subscribe(ConversationUpdateEvent::class) { event ->
+            val hasIncomingTrigger = hasFreshIncomingMessageOrSnap(event.messages)
+            val isOpenChat = config.enforceOnOpen.get() && isConversationCurrentlyOpen(event.conversationId)
             inspectConversationAndEnforce(
                 conversationId = event.conversationId,
                 conversation = event.conversation,
-                source = "onConversationUpdated"
+                source = if (hasIncomingTrigger) "incomingMessageOrSnap" else "openConversationUpdated",
+                allowEnforce = hasIncomingTrigger || isOpenChat
             )
         }
 
