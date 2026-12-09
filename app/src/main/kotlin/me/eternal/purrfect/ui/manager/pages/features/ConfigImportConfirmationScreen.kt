@@ -185,11 +185,7 @@ class ConfigImportConfirmationScreen : Routes.Route() {
     override val content: @Composable (androidx.navigation.NavBackStackEntry) -> Unit = {
         val avenirNext = remember { FontFamily(Font(R.font.avenir_next_medium, FontWeight.Medium)) }
         val parser = remember { ConfigParser() }
-        val activeTargetJson = remember {
-            routes.configJsonForImport?.let { json ->
-                ScopedConfigJson.importForActiveTarget(context, json)
-            }
-        }
+        val activeTargetJson = remember { routes.configJsonForImport }
         val featuresByCategory = remember {
             activeTargetJson?.let { parser.parse(it) } ?: emptyMap()
         }
@@ -394,11 +390,6 @@ class ConfigImportConfirmationScreen : Routes.Route() {
                                 val savedLocationsJson = context.config.loadFromString(json)
                                 savedLocationsJson?.let { locationsArray ->
                                     importSavedLocations(locationsArray)
-                                }
-                                if (context.isInstagramMode) {
-                                    context.mirrorInstagramFeaturePrefs()
-                                } else if (context.isRedditMode) {
-                                    context.mirrorRedditFeaturePrefs()
                                 }
                             }
                             importResult.onSuccess {

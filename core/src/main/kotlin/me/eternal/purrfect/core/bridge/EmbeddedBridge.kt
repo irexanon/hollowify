@@ -121,12 +121,6 @@ internal class EmbeddedBridge(
 
     override fun openMappingsGenerator(reason: String?, completionMode: String?): Boolean = false
 
-    override fun getRedditFeaturesJson(): String = "{}"
-
-    override fun getWhatsAppFeaturesJson(): String = "{}"
-
-    override fun getInstagramFeaturesJson(): String = "{}"
-
     override fun startCallDownload(startTimestamp: Long, author: String?): CallDownloadSession {
         return EmbeddedCallDownloadSession(context)
     }

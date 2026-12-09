@@ -22,7 +22,7 @@ class LocaleWrapper(
         const val DEFAULT_LOCALE = "en_US"
 
         fun fetchAvailableLocales(context: Context): List<String> {
-            return context.resources.assets.list("lang")?.map { it.substringBefore(".") }?.sorted() ?: listOf(DEFAULT_LOCALE)
+            return listOf(DEFAULT_LOCALE)
         }
     }
 
@@ -81,21 +81,16 @@ class LocaleWrapper(
     }
 
     fun load() {
+        userLocale = DEFAULT_LOCALE
         fileHandleManager.value.getFileHandle(FileHandleScope.LOCALE.key, "$DEFAULT_LOCALE.json")?.open(ParcelFileDescriptor.MODE_READ_ONLY)?.use {
             load(DEFAULT_LOCALE, it)
         } ?: run {
             throw IllegalStateException("Failed to load default locale")
         }
-
-        if (userLocale != DEFAULT_LOCALE) {
-            fileHandleManager.value.getFileHandle(FileHandleScope.LOCALE.key, "$userLocale.json")?.open(ParcelFileDescriptor.MODE_READ_ONLY)?.use {
-                load(userLocale, it)
-            }
-        }
     }
 
     fun reload(locale: String, isSetup: Boolean = false) {
-        userLocale = locale
+        userLocale = DEFAULT_LOCALE
         translationMap.clear()
         load()
         if (isSetup) return

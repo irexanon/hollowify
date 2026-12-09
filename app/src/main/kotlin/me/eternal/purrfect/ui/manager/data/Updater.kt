@@ -8,10 +8,7 @@ import okhttp3.Request
 
 
 object Updater {
-    const val REDDIT_INSTALLED_RELEASE_TAG_PREF = "reddit_installed_release_tag"
-
     enum class Channel { STABLE, PRERELEASE }
-    enum class UpdateTarget { PURRFECT, REDDIT }
 
     data class LatestRelease(
         val versionName: String,
@@ -19,7 +16,6 @@ object Updater {
         val workflowId: Long?,
         val assetDownloads: Map<String, String> = emptyMap(),
         val repositoryFullName: String = DEFAULT_REPOSITORY,
-        val target: UpdateTarget = UpdateTarget.PURRFECT,
     )
 
     private data class GitHubRepository(
@@ -135,15 +131,10 @@ object Updater {
     }.getOrNull()
 
     private val cache = mutableMapOf<Channel, LatestRelease?>()
-    private val redditUpdateCache = mutableMapOf<String, LatestRelease?>()
 
     fun getLatestRelease(channel: Channel): LatestRelease? {
         return cache.getOrPut(channel) {
             fetchLatestRelease(channel)
         }
-    }
-
-    fun clearRedditUpdateCache() {
-        redditUpdateCache.clear()
     }
 }

@@ -32,7 +32,6 @@ dependencies {
     implementation(libs.kotlin.reflect)
     implementation(libs.recyclerview)
     implementation(libs.gson)
-    implementation(libs.dexkit)
     implementation(libs.okhttp)
     implementation(libs.androidx.documentfile)
     implementation(libs.rhino)
@@ -57,5 +56,4 @@ dependencies {
     implementation(libs.androidx.constraintlayout.compose)
     implementation(libs.hiddenapibypass)
     implementation(libs.colorpicker.compose)
-    implementation(libs.android.liquid.glass)
 }

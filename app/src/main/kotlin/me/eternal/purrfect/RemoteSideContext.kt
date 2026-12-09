@@ -95,14 +95,6 @@ class RemoteSideContext(
     private var storedTargetApp by mutableStateOf(TargetApp.SNAPCHAT)
     val activeTargetApp: TargetApp
         get() = _targetAppOverride.value ?: storedTargetApp
-    val isRedditMode: Boolean
-        get() = activeTargetApp == TargetApp.REDDIT
-    val isWhatsAppMode: Boolean
-        get() = activeTargetApp == TargetApp.WHATSAPP
-    val isInstagramMode: Boolean
-        get() = activeTargetApp == TargetApp.INSTAGRAM
-    val isLimitedTargetMode: Boolean
-        get() = activeTargetApp != TargetApp.SNAPCHAT
     val fileHandleManager = RemoteFileHandleManager(this)
     val database = AppDatabase(this)
     val trackerDataManager = me.eternal.purrfect.storage.TrackerDataManagerImpl(database)
@@ -154,17 +146,6 @@ class RemoteSideContext(
                 log.init()
                 log.verbose("Loading RemoteSideContext")
                 config.load()
-                config.root.reddit.migrateLegacyFlags()
-                config.onConfigWritten = {
-                    if (config.isInitialized()) {
-                        mirrorRedditFeaturePrefs()
-                        mirrorWhatsAppFeaturePrefs()
-                        mirrorInstagramFeaturePrefs()
-                    }
-                }
-                mirrorRedditFeaturePrefs()
-                mirrorWhatsAppFeaturePrefs()
-                mirrorInstagramFeaturePrefs()
                 ensureAutoUpdateCheckOnUpgrade()
                 launch {
                     mappings.apply {
@@ -326,376 +307,22 @@ class RemoteSideContext(
         androidContext.startActivity(intent)
     }
 
-    fun forceStopTargetPackage(packageName: String, appLabel: String) {
-        val action = when (packageName) {
-            Constants.REDDIT_PACKAGE_NAME -> Constants.REDDIT_FORCE_STOP_ACTION
-            Constants.WHATSAPP_PACKAGE_NAME -> Constants.WHATSAPP_FORCE_STOP_ACTION
-            in Constants.INSTAGRAM_PACKAGE_NAMES -> Constants.INSTAGRAM_FORCE_STOP_ACTION
-            else -> null
-        }
-        if (action == null) {
-            shortToast("Force stop is not available for $appLabel")
-            return
-        }
-        runCatching {
-            androidContext.sendBroadcast(
-                Intent(action)
-                    .setPackage(packageName)
-            )
-        }.onSuccess {
-            shortToast("Close signal sent to $appLabel")
-        }.onFailure {
-            log.warn("Failed to send close signal to $appLabel: ${it.message}")
-            shortToast("Failed to signal $appLabel")
-        }
-    }
-
     fun setActiveTargetApp(targetApp: TargetApp) {
-        val resolved = TargetApp.SNAPCHAT
-        storedTargetApp = resolved
-        sharedPreferences.edit().putString(TargetApp.PREF_KEY, resolved.key).commit()
+        storedTargetApp = TargetApp.SNAPCHAT
+        sharedPreferences.edit().putString(TargetApp.PREF_KEY, TargetApp.SNAPCHAT.key).commit()
     }
 
     fun packageNameForTargetApp(targetApp: TargetApp): String {
-        return when (targetApp) {
-            TargetApp.SNAPCHAT -> Constants.SNAPCHAT_PACKAGE_NAME
-            TargetApp.REDDIT -> Constants.REDDIT_PACKAGE_NAME
-            TargetApp.WHATSAPP -> Constants.WHATSAPP_PACKAGE_NAME
-            TargetApp.INSTAGRAM -> installedInstagramPackageName()
-        }
-    }
-
-    private fun installedInstagramPackageName(): String {
-        return Constants.INSTAGRAM_PACKAGE_NAMES.firstOrNull { packageName ->
-            runCatching {
-                @Suppress("DEPRECATION")
-                androidContext.packageManager.getPackageInfo(packageName, 0)
-                true
-            }.getOrDefault(false)
-        } ?: Constants.INSTAGRAM_PACKAGE_NAME
-    }
-
-    private fun inferInstalledTargetApp(): TargetApp? {
-        val installedTargets = TargetApp.entries.filter { targetApp ->
-            runCatching {
-                androidContext.packageManager.getPackageInfo(
-                    packageNameForTargetApp(targetApp),
-                    0
-                )
-            }.isSuccess
-        }
-        return installedTargets.singleOrNull()
+        return Constants.SNAPCHAT_PACKAGE_NAME
     }
 
     fun setTargetAppOverride(targetApp: TargetApp?) {
         _targetAppOverride.value = targetApp
     }
 
-    fun mirrorRedditFeaturePrefs() {
-        runCatching {
-            val redditJson = getRedditFeaturesJson()
-            File(androidContext.filesDir, REDDIT_FEATURE_CONFIG_FILE).apply {
-                parentFile?.mkdirs()
-                writeText(redditJson, Charsets.UTF_8)
-            }
-            redditFeatureExternalFiles().forEach { file ->
-                runCatching {
-                    file.parentFile?.mkdirs()
-                    file.writeText(redditJson, Charsets.UTF_8)
-                    file.parentFile?.setReadable(true, false)
-                    file.setReadable(true, false)
-                }.onFailure {
-                    log.warn("Failed to mirror Reddit feature config to ${file.absolutePath}: ${it.message}")
-                }
-            }
-
-            androidContext.getSharedPreferences(REDDIT_FEATURE_PREFS, Context.MODE_PRIVATE)
-                .edit()
-                .putBoolean("block_promoted_posts", config.root.reddit.blockPromotedPostsEnabled())
-                .putBoolean("block_comment_ads", config.root.reddit.blockCommentAdsEnabled())
-                .putBoolean("unlock_reddit_premium", config.root.reddit.unlockRedditPremiumEnabled())
-                .putBoolean("open_links_in_external_browser", config.root.reddit.openLinksInExternalBrowserEnabled())
-                .putBoolean("disable_screenshot_popup", config.root.reddit.disableScreenshotPopupEnabled())
-                .putBoolean("hide_answers_button", false)
-                .putBoolean("hide_chat_button", false)
-                .putBoolean("hide_create_button", config.root.reddit.hideCreateButtonEnabled())
-                .putBoolean("hide_discover_communities_button", false)
-                .putBoolean("hide_games_button", false)
-                .putBoolean("hide_recently_visited_shelf", config.root.reddit.hideRecentlyVisitedShelfEnabled())
-                .putBoolean("hide_games_on_reddit_shelf", config.root.reddit.hideGamesOnRedditShelfEnabled())
-                .putBoolean("hide_reddit_pro_shelf", config.root.reddit.hideRedditProShelfEnabled())
-                .putBoolean("hide_about_shelf", config.root.reddit.hideAboutShelfEnabled())
-                .putBoolean("hide_resources_shelf", config.root.reddit.hideResourcesShelfEnabled())
-                .putBoolean("hide_recommended_communities", false)
-                .putBoolean("hide_trending_today_shelf", config.root.reddit.hideTrendingTodayShelfEnabled())
-                .putBoolean("remove_nsfw_warning_dialog", config.root.reddit.removeNsfwWarningDialogEnabled())
-                .putBoolean("remove_notification_suggestion_dialog", config.root.reddit.removeNotificationSuggestionDialogEnabled())
-                .putBoolean("sanitize_sharing_links", config.root.reddit.sanitizeSharingLinksEnabled())
-                .putBoolean("add_scroll_to_top_button", config.root.reddit.addScrollToTopButtonEnabled())
-                .putBoolean("color_coded_comment_threads", false)
-                .putBoolean("restore_deleted_content", false)
-                .commit()
-
-            val prefsFile = File(androidContext.applicationInfo.dataDir, "shared_prefs/$REDDIT_FEATURE_PREFS.xml")
-            File(androidContext.applicationInfo.dataDir).setExecutable(true, false)
-            File(androidContext.applicationInfo.dataDir).setReadable(true, false)
-            prefsFile.parentFile?.setExecutable(true, false)
-            prefsFile.parentFile?.setReadable(true, false)
-            prefsFile.setReadable(true, false)
-            broadcastRedditFeaturePrefs(redditJson)
-            log.verbose("Mirrored Reddit feature config JSON")
-        }.onFailure {
-            log.error("Failed to mirror Reddit feature prefs", it)
-        }
-    }
-
-    private fun broadcastRedditFeaturePrefs(json: String) {
-        runCatching {
-            androidContext.sendBroadcast(
-                Intent(Constants.REDDIT_CONFIG_UPDATE_ACTION)
-                    .setPackage(Constants.REDDIT_PACKAGE_NAME)
-                    .putExtra(Constants.REDDIT_CONFIG_JSON_EXTRA, json)
-            )
-        }.onFailure {
-            log.warn("Failed to broadcast Reddit feature config: ${it.message}")
-        }
-    }
-
-    fun mirrorWhatsAppFeaturePrefs() {
-        runCatching {
-            val whatsAppFeatures = getWhatsAppFeaturesMap()
-            val whatsAppJson = Gson().toJson(whatsAppFeatures)
-            File(androidContext.filesDir, WHATSAPP_FEATURE_CONFIG_FILE).apply {
-                parentFile?.mkdirs()
-                writeText(whatsAppJson, Charsets.UTF_8)
-                setReadable(true, false)
-            }
-            whatsAppFeatureExternalFiles().forEach { file ->
-                runCatching {
-                    file.parentFile?.mkdirs()
-                    file.writeText(whatsAppJson, Charsets.UTF_8)
-                    file.parentFile?.setReadable(true, false)
-                    file.setReadable(true, false)
-                }.onFailure {
-                    log.warn("Failed to mirror WhatsApp feature config to ${file.absolutePath}: ${it.message}")
-                }
-            }
-
-            androidContext.getSharedPreferences(WHATSAPP_FEATURE_PREFS, Context.MODE_PRIVATE)
-                .edit()
-                .apply {
-                    whatsAppFeatures.forEach { (key, value) ->
-                        when (value) {
-                            is Boolean -> putBoolean(key, value)
-                            is String -> putString(key, value)
-                        }
-                    }
-                }
-                .commit()
-
-            val prefsFile = File(androidContext.applicationInfo.dataDir, "shared_prefs/$WHATSAPP_FEATURE_PREFS.xml")
-            val configFile = File(androidContext.filesDir, "config.json")
-            File(androidContext.applicationInfo.dataDir).setExecutable(true, false)
-            File(androidContext.applicationInfo.dataDir).setReadable(true, false)
-            androidContext.filesDir.setExecutable(true, false)
-            androidContext.filesDir.setReadable(true, false)
-            configFile.takeIf { it.exists() }?.setReadable(true, false)
-            prefsFile.parentFile?.setExecutable(true, false)
-            prefsFile.parentFile?.setReadable(true, false)
-            prefsFile.setReadable(true, false)
-            broadcastWhatsAppFeaturePrefs(whatsAppJson)
-            log.verbose("Mirrored WhatsApp feature config JSON")
-        }.onFailure {
-            log.error("Failed to mirror WhatsApp feature prefs", it)
-        }
-    }
-
-    fun mirrorInstagramFeaturePrefs() {
-        runCatching {
-            val instagramFeatures = getInstagramFeaturesMap()
-            val instagramJson = Gson().toJson(instagramFeatures)
-            File(androidContext.filesDir, INSTAGRAM_FEATURE_CONFIG_FILE).apply {
-                parentFile?.mkdirs()
-                writeText(instagramJson, Charsets.UTF_8)
-                setReadable(true, false)
-            }
-            instagramFeatureExternalFiles().forEach { file ->
-                runCatching {
-                    file.parentFile?.mkdirs()
-                    file.writeText(instagramJson, Charsets.UTF_8)
-                    file.parentFile?.setReadable(true, false)
-                    file.setReadable(true, false)
-                }.onFailure {
-                    log.warn("Failed to mirror Instagram feature config to ${file.absolutePath}: ${it.message}")
-                }
-            }
-
-            androidContext.getSharedPreferences(INSTAGRAM_FEATURE_PREFS, Context.MODE_PRIVATE)
-                .edit()
-                .apply {
-                    instagramFeatures.forEach { (key, value) ->
-                        when (value) {
-                            is Boolean -> putBoolean(key, value)
-                            is String -> putString(key, value)
-                        }
-                    }
-                    putBoolean("keepUnsentMessagesInitialized", true)
-                    putBoolean("quickToggleUnsendInitialized", true)
-                }
-                .commit()
-
-            val prefsFile = File(androidContext.applicationInfo.dataDir, "shared_prefs/$INSTAGRAM_FEATURE_PREFS.xml")
-            val configFile = File(androidContext.filesDir, "config.json")
-            File(androidContext.applicationInfo.dataDir).setExecutable(true, false)
-            File(androidContext.applicationInfo.dataDir).setReadable(true, false)
-            androidContext.filesDir.setExecutable(true, false)
-            androidContext.filesDir.setReadable(true, false)
-            configFile.takeIf { it.exists() }?.setReadable(true, false)
-            prefsFile.parentFile?.setExecutable(true, false)
-            prefsFile.parentFile?.setReadable(true, false)
-            prefsFile.setReadable(true, false)
-            broadcastInstagramFeaturePrefs(instagramJson)
-            log.verbose("Mirrored Instagram feature config JSON")
-        }.onFailure {
-            log.error("Failed to mirror Instagram feature prefs", it)
-        }
-    }
-
-    private fun broadcastInstagramFeaturePrefs(json: String) {
-        Constants.INSTAGRAM_PACKAGE_NAMES.forEach { packageName ->
-            runCatching {
-                androidContext.sendBroadcast(
-                    Intent(Constants.INSTAGRAM_CONFIG_UPDATE_ACTION)
-                        .setPackage(packageName)
-                        .putExtra(Constants.INSTAGRAM_CONFIG_JSON_EXTRA, json)
-                )
-            }.onFailure {
-                log.warn("Failed to broadcast Instagram feature config to $packageName: ${it.message}")
-            }
-        }
-    }
-
-    private fun broadcastWhatsAppFeaturePrefs(json: String) {
-        runCatching {
-            androidContext.sendBroadcast(
-                Intent(Constants.WHATSAPP_CONFIG_UPDATE_ACTION)
-                    .setPackage(Constants.WHATSAPP_PACKAGE_NAME)
-                    .putExtra(Constants.WHATSAPP_CONFIG_JSON_EXTRA, json)
-            )
-        }.onFailure {
-            log.warn("Failed to broadcast WhatsApp feature config: ${it.message}")
-        }
-    }
-
-    fun getRedditFeaturesJson(): String {
-        return Gson().toJson(
-            mapOf(
-                "block_promoted_posts" to config.root.reddit.blockPromotedPostsEnabled(),
-                "block_comment_ads" to config.root.reddit.blockCommentAdsEnabled(),
-                "unlock_reddit_premium" to config.root.reddit.unlockRedditPremiumEnabled(),
-                "open_links_in_external_browser" to config.root.reddit.openLinksInExternalBrowserEnabled(),
-                "disable_screenshot_popup" to config.root.reddit.disableScreenshotPopupEnabled(),
-                "hide_answers_button" to false,
-                "hide_chat_button" to false,
-                "hide_create_button" to config.root.reddit.hideCreateButtonEnabled(),
-                "hide_discover_communities_button" to false,
-                "hide_games_button" to false,
-                "hide_recently_visited_shelf" to config.root.reddit.hideRecentlyVisitedShelfEnabled(),
-                "hide_games_on_reddit_shelf" to config.root.reddit.hideGamesOnRedditShelfEnabled(),
-                "hide_reddit_pro_shelf" to config.root.reddit.hideRedditProShelfEnabled(),
-                "hide_about_shelf" to config.root.reddit.hideAboutShelfEnabled(),
-                "hide_resources_shelf" to config.root.reddit.hideResourcesShelfEnabled(),
-                "hide_recommended_communities" to false,
-                "hide_trending_today_shelf" to config.root.reddit.hideTrendingTodayShelfEnabled(),
-                "remove_nsfw_warning_dialog" to config.root.reddit.removeNsfwWarningDialogEnabled(),
-                "remove_notification_suggestion_dialog" to config.root.reddit.removeNotificationSuggestionDialogEnabled(),
-                "sanitize_sharing_links" to config.root.reddit.sanitizeSharingLinksEnabled(),
-                "add_scroll_to_top_button" to config.root.reddit.addScrollToTopButtonEnabled(),
-                "color_coded_comment_threads" to false,
-                "restore_deleted_content" to false
-            )
-        )
-    }
-
-    fun getWhatsAppFeaturesJson(): String {
-        return Gson().toJson(getWhatsAppFeaturesMap())
-    }
-
-    fun getInstagramFeaturesJson(): String {
-        return Gson().toJson(getInstagramFeaturesMap())
-    }
-
-    private fun getWhatsAppFeaturesMap(): Map<String, Any> {
-        val whatsApp = config.root.whatsapp
-        return mapOf(
-            "hide_channels" to whatsApp.hideChannelsEnabled(),
-            "hide_channel_recommendations" to whatsApp.hideChannelRecommendationsEnabled(),
-            "hide_communities_tab" to whatsApp.hideCommunitiesTabEnabled(),
-            "hide_typing_indicators" to whatsApp.hideTypingIndicatorsEnabled(),
-            "hide_recording_audio" to whatsApp.hideRecordingAudioEnabled(),
-            "hide_delivered" to whatsApp.hideDeliveredEnabled(),
-            "hide_audio_seen" to whatsApp.hideAudioSeenEnabled(),
-            "hide_status_view" to whatsApp.hideStatusViewEnabled(),
-            "hide_start_chatting" to whatsApp.hideStartChattingEnabled(),
-            "unlimited_view_once" to whatsApp.unlimitedViewOnceEnabled(),
-            "hide_blue_ticks" to whatsApp.hideBlueTicksEnabled(),
-            "show_deleted_messages" to whatsApp.showDeletedMessagesEnabled(),
-            "hide_ui_elements" to whatsApp.hideUiElementsEnabled(),
-            "capture_ui_elements" to whatsApp.captureUiElementsEnabled(),
-            "liquid_class" to whatsApp.liquidClassEnabled(),
-            "hidden_ui_element_ids" to whatsApp.hiddenUiElementIds(),
-            "hidden_ui_element_selectors" to whatsApp.hiddenUiElementSelectors()
-        )
-    }
-
-    private fun getInstagramFeaturesMap(): Map<String, Any> {
-        return config.root.instagram.featureMap()
-    }
-
     fun resetActiveTargetConfig() {
-        val defaults = RootConfig().apply { lateInit(androidContext) }
-        when (activeTargetApp) {
-            TargetApp.REDDIT -> config.root.reddit.fromJson(defaults.reddit.toJson())
-            TargetApp.WHATSAPP -> config.root.whatsapp.fromJson(defaults.whatsapp.toJson())
-            TargetApp.INSTAGRAM -> config.root.instagram.fromJson(defaults.instagram.toJson())
-            TargetApp.SNAPCHAT -> {
-                val redditConfig = config.root.reddit.toJson()
-                val whatsAppConfig = config.root.whatsapp.toJson()
-                val instagramConfig = config.root.instagram.toJson()
-                config.reset()
-                config.root.reddit.fromJson(redditConfig)
-                config.root.whatsapp.fromJson(whatsAppConfig)
-                config.root.instagram.fromJson(instagramConfig)
-            }
-        }
-        config.root.reddit.migrateLegacyFlags()
+        config.reset()
         config.writeConfig()
-        mirrorRedditFeaturePrefs()
-        mirrorWhatsAppFeaturePrefs()
-        mirrorInstagramFeaturePrefs()
-    }
-
-    private fun redditFeatureExternalFiles(): List<File> {
-        return listOf(
-            File("/storage/emulated/0/Android/media/${BuildConfig.APPLICATION_ID}/$REDDIT_FEATURE_CONFIG_FILE"),
-            File("/sdcard/Android/media/${BuildConfig.APPLICATION_ID}/$REDDIT_FEATURE_CONFIG_FILE")
-        ).distinctBy { it.absolutePath }
-    }
-
-
-
-    private fun whatsAppFeatureExternalFiles(): List<File> {
-        return listOf(
-            File("/storage/emulated/0/Android/media/${BuildConfig.APPLICATION_ID}/$WHATSAPP_FEATURE_CONFIG_FILE"),
-            File("/sdcard/Android/media/${BuildConfig.APPLICATION_ID}/$WHATSAPP_FEATURE_CONFIG_FILE")
-        ).distinctBy { it.absolutePath }
-    }
-
-    private fun instagramFeatureExternalFiles(): List<File> {
-        return listOf(
-            File("/storage/emulated/0/Android/media/${BuildConfig.APPLICATION_ID}/$INSTAGRAM_FEATURE_CONFIG_FILE"),
-            File("/sdcard/Android/media/${BuildConfig.APPLICATION_ID}/$INSTAGRAM_FEATURE_CONFIG_FILE")
-        ).distinctBy { it.absolutePath }
     }
 
     fun requestSocialSnapshotRefresh(
@@ -795,13 +422,6 @@ class RemoteSideContext(
     }
 
     companion object {
-        const val REDDIT_FEATURE_PREFS = "reddit_features"
-        const val REDDIT_FEATURE_CONFIG_FILE = "reddit_features.json"
-        const val WHATSAPP_FEATURE_PREFS = "whatsapp_features"
-        const val WHATSAPP_FEATURE_CONFIG_FILE = "whatsapp_features.json"
-        const val INSTAGRAM_FEATURE_PREFS = "instagram_features"
-        const val INSTAGRAM_FEATURE_CONFIG_FILE = "instagram_features.json"
-
         fun markTargetHooked(context: Context, targetApp: TargetApp) {
             runCatching {
                 context.getSharedPreferences("prefs", 0)

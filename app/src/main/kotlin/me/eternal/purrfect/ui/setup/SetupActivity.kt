@@ -29,11 +29,9 @@ import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.*
@@ -78,9 +76,7 @@ import me.eternal.purrfect.ui.setup.screens.LocalSetupViewportHeight
 import me.eternal.purrfect.ui.setup.screens.SetupScreen
 import me.eternal.purrfect.ui.setup.screens.impl.MappingsScreen
 import me.eternal.purrfect.ui.setup.screens.impl.PermissionsScreen
-import me.eternal.purrfect.ui.setup.screens.impl.PickLanguageScreen
 import me.eternal.purrfect.ui.setup.screens.impl.SaveFolderScreen
-import me.eternal.purrfect.ui.setup.screens.impl.SelectTargetAppsScreen
 
 private const val SETUP_SELECTED_APPS_PREF = SetupPreferences.PROGRESS_SELECTED_TARGET_APPS_PREF
 private const val SNAPCHAT_BACKGROUND_RETRIGGER_ACTION =
@@ -162,9 +158,6 @@ class SetupActivity : ComponentActivity() {
         val selectedAppsState = mutableStateOf(setOf(TargetApp.SNAPCHAT))
 
         val requiredScreens = mutableListOf<SetupScreen>().apply {
-            if (isFirstRunFlow || hasRequirement(Requirements.LANGUAGE)) {
-                add(PickLanguageScreen().apply { route = "language" })
-            }
             if (isFirstRunFlow || hasRequirement(Requirements.GRANT_PERMISSIONS) || isSnapchatInstallFlow) {
                 add(PermissionsScreen(
                     selectedAppsProvider = { selectedAppsState.value.ifEmpty { setOf(TargetApp.SNAPCHAT) } }
@@ -677,18 +670,6 @@ class SetupActivity : ComponentActivity() {
 private fun SetupScreen.meta(context: RemoteSideContext): SetupStepMeta {
     val translation = context.translation
     return when (this) {
-        is PickLanguageScreen -> SetupStepMeta(
-            route = route,
-            title = translation.getOrNull("setup.dialogs.select_language") ?: "Language",
-            subtitle = translation.getOrNull("setup.activity.language_subtitle") ?: "",
-            icon = Icons.Filled.Language
-        )
-        is SelectTargetAppsScreen -> SetupStepMeta(
-            route = route,
-            title = "Choose Apps",
-            subtitle = "Select which apps you want to use with Hollowify.",
-            icon = Icons.Filled.Apps
-        )
         is PermissionsScreen -> SetupStepMeta(
             route = route,
             title = "Permissions",

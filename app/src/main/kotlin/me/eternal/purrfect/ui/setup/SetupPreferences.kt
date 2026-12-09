@@ -18,7 +18,6 @@ object SetupPreferences {
         if (value.isNullOrBlank()) return emptySet()
         return value.split(",")
             .mapNotNull { TargetApp.fromKeyOrNull(it.trim()) }
-            .filterNot { it == TargetApp.WHATSAPP }
             .toSet()
     }
 

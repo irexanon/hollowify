@@ -184,6 +184,7 @@ android {
     buildTypes {
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles += file("proguard-rules.pro")
             val releaseStore = File(System.getProperty("user.home"), ".android/purrfect-release.keystore")
             val releaseStorePass = gradleOrEnv("PS_RELEASE_STORE_PASSWORD", providers)
@@ -323,14 +324,6 @@ dependencies {
     implementation("com.google.android.material:material:1.13.0")
     implementation(libs.androidx.material3)
     implementation(libs.androidx.work.runtime.ktx)
-    // Patching pipeline dependencies
-    implementation(files("libs/apkzlib.jar"))
-    implementation(files("libs/ManifestEditor-1.0.2.jar"))
-    implementation(libs.apksig)
-    implementation(libs.dexlib2)
-    implementation(libs.dexkit)
-    implementation(libs.jsoup)
-    implementation("com.google.auto.value:auto-value-annotations:1.10.4")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.0")
     implementation("org.json:json:20240303")

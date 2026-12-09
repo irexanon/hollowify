@@ -154,13 +154,9 @@ class ConfigExportSummaryScreen : Routes.Route() {
     override val content: @Composable (androidx.navigation.NavBackStackEntry) -> Unit = { navBackStackEntry ->
         val avenirNext = remember { FontFamily(Font(R.font.avenir_next_medium, FontWeight.Medium)) }
         val exportSensitiveData = navBackStackEntry.arguments?.getString("exportSensitiveData")?.toBoolean() ?: false
-        val includeSavedLocations = !context.isRedditMode && !context.isInstagramMode &&
-            (navBackStackEntry.arguments?.getString("includeSavedLocations")?.toBoolean() ?: false)
-        val defaultFileName = when {
-            context.isRedditMode -> "reddit-config.json"
-            context.isInstagramMode -> "instagram-config.json"
-            else -> "snap-config.json"
-        }
+        val includeSavedLocations =
+            navBackStackEntry.arguments?.getString("includeSavedLocations")?.toBoolean() ?: false
+        val defaultFileName = "snap-config.json"
         val exportLabel = context.translation["manager.sections.features.export_option"] ?: "Confirm Export"
         val parser = remember { ConfigParser() }
 
@@ -169,11 +165,10 @@ class ConfigExportSummaryScreen : Routes.Route() {
         }
 
         val exportedJson = remember {
-            ScopedConfigJson.exportForActiveTarget(
-                context,
-                exportSensitiveData,
-                includeSavedLocations,
-                savedLocations
+            context.config.exportToString(
+                exportSensitiveData = exportSensitiveData,
+                includeSavedLocations = includeSavedLocations,
+                savedLocations = savedLocations
             )
         }
         val featuresByCategory = remember(exportedJson) { parser.parse(exportedJson) }

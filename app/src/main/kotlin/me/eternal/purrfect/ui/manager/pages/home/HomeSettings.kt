@@ -426,23 +426,13 @@ class HomeSettings : Routes.Route() {
             }
 
             // Actions
-            if (!context.isLimitedTargetMode) {
-                item {
-                    SectionHeader(translation["actions_title"] ?: "Actions")
-                    SettingsCard {
-                        EnumAction.entries.forEach { enumAction ->
-                            RowAction(key = enumAction.key) { context.launchActionIntent(enumAction) }
-                        }
-                        RowAction(key = "regen_mappings") { context.checkForRequirements(Requirements.MAPPINGS) }
-                        RowAction(key = "change_language") { context.checkForRequirements(Requirements.LANGUAGE) }
+            item {
+                SectionHeader(translation["actions_title"] ?: "Actions")
+                SettingsCard {
+                    EnumAction.entries.forEach { enumAction ->
+                        RowAction(key = enumAction.key) { context.launchActionIntent(enumAction) }
                     }
-                }
-            } else {
-                item {
-                    SectionHeader(translation["actions_title"] ?: "Actions")
-                    SettingsCard {
-                        RowAction(key = "change_language") { context.checkForRequirements(Requirements.LANGUAGE) }
-                    }
+                    RowAction(key = "regen_mappings") { context.checkForRequirements(Requirements.MAPPINGS) }
                 }
             }
 
@@ -479,9 +469,8 @@ class HomeSettings : Routes.Route() {
             }
 
             // Message Logger
-            if (!context.isLimitedTargetMode) {
-                item {
-                    SectionHeader(translation["message_logger_title"] ?: "Message Logger")
+            item {
+                SectionHeader(translation["message_logger_title"] ?: "Message Logger")
                 SettingsCard {
                     var storedMessagesCount by rememberAsyncMutableState(defaultValue = 0) {
                         context.messageLogger.getStoredMessageCount()
@@ -576,13 +565,11 @@ class HomeSettings : Routes.Route() {
                         }
                     }
                 }
-                }
             }
 
             // Friend Notes
-            if (!context.isLimitedTargetMode) {
-                item {
-                    SectionHeader(translation["friend_notes_title"] ?: "Friend Notes")
+            item {
+                SectionHeader(translation["friend_notes_title"] ?: "Friend Notes")
                 SettingsCard {
                     Column(
                         modifier = Modifier
@@ -634,7 +621,6 @@ class HomeSettings : Routes.Route() {
                             }
                         }
                     }
-                }
                 }
             }
 

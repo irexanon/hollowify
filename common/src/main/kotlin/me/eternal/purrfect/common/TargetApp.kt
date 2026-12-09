@@ -1,10 +1,7 @@
 package me.eternal.purrfect.common
 
 enum class TargetApp(val key: String) {
-    SNAPCHAT("snapchat"),
-    REDDIT("reddit"),
-    WHATSAPP("whatsapp"),
-    INSTAGRAM("instagram");
+    SNAPCHAT("snapchat");
 
     companion object {
         const val PREF_KEY = "active_target_app"

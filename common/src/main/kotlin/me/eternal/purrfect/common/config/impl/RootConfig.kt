@@ -5,7 +5,6 @@ import androidx.compose.material.icons.automirrored.filled.Rule
 import androidx.compose.material.icons.automirrored.filled.Send
 import androidx.compose.material.icons.filled.*
 import me.eternal.purrfect.common.config.ConfigContainer
-import me.eternal.purrfect.common.config.ConfigFlag
 import me.eternal.purrfect.common.config.FeatureNotice
 
 class RootConfig : ConfigContainer() {
@@ -20,7 +19,4 @@ class RootConfig : ConfigContainer() {
         FeatureNotice.UNSTABLE) }
     val scripting = container("scripting", Scripting()) { icon = Icons.Default.DataObject }
     val friendTracker = container("friend_tracker", FriendTrackerConfig()) { icon = Icons.Default.PersonSearch }
-    val reddit = container("reddit", RedditConfig()) { icon = Icons.Default.Forum }
-    val whatsapp = container("whatsapp", WhatsAppConfig()) { icon = Icons.Default.Forum; addFlags(ConfigFlag.HIDDEN) }
-    val instagram = container("instagram", InstagramConfig()) { icon = Icons.Default.PhotoCamera }
 }

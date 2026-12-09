@@ -49,7 +49,7 @@ import me.eternal.purrfect.core.util.hook.HookStage
 import me.eternal.purrfect.core.util.hook.Hooker
 import me.eternal.purrfect.core.util.hook.hook
 import me.eternal.purrfect.core.util.ktx.getObjectField
-import me.eternal.purrfect.core.whatsapp.WhatsAppUiElementSelector
+import me.eternal.purrfect.core.util.UiElementSelector
 import me.eternal.purrfect.core.wrapper.impl.valdi.ValdiViewNode
 import me.eternal.purrfect.mapper.impl.ThemeSurfaceMapper
 import org.json.JSONObject
@@ -2388,12 +2388,12 @@ class CustomTheming : Feature("Custom Theming") {
         val resourceName = getResourceEntryName(view)
         val normalizedResource = normalizeSurfaceKey(resourceName)
         val root = view.rootView ?: view
-        val selector = runCatching { WhatsAppUiElementSelector.build(view, root) }
+        val selector = runCatching { UiElementSelector.build(view, root) }
             .getOrNull()
             .orEmpty()
             .takeIf { it.startsWith("selector:v1|") }
         val selectorDisplayName = selector?.let {
-            runCatching { WhatsAppUiElementSelector.toDisplayName(it) }.getOrNull()
+            runCatching { UiElementSelector.toDisplayName(it) }.getOrNull()
         }
         val role = themeSurfaceRoleForView(view, reason)
         val surfacePart = themeSurfacePartForView(view, reason)
@@ -3708,7 +3708,7 @@ class CustomTheming : Feature("Custom Theming") {
             return decision.matched
         }
         return if (selector) {
-            val matched = WhatsAppUiElementSelector.matches(view, target)
+            val matched = UiElementSelector.matches(view, target)
             logThemeTargetEvaluation(view, target, selector, matched, "selector")
             matched
         } else {
@@ -3845,7 +3845,7 @@ class CustomTheming : Feature("Custom Theming") {
         return when {
             !hostId.isNullOrBlank() -> resourceName == hostId
             !hostSelector.isNullOrBlank() -> runCatching {
-                WhatsAppUiElementSelector.matches(view, hostSelector)
+                UiElementSelector.matches(view, hostSelector)
             }.getOrDefault(false)
             !hostClass.isNullOrBlank() -> view.javaClass.name == hostClass || view.javaClass.simpleName == hostClass
             else -> false
@@ -8091,7 +8091,7 @@ class CustomTheming : Feature("Custom Theming") {
                     if (!bounds.isNullOrBlank()) append(" ").append(bounds)
                 }.trim()
             }
-            target.startsWith("selector:v1|") -> runCatching { WhatsAppUiElementSelector.toDisplayName(target) }.getOrNull()
+            target.startsWith("selector:v1|") -> runCatching { UiElementSelector.toDisplayName(target) }.getOrNull()
             else -> null
         }
     }

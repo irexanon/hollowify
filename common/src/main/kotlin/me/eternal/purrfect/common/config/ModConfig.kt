@@ -57,7 +57,7 @@ class ModConfig(
     private fun loadConfig(config: RootConfig) {
         val configFileContent = fileWrapper.readBytes()
         val configObject = gson.fromJson(configFileContent.toString(Charsets.UTF_8), JsonObject::class.java)
-        locale = configObject.get("_locale")?.asString ?: LocaleWrapper.DEFAULT_LOCALE
+        locale = LocaleWrapper.DEFAULT_LOCALE
         config.fromJson(configObject)
     }
 
@@ -158,7 +158,7 @@ class ModConfig(
      */
     fun loadFromString(string: String): JsonArray? {
         val configObject = gson.fromJson(string, JsonObject::class.java)
-        locale = configObject.get("_locale")?.asString ?: LocaleWrapper.DEFAULT_LOCALE
+        locale = LocaleWrapper.DEFAULT_LOCALE
         root.fromJson(configObject)
         writeConfig()
         

@@ -53,7 +53,7 @@ import me.eternal.purrfect.core.ModContext
 import me.eternal.purrfect.core.ui.getValdiViewNode
 import me.eternal.purrfect.core.util.ktx.getObjectField
 import me.eternal.purrfect.core.wrapper.impl.valdi.ValdiViewNode
-import me.eternal.purrfect.core.whatsapp.WhatsAppUiElementSelector
+import me.eternal.purrfect.core.util.UiElementSelector
 import org.json.JSONObject
 import java.util.Collections
 import java.util.Locale
@@ -385,7 +385,7 @@ class SnapchatUiElementHider(
 
         if (rules.selectors.isNotEmpty()) {
             for (selector in rules.selectors) {
-                if (WhatsAppUiElementSelector.matches(view, selector)) return true
+                if (UiElementSelector.matches(view, selector)) return true
             }
         }
         return false
@@ -630,8 +630,8 @@ class SnapchatUiElementHider(
     }
 
     private fun handleCapturedElement(activity: Activity, rawValue: String) {
-        val isSelector = WhatsAppUiElementSelector.isSelector(rawValue)
-        val clean = if (isSelector) WhatsAppUiElementSelector.normalize(rawValue) else normalizeUiElementId(rawValue)
+        val isSelector = UiElementSelector.isSelector(rawValue)
+        val clean = if (isSelector) UiElementSelector.normalize(rawValue) else normalizeUiElementId(rawValue)
         if (clean.isEmpty()) {
             Toast.makeText(activity, "This element cannot be hidden precisely.", Toast.LENGTH_SHORT).show()
             return
@@ -671,10 +671,10 @@ class SnapchatUiElementHider(
         detail: String? = null
     ) {
         val isVirtualSelector = isSnapchatVirtualSelector(rawValue)
-        val isSelector = isVirtualSelector || WhatsAppUiElementSelector.isSelector(rawValue)
+        val isSelector = isVirtualSelector || UiElementSelector.isSelector(rawValue)
         val clean = when {
             isVirtualSelector -> normalizeSnapchatVirtualSelector(rawValue)
-            isSelector -> WhatsAppUiElementSelector.normalize(rawValue)
+            isSelector -> UiElementSelector.normalize(rawValue)
             else -> normalizeUiElementId(rawValue)
         }
         if (clean.isEmpty()) {
@@ -2067,7 +2067,7 @@ class SnapchatUiElementHider(
     private fun parseSelectors(raw: String): List<String> {
         if (raw.isBlank()) return emptyList()
         return raw.lineSequence()
-            .map { WhatsAppUiElementSelector.normalize(it) }
+            .map { UiElementSelector.normalize(it) }
             .filter { it.isNotEmpty() }
             .distinct()
             .toList()
@@ -2118,7 +2118,7 @@ class SnapchatUiElementHider(
 
     private fun logHiddenMatch(view: View) {
         val idName = getResourceEntryName(view)
-        val key = idName ?: WhatsAppUiElementSelector.build(view, view.rootView)
+        val key = idName ?: UiElementSelector.build(view, view.rootView)
         if (key.isBlank() || !loggedHiddenKeys.add(key)) return
         log("Hiding Snapchat UI ${idName?.let { "#$it" } ?: key} view=${view.javaClass.name}")
     }
@@ -2738,7 +2738,7 @@ class SnapchatUiElementHider(
 
         private fun findBestVirtualNodeAt(root: View, host: View, rawX: Float, rawY: Float): VirtualNodeTarget? {
             val hostId = getResourceEntryName(host)
-            val hostSelector = runCatching { WhatsAppUiElementSelector.build(host, root) }.getOrNull().orEmpty()
+            val hostSelector = runCatching { UiElementSelector.build(host, root) }.getOrNull().orEmpty()
             if (hostId.isNullOrBlank() && hostSelector.isBlank()) return null
 
             val hostBounds = boundsRect(host)
@@ -3878,7 +3878,7 @@ class SnapchatUiElementHider(
         }
 
         private fun themeRawValueForView(view: View, root: View, role: String? = null): String {
-            val selector = runCatching { WhatsAppUiElementSelector.build(view, root) }.getOrNull().orEmpty()
+            val selector = runCatching { UiElementSelector.build(view, root) }.getOrNull().orEmpty()
             if (selector.isNotBlank()) return selector
             val scopedSelector = buildThemeSelfScopedSelector(view, root, role)
             return scopedSelector.ifBlank { getResourceEntryName(view).orEmpty() }
@@ -4430,14 +4430,14 @@ class SnapchatUiElementHider(
             val virtualNode = selection.virtualNode
             val targetId = getResourceEntryName(target)
             val themeCapture = isThemeCaptureEnabled()
-            val selector = virtualNode?.selector ?: runCatching { WhatsAppUiElementSelector.build(target, root) }
+            val selector = virtualNode?.selector ?: runCatching { UiElementSelector.build(target, root) }
                 .getOrNull()
                 .orEmpty()
             val selectorDisplay = selector.takeIf { it.isNotEmpty() }?.let {
                 if (isSnapchatVirtualSelector(it)) {
                     virtualNode?.displayName ?: it
                 } else {
-                    runCatching { WhatsAppUiElementSelector.toDisplayName(it) }.getOrNull()
+                    runCatching { UiElementSelector.toDisplayName(it) }.getOrNull()
                 }
             }
             val namedTarget = if (!themeCapture && targetId == null) findNearestNamedView(target, root) else target
@@ -4557,10 +4557,10 @@ class SnapchatUiElementHider(
         ): String {
             return when {
                 preferSelector && isSnapchatVirtualSelector(selector) -> virtualThemeSurfaceLabel(selector)
-                preferSelector && selector.isNotEmpty() -> WhatsAppUiElementSelector.toDisplayName(selector)
+                preferSelector && selector.isNotEmpty() -> UiElementSelector.toDisplayName(selector)
                 !targetId.isNullOrBlank() -> friendlyLabel(targetId)
                 isSnapchatVirtualSelector(selector) -> virtualThemeSurfaceLabel(selector)
-                selector.isNotEmpty() -> WhatsAppUiElementSelector.toDisplayName(selector)
+                selector.isNotEmpty() -> UiElementSelector.toDisplayName(selector)
                 !effectiveId.isNullOrBlank() -> friendlyLabel(effectiveId)
                 else -> target.javaClass.simpleName.ifBlank { "Captured surface" }
             }
@@ -4617,7 +4617,7 @@ class SnapchatUiElementHider(
         private fun selectionViewSummary(view: View?, root: View): String {
             if (view == null) return "none"
             val id = getResourceEntryName(view)
-            val selector = runCatching { WhatsAppUiElementSelector.build(view, root) }.getOrNull().orEmpty()
+            val selector = runCatching { UiElementSelector.build(view, root) }.getOrNull().orEmpty()
             return buildString {
                 append("class=").append(view.javaClass.name)
                 append(" id=").append(id ?: "none")
@@ -4808,7 +4808,7 @@ class SnapchatUiElementHider(
     ) : Comparable<ViewCandidate> {
         val area = kotlin.math.max(1, view.width) * kotlin.math.max(1, view.height)
         val viewGroup = view is ViewGroup
-        val hasId = WhatsAppUiElementSelector.getResourceEntryName(view) != null
+        val hasId = UiElementSelector.getResourceEntryName(view) != null
         val interactive = view.isClickable || view.isLongClickable || view.isFocusable
 
         override fun compareTo(other: ViewCandidate): Int {

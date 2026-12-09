@@ -99,7 +99,7 @@ import me.eternal.purrfect.common.theme.SnapchatThemeSurfaceMap
 import me.eternal.purrfect.common.theme.SnapchatThemeSurfaceMapCodec
 import me.eternal.purrfect.core.features.impl.experiments.RandomizedDeviceProfile
 import me.eternal.purrfect.core.features.impl.experiments.RandomizedDeviceProfileStore
-import me.eternal.purrfect.core.whatsapp.WhatsAppUiElementSelector
+import me.eternal.purrfect.core.util.UiElementSelector
 import me.eternal.purrfect.ui.manager.components.AestheticDialog
 import me.eternal.purrfect.common.ui.theme.LocalPurrfectSkin
 import me.eternal.purrfect.ui.manager.theme.aetherGlass
@@ -162,13 +162,7 @@ class FeaturesRootSection : Routes.Route() {
         const val SEARCH_FEATURE_ROUTE = "search_feature/{keyword}"
     }
 
-    internal fun featureRootContainer(): ConfigContainer {
-        return when {
-            context.isInstagramMode -> context.config.root.instagram
-            context.isRedditMode -> context.config.root.reddit
-            else -> context.config.root
-        }
-    }
+    internal fun featureRootContainer(): ConfigContainer = context.config.root
 
     internal val allContainers: Map<String, PropertyPair<*>>
         get() {
@@ -205,15 +199,7 @@ class FeaturesRootSection : Routes.Route() {
     }
 
     internal fun isVisibleForCurrentTarget(container: ConfigContainer, propertyKey: PropertyKey<*>): Boolean {
-        if (propertyKey.params.flags.contains(ConfigFlag.HIDDEN)) return false
-        if (
-            !context.isLimitedTargetMode &&
-            container === context.config.root &&
-            propertyKey.name in setOf("reddit", "instagram", "whatsapp")
-        ) {
-            return false
-        }
-        return true
+        return !propertyKey.params.flags.contains(ConfigFlag.HIDDEN)
     }
 
     internal fun getFolderReadablePath(context: android.content.Context, folderUri: String?): String? {
@@ -372,14 +358,8 @@ class FeaturesRootSection : Routes.Route() {
     )
 
     internal fun hiddenUiElementEntries(): List<HiddenUiElementEntry> {
-        val rawIds = when {
-            context.isInstagramMode -> context.config.root.instagram.hiddenUiElements.hiddenUiElementIds.getNullable().orEmpty()
-            else -> context.config.root.userInterface.uiElements.hiddenUiElementIds.getNullable().orEmpty()
-        }
-        val rawSelectors = when {
-            context.isInstagramMode -> context.config.root.instagram.hiddenUiElements.hiddenUiElementSelectors.getNullable().orEmpty()
-            else -> context.config.root.userInterface.uiElements.hiddenUiElementSelectors.getNullable().orEmpty()
-        }
+        val rawIds = context.config.root.userInterface.uiElements.hiddenUiElementIds.getNullable().orEmpty()
+        val rawSelectors = context.config.root.userInterface.uiElements.hiddenUiElementSelectors.getNullable().orEmpty()
         val ids = splitHiddenUiElementValues(rawIds)
             .map(::normalizeHiddenUiElementId)
             .filter { it.isNotEmpty() }
@@ -397,7 +377,7 @@ class FeaturesRootSection : Routes.Route() {
                 add(
                     HiddenUiElementEntry(
                         value = selector,
-                        label = WhatsAppUiElementSelector.toDisplayName(selector),
+                        label = UiElementSelector.toDisplayName(selector),
                         isSelector = true
                     )
                 )
@@ -406,18 +386,12 @@ class FeaturesRootSection : Routes.Route() {
     }
 
     internal fun selectedHiddenUiElementIds(): List<String> {
-        val rawIds = when {
-            context.isInstagramMode -> context.config.root.instagram.hiddenUiElements.hiddenUiElementIds.getNullable().orEmpty()
-            else -> context.config.root.userInterface.uiElements.hiddenUiElementIds.getNullable().orEmpty()
-        }
+        val rawIds = context.config.root.userInterface.uiElements.hiddenUiElementIds.getNullable().orEmpty()
         return splitHiddenUiElementValues(rawIds).map(::normalizeHiddenUiElementId).filter { it.isNotEmpty() }.distinct()
     }
 
     internal fun selectedHiddenUiElementSelectors(): List<String> {
-        val rawSelectors = when {
-            context.isInstagramMode -> context.config.root.instagram.hiddenUiElements.hiddenUiElementSelectors.getNullable().orEmpty()
-            else -> context.config.root.userInterface.uiElements.hiddenUiElementSelectors.getNullable().orEmpty()
-        }
+        val rawSelectors = context.config.root.userInterface.uiElements.hiddenUiElementSelectors.getNullable().orEmpty()
         return splitHiddenUiElementValues(rawSelectors).map(::normalizeHiddenUiElementSelector).filter { it.isNotEmpty() }.distinct()
     }
 
@@ -458,18 +432,10 @@ class FeaturesRootSection : Routes.Route() {
         selectors: List<String>,
         onConfigChanged: () -> Unit
     ) {
-        if (context.isInstagramMode) {
-            val uiElements = context.config.root.instagram.hiddenUiElements
-            uiElements.hiddenUiElementIds.set(ids.joinToString("\n"))
-            uiElements.hiddenUiElementSelectors.set(selectors.joinToString("\n"))
-            context.config.writeConfig()
-            context.mirrorInstagramFeaturePrefs()
-        } else {
-            val uiElements = context.config.root.userInterface.uiElements
-            uiElements.hiddenUiElementIds.set(ids.joinToString("\n"))
-            uiElements.hiddenUiElementSelectors.set(selectors.joinToString("\n"))
-            context.config.writeConfig()
-        }
+        val uiElements = context.config.root.userInterface.uiElements
+        uiElements.hiddenUiElementIds.set(ids.joinToString("\n"))
+        uiElements.hiddenUiElementSelectors.set(selectors.joinToString("\n"))
+        context.config.writeConfig()
         onConfigChanged()
     }
 
@@ -485,7 +451,7 @@ class FeaturesRootSection : Routes.Route() {
     }
 
     internal fun setHiddenUiElementHidden(idOrSelector: String, hidden: Boolean, onConfigChanged: () -> Unit) {
-        val isSelector = WhatsAppUiElementSelector.isSelector(idOrSelector)
+        val isSelector = UiElementSelector.isSelector(idOrSelector)
         val value = if (isSelector) normalizeHiddenUiElementSelector(idOrSelector) else normalizeHiddenUiElementId(idOrSelector)
         if (value.isEmpty()) return
         val ids = selectedHiddenUiElementIds().toMutableList()
@@ -980,7 +946,7 @@ class FeaturesRootSection : Routes.Route() {
             val bounds = snapchatVirtualSelectorValue(value, "bounds")
             return if (!bounds.isNullOrBlank()) "$label\n$bounds" else label
         }
-        return WhatsAppUiElementSelector.toDisplayName(value)
+        return UiElementSelector.toDisplayName(value)
     }
 
     private fun snapchatVirtualSelectorValue(selector: String, key: String): String? {
@@ -1446,24 +1412,6 @@ class FeaturesRootSection : Routes.Route() {
                 haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                 showResetConfirmationDialog = true // Handled by caller
             })
-            if (context.isInstagramMode) {
-                list.add(Triple("Import Instagram JSON", Icons.Filled.Dataset) {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    importInstagramDevConfigFromManager()
-                })
-                list.add(Triple("Export Instagram JSON", Icons.Filled.DatasetLinked) {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    exportInstagramDevConfigFromManager()
-                })
-                list.add(Triple(translation.getOrNull("instagram_db_update") ?: "Update Instagram Database", Icons.Filled.Storage) {
-                    haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    context.androidContext.sendBroadcast(
-                        Intent(Constants.INSTAGRAM_DB_UPDATE_ACTION)
-                            .setPackage(context.packageNameForTargetApp(TargetApp.INSTAGRAM))
-                    )
-                    context.shortToast("Database update signal sent to Instagram")
-                })
-            }
             list
         }
     }
@@ -1828,7 +1776,6 @@ class FeaturesRootSection : Routes.Route() {
                         }
                         state = requestedState
                         propertyValue.setAny(requestedState)
-                        applyInstagramBooleanSideEffects(property.key.name, requestedState)
                         persistConfig()
                     },
                     enabled = isInteractionEnabled
@@ -1922,13 +1869,7 @@ class FeaturesRootSection : Routes.Route() {
                             val isSleepWindowProperty = property.key.name.contains("sleep_window")
                             val isSnapchatPlusPurchaseDateProperty = property.key.name == "snapchat_plus_purchase_date"
 
-                            if (context.isInstagramMode && dataType == DataProcessors.Type.STRING && property.key.name in instagramSelectionStringProperties) {
-                                InstagramSelectionStringDialog(
-                                    property = property,
-                                    onDismiss = { showDialog = false },
-                                    onPersist = { persistConfig() }
-                                )
-                            } else if (isMessageListProperty) {
+                            if (isMessageListProperty) {
                                 alertDialogs.MessageListPropertyDialog(property) { showDialog = false }
                             } else if (isSleepWindowProperty) {
                                 alertDialogs.AutoOpenScheduleDialog(property as PropertyPair<String>) { showDialog = false }
@@ -1999,7 +1940,7 @@ class FeaturesRootSection : Routes.Route() {
                 if (!container.hasGlobalState) return
 
                 var state by remember(configRefreshNonce) {
-                    mutableStateOf(instagramContainerGlobalState(property.key.name, container))
+                    mutableStateOf(container.globalState ?: false)
                 }
 
                 Box(
@@ -2046,7 +1987,6 @@ class FeaturesRootSection : Routes.Route() {
                         }
                         state = requestedState
                         container.globalState = requestedState
-                        syncInstagramContainerGlobalState(property.key.name, requestedState)
                         if (!requestedState && isRandomizedProfileContainer) {
                             context.log.info("Disabled randomized device profile mode from manager UI")
                         }
@@ -2491,10 +2431,6 @@ class FeaturesRootSection : Routes.Route() {
         enableGlobalSearch: Boolean = false,
         showHiddenUiElementsManager: Boolean = false,
         showSnapchatCustomThemeManager: Boolean = false,
-        showInstagramDeveloperTools: Boolean = false,
-        showInstagramEmojiFontTools: Boolean = false,
-        showInstagramDmMarkSeenTools: Boolean = false,
-        showInstagramReelDownloadTools: Boolean = false,
         onBack: (() -> Unit)? = null
     ) {
         var configRefreshNonce by rememberSaveable { mutableStateOf(0) }
@@ -2586,37 +2522,6 @@ class FeaturesRootSection : Routes.Route() {
                                 cardShape = me.eternal.purrfect.common.ui.cardShape(displayProperties.size, index)
                             )
                         }
-                    }
-                }
-                if (showInstagramDeveloperTools && !isActiveSearch) {
-                    item {
-                        InstagramDeveloperToolsCard(
-                            onConfigChanged = { configRefreshNonce++ }
-                        )
-                    }
-                }
-                if (showInstagramEmojiFontTools && !isActiveSearch) {
-                    item {
-                        InstagramEmojiFontToolsCard(
-                            refreshNonce = configRefreshNonce,
-                            onConfigChanged = { configRefreshNonce++ }
-                        )
-                    }
-                }
-                if (showInstagramDmMarkSeenTools && !isActiveSearch) {
-                    item {
-                        InstagramDmMarkSeenControlCard(
-                            refreshNonce = configRefreshNonce,
-                            onConfigChanged = { configRefreshNonce++ }
-                        )
-                    }
-                }
-                if (showInstagramReelDownloadTools && !isActiveSearch) {
-                    item {
-                        InstagramReelDownloadControlCard(
-                            refreshNonce = configRefreshNonce,
-                            onConfigChanged = { configRefreshNonce++ }
-                        )
                     }
                 }
                 if (showHiddenUiElementsManager && !isActiveSearch) {
@@ -2726,11 +2631,7 @@ class FeaturesRootSection : Routes.Route() {
         onConfigChanged: () -> Unit
     ) {
         val entries = remember(refreshNonce, context.activeTargetApp) { hiddenUiElementEntries() }
-        val translationPrefix = if (context.isInstagramMode) {
-            "features.properties.instagram.properties.hidden_ui_elements"
-        } else {
-            "features.properties.user_interface.properties.ui_elements"
-        }
+        val translationPrefix = "features.properties.user_interface.properties.ui_elements"
         val cardShape = RoundedCornerShape(16.dp)
         val borderColor = MaterialTheme.colorScheme.outlineVariant
         val cardBorder = remember(borderColor) {
@@ -3734,14 +3635,8 @@ class FeaturesRootSection : Routes.Route() {
             activeSectionSubtitle = sectionSubtitle,
             searchKeyword = searchKeyword,
             enableGlobalSearch = configContainer == featureRootContainer(),
-            showHiddenUiElementsManager =
-                configContainer === context.config.root.userInterface.uiElements ||
-                    (context.isInstagramMode && configContainer === context.config.root.instagram.hiddenUiElements),
+            showHiddenUiElementsManager = configContainer === context.config.root.userInterface.uiElements,
             showSnapchatCustomThemeManager = configContainer === context.config.root.userInterface.customTheme,
-            showInstagramDeveloperTools = context.isInstagramMode && configContainer === context.config.root.instagram.developer,
-            showInstagramEmojiFontTools = context.isInstagramMode && configContainer === context.config.root.instagram.misc,
-            showInstagramDmMarkSeenTools = context.isInstagramMode && configContainer === context.config.root.instagram.privacy,
-            showInstagramReelDownloadTools = context.isInstagramMode && configContainer === context.config.root.instagram.downloader,
             onBack = onBack
         )
     }

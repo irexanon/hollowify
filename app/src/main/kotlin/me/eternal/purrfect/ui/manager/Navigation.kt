@@ -106,23 +106,17 @@ class Navigation(
         val navBackStackEntry by navController.currentBackStackEntryAsState()
         val currentRoute = remember(navBackStackEntry) { routes.getCurrentRoute(navBackStackEntry) }
 
-        val isLimitedTargetMode = context.isLimitedTargetMode
-        val availableRoutes = remember(isLimitedTargetMode) {
-            if (isLimitedTargetMode) {
-                listOf(routes.home, routes.features)
-            } else {
-                listOf(routes.home, routes.features, routes.tasks, routes.social, routes.scripting, routes.friendTracker)
-            }
+        val availableRoutes = remember {
+            listOf(routes.home, routes.features, routes.tasks, routes.social, routes.scripting, routes.friendTracker)
         }
         val availableRouteMap = remember(availableRoutes) { availableRoutes.associateBy { it.routeInfo.id } }
 
         val prefs = remember { context.sharedPreferences }
-        val defaultOrder = remember(isLimitedTargetMode) {
-            if (isLimitedTargetMode) listOf("home", "features") else listOf("home", "features", "tasks")
+        val defaultOrder = remember {
+            listOf("home", "features", "tasks")
         }
 
         fun loadSelected(): List<String> {
-            if (isLimitedTargetMode) return defaultOrder
             val raw = prefs.getString("manager_nav_tabs", null)
                 ?.split(',')
                 ?.map { it.trim() }
@@ -133,17 +127,15 @@ class Navigation(
             return list.take(5)
         }
 
-        var defaultTabId by remember(isLimitedTargetMode) {
-            mutableStateOf(if (isLimitedTargetMode) "home" else prefs.getString("manager_default_tab", "home") ?: "home")
+        var defaultTabId by remember {
+            mutableStateOf(prefs.getString("manager_default_tab", "home") ?: "home")
         }
         fun saveDefault(id: String) {
-            if (isLimitedTargetMode) return
             defaultTabId = id
             prefs.edit().putString("manager_default_tab", id).apply()
         }
 
         fun saveSelected(ids: List<String>) {
-            if (isLimitedTargetMode) return
             if (defaultTabId !in ids) {
                 val candidate = when {
                     "home" in ids -> "home"
@@ -155,7 +147,7 @@ class Navigation(
             prefs.edit().putString("manager_nav_tabs", ids.joinToString(",")).apply()
         }
 
-        var selectedTabIds by remember(isLimitedTargetMode) { mutableStateOf(loadSelected()) }
+        var selectedTabIds by remember { mutableStateOf(loadSelected()) }
         val selectedRoutes = remember(selectedTabIds, availableRouteMap) { selectedTabIds.mapNotNull { availableRouteMap[it] } }
 
         Surface(

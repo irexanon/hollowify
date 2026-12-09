@@ -2,7 +2,6 @@ package me.eternal.purrfect.ui.setup
 
 object Requirements {
     const val FIRST_RUN = 0b000001
-    const val LANGUAGE = 0b000010
     const val MAPPINGS = 0b000100
     const val SAVE_FOLDER = 0b001000
     const val GRANT_PERMISSIONS = 0b010000

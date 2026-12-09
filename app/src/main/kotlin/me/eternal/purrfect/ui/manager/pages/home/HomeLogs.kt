@@ -121,12 +121,7 @@ class HomeLogs : Routes.Route() {
     }
 
     private fun exportLogs() {
-        val prefix = when (context.activeTargetApp) {
-            TargetApp.REDDIT -> "purrfectreddit"
-            TargetApp.INSTAGRAM -> "purrfectinsta"
-            TargetApp.WHATSAPP -> "purrfectwa"
-            TargetApp.SNAPCHAT -> "purrfectsnap"
-        }
+        val prefix = "purrfectsnap"
         activityLauncherHelper.saveFile("$prefix-logs-${System.currentTimeMillis()}.zip", "application/zip") { uri ->
             context.coroutineScope.launch {
                 context.shortToast(translation.getOrNull("saving_logs_toast") ?: "Saving logs...")
@@ -701,12 +696,7 @@ class HomeLogs : Routes.Route() {
         var searchQuery by remember { mutableStateOf("") }
         val expandedEntries = remember { mutableStateMapOf<String, Boolean>() }
 
-        val activeTargetLabel = when (context.activeTargetApp) {
-            TargetApp.SNAPCHAT -> "Snapchat"
-            TargetApp.INSTAGRAM -> "Instagram"
-            TargetApp.REDDIT -> "Reddit"
-            TargetApp.WHATSAPP -> "WhatsApp"
-        }
+        val activeTargetLabel = "Snapchat"
 
         val aiLogs by remember {
             derivedStateOf {

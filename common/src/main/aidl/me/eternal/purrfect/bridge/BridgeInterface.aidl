@@ -113,11 +113,5 @@ interface BridgeInterface {
 
     boolean openMappingsGenerator(String reason, String completionMode);
 
-    String getRedditFeaturesJson();
-
-    String getWhatsAppFeaturesJson();
-
-    String getInstagramFeaturesJson();
-
     CallDownloadSession startCallDownload(long startTimestamp, String author);
 }

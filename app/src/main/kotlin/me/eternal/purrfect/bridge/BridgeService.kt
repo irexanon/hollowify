@@ -79,7 +79,6 @@ class BridgeService : Service() {
                 val uri = android.net.Uri.parse(saveFolderUri)
                 val flags = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
                 grantUriPermission("com.snapchat.android", uri, flags)
-                grantUriPermission("com.reddit.frontpage", uri, flags)
                 remoteSideContext.log.info("Successfully granted Tree URI permission to target apps: $uri", "BridgeService")
             }
         }.onFailure {
@@ -436,24 +435,6 @@ class BridgeService : Service() {
                     "Failed to schedule mappings generator from BridgeService: ${it.message}"
                 )
             }.getOrDefault(false)
-        }
-
-        override fun getRedditFeaturesJson(): String {
-            RemoteSideContext.markTargetHooked(this@BridgeService, TargetApp.REDDIT)
-            remoteSideContext.mirrorRedditFeaturePrefs()
-            return remoteSideContext.getRedditFeaturesJson()
-        }
-
-        override fun getWhatsAppFeaturesJson(): String {
-            RemoteSideContext.markTargetHooked(this@BridgeService, TargetApp.WHATSAPP)
-            remoteSideContext.mirrorWhatsAppFeaturePrefs()
-            return remoteSideContext.getWhatsAppFeaturesJson()
-        }
-
-        override fun getInstagramFeaturesJson(): String {
-            RemoteSideContext.markTargetHooked(this@BridgeService, TargetApp.INSTAGRAM)
-            remoteSideContext.mirrorInstagramFeaturePrefs()
-            return remoteSideContext.getInstagramFeaturesJson()
         }
 
         override fun startCallDownload(
