@@ -277,7 +277,10 @@ androidComponents {
             )
             variantName.set(variant.name)
             r8DexDir.set(layout.buildDirectory.dir("intermediates/dex/${variant.name}/minify${capitalizedVariant}WithR8"))
-            assetsDir.set(layout.projectDirectory.dir("src/main/assets"))
+            val mainAssetsDir = layout.projectDirectory.dir("src/main/assets")
+            if (mainAssetsDir.asFile.exists()) {
+                assetsDir.set(mainAssetsDir)
+            }
             outputDir.set(layout.buildDirectory.dir("generated/integrity/${variant.name}/assets"))
             pinnedSha256.set(providers.gradleProperty("psIntegrityPinnedSha256").orElse(""))
         }
